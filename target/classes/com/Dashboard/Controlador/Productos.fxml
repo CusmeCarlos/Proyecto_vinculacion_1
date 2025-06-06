@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.control.Avatar?>
+<?import com.gluonhq.charm.glisten.control.BottomNavigation?>
+<?import com.gluonhq.charm.glisten.control.BottomNavigationButton?>
+<?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
+   <bottom>
+      <BottomNavigation maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER">
+          <actionItems>
+              <BottomNavigationButton selected="true" text="Ventas" wrapText="true">
+               <font>
+                  <Font size="9.0" />
+               </font>
+              </BottomNavigationButton>
+              <BottomNavigationButton prefHeight="34.0" prefWidth="84.0" text="Reporte">
+               <font>
+                  <Font size="6.0" />
+               </font>
+              </BottomNavigationButton>
+              <BottomNavigationButton text="Inicio">
+               <font>
+                  <Font size="9.0" />
+               </font>
+              </BottomNavigationButton>
+            <BottomNavigationButton layoutX="10.0" layoutY="10.0" text="Productos">
+               <font>
+                  <Font size="6.0" />
+               </font>
+            </BottomNavigationButton>
+            <BottomNavigationButton layoutX="261.0" layoutY="10.0" text="Ajustes">
+               <font>
+                  <Font size="6.0" />
+               </font>
+            </BottomNavigationButton>
+          </actionItems>
+      </BottomNavigation>
+   </bottom>
+   <top>
+      <VBox alignment="CENTER" fillWidth="false" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" spacing="10.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" text="PRODUCTOS">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Label>
+                  <Label alignment="CENTER" contentDisplay="BOTTOM" prefHeight="35.0" text="Usuario123" />
+                  <Avatar>
+                     <image>
+                        <Image url="@../../../img/Usuario%202.png" />
+                     </image>
+                  </Avatar>
+                  <Avatar scaleShape="false" style="-fx-background-image: #E1E140;" HBox.hgrow="NEVER">
+                     <image>
+                        <Image url="@../../../img/Alarma%20icono.png" />
+                     </image>
+                  </Avatar>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="335.0" VBox.vgrow="ALWAYS" />
+            <HBox VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </top>
+   <right>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER" />
+   </right>
+</View>

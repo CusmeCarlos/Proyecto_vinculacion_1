@@ -1,0 +1,6 @@
+com\Dashboard\Controlador\PrimaryPresenter.class
+com\Database\Servicio_Conexion.class
+com\mindala\MIndala.class
+com\Dashboard\Controlador\SecondaryPresenter.class
+com\Dashboard\Controlador\ProductosController.class
+com\mindala\controller_general\AppViewManager.class
