@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ReportesController">
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #EFEFEF;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="28.0" prefWidth="335.0">
+               <children>
+                  <Button fx:id="btn_recientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #42CB82;" text="Recientes" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="btn_pendientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #42CB82;" text="Pendientes" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </HBox>
+            <Label text="Productos vendidos">
+               <font>
+                  <Font name="Roboto Bold" size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="30.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TableView fx:id="table_productos_vendidos" prefHeight="171.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colum_titulo" maxWidth="1.7976931348623157E308" prefWidth="110.0" text="Titulo" />
+                <TableColumn fx:id="colum_total_vendido" prefWidth="129.99999237060547" text="Total vendido" />
+                  <TableColumn fx:id="colum_cantidad_total" prefWidth="110.0" text="Cantidad total" />
+              </columns>
+            </TableView>
+            <Label text="Ultimas ventas">
+               <font>
+                  <Font name="Roboto Bold" size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="30.0" />
+               </VBox.margin>
+            </Label>
+            <TableView fx:id="table_ultimas_ventas" prefHeight="182.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colum_titulo_ventas" prefWidth="110.0" text="Titulo" />
+                  <TableColumn fx:id="colum_fecha_ventas" prefWidth="110.0" text="Fecha" />
+                  <TableColumn fx:id="colum_venta_total" prefWidth="110.0" text="Venta total" />
+               </columns>
+            </TableView>
+            <Label text="Productos recien añadidos">
+               <font>
+                  <Font name="Roboto Bold" size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="30.0" />
+               </VBox.margin>
+            </Label>
+            <TableView fx:id="table_productos_anadidos" prefHeight="152.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colum_nombre" prefWidth="85.0" text="Nombre" />
+                  <TableColumn fx:id="colum_categoria" prefWidth="85.0" text="Categoria" />
+                  <TableColumn fx:id="colum_fecha_anadidos" prefWidth="85.0" text="Fecha" />
+                  <TableColumn fx:id="colum_precio_anadidos" text="Precio" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</View>

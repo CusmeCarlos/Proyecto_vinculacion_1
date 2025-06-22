@@ -20,7 +20,7 @@
                   <Font name="Roboto" size="15.0" />
                </font>
                <VBox.margin>
-                  <Insets left="30.0" top="30.0" />
+                  <Insets left="30.0" top="10.0" />
                </VBox.margin>
             </Label>
             <Label text="SU RESUMEN">
@@ -118,7 +118,7 @@
                <children>
                   <HBox prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                      <children>
-                        <Button fx:id="btn_usuarios" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #24A0FF;" text="Agregar usuarios" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_usuarios" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #24A0FF;" text="Agregar usuarios" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="150.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -133,9 +133,9 @@
                               <Font name="Roboto Bold" size="12.0" />
                            </font>
                         </Button>
-                        <Button fx:id="btn_locales" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #FFA1A1;" text="Agregar locales" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_locales" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #FFA1A1;" text="Agregar locales" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
-                              <ImageView fitHeight="150.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="43.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../../img/local.png" />
                                  </image>
@@ -144,8 +144,11 @@
                            <HBox.margin>
                               <Insets right="10.0" />
                            </HBox.margin>
+                           <font>
+                              <Font name="Roboto" size="12.0" />
+                           </font>
                         </Button>
-                        <Button fx:id="btn_entradas" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #42CB82;" text="Entradas" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_entradas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="78.0" prefWidth="116.0" style="-fx-background-color: #42CB82;" text="Entradas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -161,7 +164,7 @@
                   </HBox>
                   <HBox prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                      <children>
-                        <Button fx:id="btn_salidas" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="500.0" mnemonicParsing="false" style="-fx-background-color: #E1E140;" text="Agregar salida" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_salidas" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="500.0" mnemonicParsing="false" prefHeight="88.0" prefWidth="83.0" style="-fx-background-color: #E1E140;" text="Agregar salida" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="150.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -173,7 +176,7 @@
                               <Insets />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="btn_proveedores" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="500.0" mnemonicParsing="false" style="-fx-background-color: #EBCA6F;" text="Agregar proveedores" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_proveedores" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="500.0" mnemonicParsing="false" prefHeight="88.0" prefWidth="71.0" style="-fx-background-color: #EBCA6F;" text="Agregar proveedores" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="150.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -185,7 +188,7 @@
                               <Insets left="10.0" right="10.0" />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="btn_productos" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="400.0" mnemonicParsing="false" style="-fx-background-color: #C488F2;" text="Agregar productos" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btn_productos" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="400.0" mnemonicParsing="false" prefHeight="88.0" prefWidth="81.0" style="-fx-background-color: #C488F2;" text="Agregar productos" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
                            <graphic>
                               <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
