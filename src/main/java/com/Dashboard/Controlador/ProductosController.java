@@ -29,35 +29,9 @@ import javafx.scene.image.ImageView;
 public class ProductosController implements Initializable {
 
     @FXML
-    private View view;
-    @FXML
-    private TextField Buscar;
-    @FXML
-    private Label Usuarios;
-    @FXML
-    private Button conf;
-    @FXML
-    private Button btn_usua;
-    @FXML
-    private ImageView usuario;
-    @FXML
-    private Button btn_salidas;
-    @FXML
-    private Button btn_Entradas;
-    @FXML
-    private Button btn_Inicio;
-    @FXML
-    private Button btn_Productos;
-    @FXML
-    private Button btn_Locales;
-    @FXML
     private TabPane tab_pane;
     @FXML
     private Tab tab0;
-    @FXML
-    private TableView<?> list_cate;
-    @FXML
-    private TableColumn<?, ?> colum_cate;
     @FXML
     private TableColumn<?, ?> colum_material;
     @FXML
@@ -67,13 +41,7 @@ public class ProductosController implements Initializable {
     @FXML
     private Button btn_editar;
     @FXML
-    private TextField ingrese_nom_cat;
-    @FXML
     private Button btn_Agg_Cate;
-    @FXML
-    private ComboBox<?> selec_cate;
-    @FXML
-    private TextField ingrese_nom_mater;
     @FXML
     private Button btn_agg_mater;
     @FXML
@@ -81,17 +49,9 @@ public class ProductosController implements Initializable {
     @FXML
     private Tab lista_tab;
     @FXML
-    private ComboBox<?> select_friltro;
-    @FXML
-    private ListView<?> Listaa;
-    @FXML
-    private Tab Agregar_tab;
-    @FXML
     private TextField ingrese_nom;
     @FXML
     private TextField ingrese_precioUni;
-    @FXML
-    private TextField ingrese_precio;
     @FXML
     private TextField ingrese_stock;
     @FXML
@@ -103,7 +63,35 @@ public class ProductosController implements Initializable {
     @FXML
     private ComboBox<?> selec_estado;
     @FXML
-    private Button btn_agg_produt;
+    private Tab List_Material;
+    @FXML
+    private TableView<?> tabla_lis_categoria;
+    @FXML
+    private TableColumn<?, ?> colum_categoria;
+    @FXML
+    private TableView<?> tabla_tipo_material;
+    @FXML
+    private Button btn_eliminar1;
+    @FXML
+    private Button btn_editar1;
+    @FXML
+    private Tab Agg_Categoria_material;
+    @FXML
+    private TextField ingrese_nom_puesto;
+    @FXML
+    private ComboBox<?> selec_tipo_puesto;
+    @FXML
+    private TextField ingrese_descripcion;
+    @FXML
+    private ComboBox<?> filtrar_Producto;
+    @FXML
+    private ListView<?> List_producto;
+    @FXML
+    private Tab Agregar_Producto;
+    @FXML
+    private TextField ingrese_precio_base;
+    @FXML
+    private Button btn_agg_producto;
 
     /**
      * Initializes the controller class.
@@ -121,12 +109,5 @@ public class ProductosController implements Initializable {
     private void editarcategoria(ActionEvent event) {
     }
 
-    @FXML
-    private void eliminarmaterial(ActionEvent event) {
-    }
-
-    @FXML
-    private void editarmaterial(ActionEvent event) {
-    }
     
 }
