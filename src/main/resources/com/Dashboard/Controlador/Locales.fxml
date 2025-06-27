@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.BottomNavigation?>
-<?import com.gluonhq.charm.glisten.control.BottomNavigationButton?>
 <?import com.gluonhq.charm.glisten.mvc.View?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -11,152 +9,13 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@locales.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
-   <bottom>
-      <BottomNavigation prefHeight="64.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
-         <actionItems>
-            <BottomNavigationButton fx:id="btn_salidas" selected="true" style="-fx-font-size: 9px;" text="Salidas">
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-               <graphic>
-                  <ImageView fitHeight="33.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/salida.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_entradas" selected="true" style="-fx-font-size: 9px;" text="Entradas">
-               <graphic>
-                  <ImageView fitHeight="28.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/entradas.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_inicio" selected="true" style="-fx-font-size: 9px;" text="Inicio">
-               <graphic>
-                  <ImageView fitHeight="29.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/Casa%20icono.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_productos" selected="true" style="-fx-font-size: 9px;" text="Productos">
-               <graphic>
-                  <ImageView fitHeight="29.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/Foco%20icono.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_locales" style="-fx-font-size: 9px;" text="Locales">
-               <graphic>
-                  <ImageView fitHeight="28.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/tienda.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-         </actionItems>
-      </BottomNavigation>
-   </bottom>
-   <top>
-      <VBox alignment="CENTER" prefHeight="87.0" prefWidth="335.0" style="-fx-background-color: #53db81;" BorderPane.alignment="CENTER">
-         <children>
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="47.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
-               <children>
-                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="184.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Region prefHeight="48.0" prefWidth="21.0" />
-                        <Label fx:id="nom_pagina" alignment="CENTER" contentDisplay="CENTER" style="-fx-text-fill: white;" text="LOCALES" textFill="WHITE" HBox.hgrow="ALWAYS">
-                           <font>
-                              <Font name="System Bold" size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_RIGHT" prefHeight="45.0" prefWidth="181.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label fx:id="Nom_usuario" prefHeight="18.0" prefWidth="48.0" text="Usuario" />
-                        <Button fx:id="btn_usua" alignment="CENTER" minWidth="39.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="46.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <StackPane prefHeight="25.0" prefWidth="25.0">
-                                 <children>
-                                    <Circle fill="DODGERBLUE" radius="15.0" stroke="DODGERBLUE" strokeType="INSIDE" />
-                                    <ImageView fx:id="btn_usuario" fitHeight="23.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../../../Usuario.png" />
-                                       </image>
-                                    </ImageView>
-                                 </children>
-                              </StackPane>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="conf" minWidth="46.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="46.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <StackPane prefHeight="30.0" prefWidth="20.0">
-                                 <children>
-                                    <Circle fill="#f3d031" radius="15.0" stroke="#f3d031" strokeType="INSIDE" />
-                                    <ImageView fx:id="btn_ajustes" fitHeight="34.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../../../Configuracion.png" />
-                                       </image>
-                                    </ImageView>
-                                 </children>
-                              </StackPane>
-                           </graphic>
-                        </Button>
-                     </children>
-                  </HBox>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
-               <children>
-                  <Region prefHeight="36.0" prefWidth="30.0" />
-                  <StackPane prefHeight="43.0" prefWidth="309.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <TextField fx:id="Buscar" prefHeight="35.0" prefWidth="297.0" promptText="       BUSCAR" style="-fx-background-radius: 15; -fx-background-color: white;" />
-                        <ImageView fitHeight="29.0" fitWidth="47.0" opacity="0.31" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                           <image>
-                              <Image url="@../../../lupa.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </StackPane>
-                  <Region prefHeight="36.0" prefWidth="30.0" />
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </top>
+<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@locales.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.LocalesController">
    <center>
       <TabPane fx:id="tab_pane" prefHeight="200.0" prefWidth="200.0" style="-fx-tab-min-height: 8px;" styleClass="tab_pane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>

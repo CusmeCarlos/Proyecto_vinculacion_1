@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.BottomNavigation?>
-<?import com.gluonhq.charm.glisten.control.BottomNavigationButton?>
 <?import com.gluonhq.charm.glisten.mvc.View?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -13,277 +11,58 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@locales.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
-   <bottom>
-      <BottomNavigation prefHeight="64.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
-         <actionItems>
-            <BottomNavigationButton fx:id="btn_salidas" selected="true" style="-fx-font-size: 9px;" text="Salidas">
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-               <graphic>
-                  <ImageView fitHeight="33.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/salida.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_entradas" selected="true" style="-fx-font-size: 9px;" text="Entradas">
-               <graphic>
-                  <ImageView fitHeight="28.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/entradas.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_inicio" selected="true" style="-fx-font-size: 9px;" text="Inicio">
-               <graphic>
-                  <ImageView fitHeight="29.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/Casa%20icono.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_productos" style="-fx-font-size: 9px;" text="Productos">
-               <graphic>
-                  <ImageView fitHeight="29.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/Foco%20icono.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-            <BottomNavigationButton fx:id="btn_locales" selected="true" style="-fx-font-size: 9px;" text="Locales">
-               <graphic>
-                  <ImageView fitHeight="28.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../img/tienda.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-               <font>
-                  <Font name="Roboto Medium" size="10.0" />
-               </font>
-            </BottomNavigationButton>
-         </actionItems>
-      </BottomNavigation>
-   </bottom>
-   <top>
-      <VBox alignment="CENTER" prefHeight="87.0" prefWidth="335.0" style="-fx-background-color: #53db81;" BorderPane.alignment="CENTER">
-         <children>
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="47.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
-               <children>
-                  <HBox fx:id="nom_pagina" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="184.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Region prefHeight="48.0" prefWidth="21.0" />
-                        <Label fx:id="label_nombrepagina" alignment="CENTER" contentDisplay="CENTER" style="-fx-text-fill: white;" text="PRODUCTOS" textFill="WHITE" HBox.hgrow="ALWAYS">
-                           <font>
-                              <Font name="System Bold" size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_RIGHT" prefHeight="45.0" prefWidth="181.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label fx:id="Nom_usuario" prefHeight="18.0" prefWidth="48.0" text="Usuario" />
-                        <Button fx:id="btn_usua" alignment="CENTER" minWidth="39.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="46.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <StackPane prefHeight="25.0" prefWidth="25.0">
-                                 <children>
-                                    <Circle fill="DODGERBLUE" radius="15.0" stroke="DODGERBLUE" strokeType="INSIDE" />
-                                    <ImageView fx:id="btn_usuario" fitHeight="23.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../../../Usuario.png" />
-                                       </image>
-                                    </ImageView>
-                                 </children>
-                              </StackPane>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="conf" minWidth="46.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="46.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <StackPane prefHeight="30.0" prefWidth="20.0">
-                                 <children>
-                                    <Circle fill="#f3d031" radius="15.0" stroke="#f3d031" strokeType="INSIDE" />
-                                    <ImageView fx:id="btn_ajustes" fitHeight="34.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../../../Configuracion.png" />
-                                       </image>
-                                    </ImageView>
-                                 </children>
-                              </StackPane>
-                           </graphic>
-                        </Button>
-                     </children>
-                  </HBox>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
-               <children>
-                  <Region prefHeight="36.0" prefWidth="30.0" />
-                  <StackPane prefHeight="43.0" prefWidth="309.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <TextField fx:id="Buscar" prefHeight="35.0" prefWidth="297.0" promptText="       BUSCAR" style="-fx-background-radius: 15; -fx-background-color: white;" />
-                        <ImageView fitHeight="29.0" fitWidth="47.0" opacity="0.31" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                           <image>
-                              <Image url="@../../../lupa.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </StackPane>
-                  <Region prefHeight="36.0" prefWidth="30.0" />
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </top>
+<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@locales.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
    <center>
       <TabPane fx:id="tab_pane" style="-fx-tab-min-height: 8px;" styleClass="tab_pane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
             <Tab fx:id="tab0" styleClass="tab1" text="    CATEGORIA/MATERIAL">
                <content>
-                  <VBox alignment="CENTER">
-                     <children>
-                        <TabPane prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 7px; -fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
-                           <tabs>
-                              <Tab fx:id="List_Material" text="Lista de Material">
-                                 <content>
-                                    <VBox>
-                                       <children>
-                                          <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
-                                             <children>
-                                                <VBox HBox.hgrow="ALWAYS">
-                                                   <children>
-                                                      <HBox prefHeight="192.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
-                                                         <children>
-                                                            <Region prefHeight="33.0" prefWidth="32.0" />
-                                                            <Label prefHeight="42.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Lista de Categorias">
-                                                               <font>
-                                                                  <Font name="System Bold" size="14.0" />
-                                                               </font>
-                                                            </Label>
-                                                         </children>
-                                                      </HBox>
-                                                      <HBox prefHeight="308.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
-                                                         <children>
-                                                            <Region prefHeight="147.0" prefWidth="37.0" />
-                                                            <VBox prefHeight="109.0" prefWidth="310.0" spacing="5.0" HBox.hgrow="ALWAYS">
-                                                               <children>
-                                                                  <VBox alignment="CENTER" prefHeight="69.0" prefWidth="310.0" VBox.vgrow="ALWAYS">
-                                                                     <children>
-                                                                        <TableView fx:id="tabla_lis_categoria" prefHeight="102.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
-                                                                          <columns>
-                                                                            <TableColumn prefWidth="75.0" text="#" />
-                                                                            <TableColumn fx:id="colum_categoria" prefWidth="186.99999237060547" text="Categoria" />
-                                                                          </columns>
-                                                                        </TableView>
-                                                                     </children>
-                                                                  </VBox>
-                                                                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
-                                                                     <children>
-                                                                        <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
-                                                                        <Region prefHeight="46.0" prefWidth="25.0" />
-                                                                        <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS" />
-                                                                     </children>
-                                                                  </HBox>
-                                                               </children>
-                                                            </VBox>
-                                                            <Region prefHeight="82.0" prefWidth="38.0" />
-                                                         </children>
-                                                      </HBox>
-                                                      <HBox prefHeight="192.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
-                                                         <children>
-                                                            <Region prefHeight="33.0" prefWidth="32.0" />
-                                                            <Label prefHeight="51.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Material">
-                                                               <font>
-                                                                  <Font name="System Bold" size="14.0" />
-                                                               </font>
-                                                            </Label>
-                                                         </children>
-                                                      </HBox>
-                                                      <HBox prefWidth="335.0" VBox.vgrow="ALWAYS">
-                                                         <children>
-                                                            <Region prefHeight="148.0" prefWidth="51.0" />
-                                                            <VBox prefHeight="308.0" prefWidth="335.0" spacing="5.0" HBox.hgrow="ALWAYS">
-                                                               <children>
-                                                                  <TableView fx:id="tabla_tipo_material" prefHeight="96.0" prefWidth="323.0" VBox.vgrow="ALWAYS">
-                                                                     <columns>
-                                                                        <TableColumn minWidth="5.0" prefWidth="75.0" text="#" />
-                                                                        <TableColumn fx:id="colum_material" minWidth="5.0" prefWidth="100.0" text="Categorias" />
-                                                                        <TableColumn fx:id="colum_desc" minWidth="5.0" prefWidth="100.0" text="Descripcion " />
-                                                                     </columns>
-                                                                  </TableView>
-                                                                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
-                                                                     <children>
-                                                                        <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
-                                                                        <Region prefHeight="46.0" prefWidth="25.0" />
-                                                                        <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS" />
-                                                                     </children>
-                                                                  </HBox>
-                                                               </children>
-                                                            </VBox>
-                                                            <Region prefHeight="200.0" prefWidth="39.0" />
-                                                         </children>
-                                                      </HBox>
-                                                   </children>
-                                                </VBox>
-                                             </children>
-                                          </HBox>
-                                       </children>
-                                    </VBox>
-                                 </content>
-                              </Tab>
-                              <Tab fx:id="Agg_Categoria_material" text="Agregar Categoría/Material">
-                                 <content>
-                                    <HBox alignment="CENTER">
+                  <TabPane prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 7px; -fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
+                     <tabs>
+                        <Tab fx:id="List_Material" text="Lista de Material">
+                           <content>
+                              <VBox>
+                                 <children>
+                                    <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
                                        <children>
                                           <VBox HBox.hgrow="ALWAYS">
                                              <children>
-                                                <HBox prefHeight="72.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                                <HBox prefHeight="192.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
                                                    <children>
                                                       <Region prefHeight="33.0" prefWidth="32.0" />
-                                                      <Label prefHeight="49.0" prefWidth="305.0" style="-fx-background-color: #f2f1ed;" text="Agregar Categorias">
+                                                      <Label prefHeight="42.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Lista de Categorias">
                                                          <font>
                                                             <Font name="System Bold" size="14.0" />
                                                          </font>
                                                       </Label>
                                                    </children>
                                                 </HBox>
-                                                <HBox prefHeight="119.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+                                                <HBox prefHeight="308.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
                                                    <children>
-                                                      <Region prefHeight="82.0" prefWidth="37.0" />
-                                                      <VBox prefHeight="70.0" prefWidth="310.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                                      <Region prefHeight="147.0" prefWidth="37.0" />
+                                                      <VBox prefHeight="109.0" prefWidth="310.0" spacing="5.0" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="315.0" VBox.vgrow="ALWAYS">
+                                                            <VBox alignment="CENTER" prefHeight="69.0" prefWidth="310.0" VBox.vgrow="ALWAYS">
                                                                <children>
-                                                                  <TextField fx:id="ingrese_nom_puesto" alignment="TOP_LEFT" prefHeight="32.0" prefWidth="323.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" VBox.vgrow="ALWAYS" />
+                                                                  <TableView fx:id="tabla_lis_categoria" prefHeight="102.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
+                                                                     <columns>
+                                                                        <TableColumn prefWidth="75.0" text="#" />
+                                                                        <TableColumn fx:id="colum_categoria" prefWidth="186.99999237060547" text="Categoria" />
+                                                                     </columns>
+                                                                  </TableView>
                                                                </children>
                                                             </VBox>
-                                                            <HBox alignment="TOP_RIGHT" prefHeight="199.0" prefWidth="840.0" VBox.vgrow="ALWAYS">
+                                                            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
                                                                <children>
-                                                                  <Button fx:id="btn_Agg_Cate" alignment="CENTER" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Categoria" HBox.hgrow="ALWAYS" />
+                                                                  <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                                                                  <Region prefHeight="46.0" prefWidth="25.0" />
+                                                                  <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS" />
                                                                </children>
                                                             </HBox>
                                                          </children>
@@ -291,32 +70,33 @@
                                                       <Region prefHeight="82.0" prefWidth="38.0" />
                                                    </children>
                                                 </HBox>
-                                                <HBox prefHeight="71.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                                <HBox prefHeight="192.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
                                                    <children>
                                                       <Region prefHeight="33.0" prefWidth="32.0" />
-                                                      <Label prefHeight="42.0" prefWidth="305.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Material">
+                                                      <Label prefHeight="51.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Material">
                                                          <font>
                                                             <Font name="System Bold" size="14.0" />
                                                          </font>
                                                       </Label>
                                                    </children>
                                                 </HBox>
-                                                <HBox VBox.vgrow="ALWAYS">
+                                                <HBox prefWidth="335.0" VBox.vgrow="ALWAYS">
                                                    <children>
-                                                      <Region prefHeight="200.0" prefWidth="39.0" />
-                                                      <VBox prefHeight="223.0" prefWidth="267.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                                      <Region prefHeight="148.0" prefWidth="51.0" />
+                                                      <VBox prefHeight="308.0" prefWidth="335.0" spacing="5.0" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <Label prefHeight="15.0" prefWidth="58.0" text="Categoría" VBox.vgrow="ALWAYS" />
-                                                            <ComboBox fx:id="selec_tipo_puesto" prefHeight="32.0" prefWidth="340.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: black; -fx-border-radius: 10;" VBox.vgrow="ALWAYS" />
-                                                            <Label prefHeight="15.0" prefWidth="71.0" text="Descripción" VBox.vgrow="ALWAYS" />
-                                                            <TextField fx:id="ingrese_descripcion" prefHeight="30.0" prefWidth="306.0" promptText="Ingrese a descripcion" style="-fx-border-color: black; -fx-border-width: 1; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
-                                                               <VBox.margin>
-                                                                  <Insets />
-                                                               </VBox.margin>
-                                                            </TextField>
-                                                            <HBox alignment="CENTER_RIGHT" prefHeight="39.0" prefWidth="306.0" VBox.vgrow="ALWAYS">
+                                                            <TableView fx:id="tabla_tipo_material" prefHeight="96.0" prefWidth="323.0" VBox.vgrow="ALWAYS">
+                                                               <columns>
+                                                                  <TableColumn minWidth="5.0" prefWidth="75.0" text="#" />
+                                                                  <TableColumn fx:id="colum_material" minWidth="5.0" prefWidth="100.0" text="Categorias" />
+                                                                  <TableColumn fx:id="colum_desc" minWidth="5.0" prefWidth="100.0" text="Descripcion " />
+                                                               </columns>
+                                                            </TableView>
+                                                            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="293.0" VBox.vgrow="ALWAYS">
                                                                <children>
-                                                                  <Button fx:id="btn_agg_mater" alignment="CENTER_RIGHT" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Material" textFill="#110e0e" HBox.hgrow="ALWAYS" />
+                                                                  <Button fx:id="btn_eliminar1" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                                                                  <Region prefHeight="46.0" prefWidth="25.0" />
+                                                                  <Button fx:id="btn_editar1" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS" />
                                                                </children>
                                                             </HBox>
                                                          </children>
@@ -328,12 +108,87 @@
                                           </VBox>
                                        </children>
                                     </HBox>
-                                 </content>
-                              </Tab>
-                           </tabs>
-                        </TabPane>
-                     </children>
-                  </VBox>
+                                 </children>
+                              </VBox>
+                           </content>
+                        </Tab>
+                        <Tab fx:id="Agg_Categoria_material" text="Agregar Categoría/Material">
+                           <content>
+                              <HBox alignment="CENTER">
+                                 <children>
+                                    <VBox HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <HBox prefHeight="72.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Region prefHeight="33.0" prefWidth="32.0" />
+                                                <Label prefHeight="49.0" prefWidth="305.0" style="-fx-background-color: #f2f1ed;" text="Agregar Categorias">
+                                                   <font>
+                                                      <Font name="System Bold" size="14.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </HBox>
+                                          <HBox prefHeight="119.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Region prefHeight="82.0" prefWidth="37.0" />
+                                                <VBox prefHeight="70.0" prefWidth="310.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                                   <children>
+                                                      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="315.0" VBox.vgrow="ALWAYS">
+                                                         <children>
+                                                            <TextField fx:id="ingrese_nom_puesto" alignment="TOP_LEFT" prefHeight="32.0" prefWidth="323.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" VBox.vgrow="ALWAYS" />
+                                                         </children>
+                                                      </VBox>
+                                                      <HBox alignment="TOP_RIGHT" prefHeight="199.0" prefWidth="840.0" VBox.vgrow="ALWAYS">
+                                                         <children>
+                                                            <Button fx:id="btn_Agg_Cate" alignment="CENTER" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Categoria" HBox.hgrow="ALWAYS" />
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                <Region prefHeight="82.0" prefWidth="38.0" />
+                                             </children>
+                                          </HBox>
+                                          <HBox prefHeight="71.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Region prefHeight="33.0" prefWidth="32.0" />
+                                                <Label prefHeight="42.0" prefWidth="305.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Material">
+                                                   <font>
+                                                      <Font name="System Bold" size="14.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </HBox>
+                                          <HBox VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Region prefHeight="200.0" prefWidth="39.0" />
+                                                <VBox prefHeight="223.0" prefWidth="267.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                                   <children>
+                                                      <Label prefHeight="15.0" prefWidth="58.0" text="Categoría" VBox.vgrow="ALWAYS" />
+                                                      <ComboBox fx:id="selec_tipo_puesto" prefHeight="32.0" prefWidth="340.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: black; -fx-border-radius: 10;" VBox.vgrow="ALWAYS" />
+                                                      <Label prefHeight="15.0" prefWidth="71.0" text="Descripción" VBox.vgrow="ALWAYS" />
+                                                      <TextField fx:id="ingrese_descripcion" prefHeight="30.0" prefWidth="306.0" promptText="Ingrese a descripcion" style="-fx-border-color: black; -fx-border-width: 1; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                      </TextField>
+                                                      <HBox alignment="CENTER_RIGHT" prefHeight="39.0" prefWidth="306.0" VBox.vgrow="ALWAYS">
+                                                         <children>
+                                                            <Button fx:id="btn_agg_mater" alignment="CENTER_RIGHT" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Material" textFill="#110e0e" HBox.hgrow="ALWAYS" />
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                <Region prefHeight="200.0" prefWidth="39.0" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </Tab>
+                     </tabs>
+                  </TabPane>
                </content>
             </Tab>
             <Tab fx:id="tab1" styleClass="tab1" text="     PRODUCTOS    ">
