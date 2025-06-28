@@ -15,7 +15,7 @@ import java.util.List;
  * @author e_d_d
  */
 public class Usuario {
-        private int idUsuario;
+    private int idUsuario;
     private String usuario, clave, nombres, apellido, correo, telefono;
     private int estado;
 

@@ -1,26 +1,100 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.Dashboard.Controlador;
 
+import com.Database.Servicio_Conexion;
+import com.Modelo.DetalleEntradaDetallado;
+import com.Modelo.DetalleSalidaDetallado;
+import com.Modelo.EntradaDetallada;
+import com.Modelo.LocalDetallado;
+import com.Modelo.ProductosDetallados;
+import com.Modelo.SalidaDetallada;
+import com.Modelo.Usuario;
+import com.Modelo.UsuariosDetallados;
+import com.gluonhq.charm.glisten.mvc.View;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
 
-/**
- * FXML Controller class
- *
- * @author Ariana
- */
 public class Login1Controller implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
+    @FXML
+    private View view;
+    @FXML
+    private Circle circle;
+    @FXML
+    private Label labelA;
+    @FXML
+    private Label tituloApp;
+    @FXML
+    private ImageView img_user;
+    @FXML
+    private TextField user;
+    @FXML
+    private ImageView img_contraseña;
+    @FXML
+    private PasswordField contraseña;
+    @FXML
+    private Button btn_Ingresar;
+    @FXML
+    private Hyperlink link;
+
+    private List<Usuario> listaUsuarios = new ArrayList<>();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        Connection conn = Servicio_Conexion.conectar();
+        if (conn != null) {
+            try {
+                listaUsuarios = Usuario.getAll(conn);
+                
+            } catch (SQLException ex) {
+                Logger.getLogger(Login1Controller.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        } else {
+            System.err.println("La conexión falló.");
+        }
+    }
+
+    @FXML
+    private void acc_btn_ingresar(ActionEvent event) {
+        String usuarioIngresado = user.getText().trim();
+        String contraseñaIngresada = contraseña.getText().trim();
+        boolean encontrado = false;
+
+        for (Usuario u : listaUsuarios) {
+            if (u.getUsuario().equals(usuarioIngresado) && u.getClave().equals(contraseñaIngresada)) {
+                encontrado = true;
+
+                // Convertir Usuario a UsuariosDetallados
+                UsuariosDetallados usuarioDetallado = new UsuariosDetallados(u);
+                UsuariosDetallados.setUsuarioSesion(usuarioDetallado); // Guardar sesión
+
+                System.out.println("Usuario autenticado: " + usuarioDetallado.getNombres() + " " + usuarioDetallado.getApellido());
+                System.out.println("Usuario en sesión: " + UsuariosDetallados.getUsuarioSesion().getIdUsuario());
+
+                // Aquí puedes redirigir a otra vista si lo deseas
+                
+
+                break;
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("Credenciales inválidas.");
+        }
+    }
 }

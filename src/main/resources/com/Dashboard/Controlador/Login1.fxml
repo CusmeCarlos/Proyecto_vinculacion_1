@@ -16,7 +16,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #53db81;" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.LoginPresenter">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #53db81;" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Login1Controller">
    <stylesheets>
       <URL value="@login.css" />
    </stylesheets>
@@ -69,7 +69,7 @@
                         </PasswordField>
                      </children>
                   </HBox>
-                  <Button fx:id="btn_Ingresar" maxWidth="150" style="-fx-background-color: #f4ec3a; -fx-text-fill: black; -fx-background-radius: 5;" text="INGRESAR">
+                  <Button fx:id="btn_Ingresar" maxWidth="150" onAction="#acc_btn_ingresar" style="-fx-background-color: #f4ec3a; -fx-text-fill: black; -fx-background-radius: 5;" text="INGRESAR">
                      <font>
                         <Font name="Arial" size="13.0" />
                      </font>
