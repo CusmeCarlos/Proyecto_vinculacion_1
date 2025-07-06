@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLSalidaController">
+   <center>
+      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #fafafa;" styleClass="tab_pane" stylesheets="@fxmlsalida.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <Tab closable="false" styleClass="tab1" text="Lista de Salidas">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <ComboBox fx:id="cbox_filtrar_por" onAction="#acc_cbox_filtrar_por" prefHeight="24.0" prefWidth="334.0" promptText="Filtrar por" style="-fx-background-color: #fafafa;" />
+                        <TableView fx:id="table_Lista_de_salidas" prefHeight="373.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_proveedor" maxWidth="1.7976931348623157E308" text="Proveedor" />
+                              <TableColumn fx:id="colum_producto" prefWidth="70.0" text="Producto" />
+                              <TableColumn fx:id="colum_cantidad" prefWidth="70.0" text="Cantidad" />
+                              <TableColumn fx:id="colum_precio" prefWidth="60.0" text="Precio" />
+                              <TableColumn fx:id="colum_iva" prefWidth="50.0" text="IVA" />
+                           </columns>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </TableView>
+                        <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#acc_btn_eliminar" style="-fx-background-color: #f37a7a; -fx-text-fill: black;" text="Eliminar">
+                           <VBox.margin>
+                              <Insets bottom="-40.0" left="110.0" top="30.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#acc_btn_editar" style="-fx-background-color: #e2e784; -fx-text-fill: black;" text="Editar">
+                           <VBox.margin>
+                              <Insets left="180.0" top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab styleClass="tab1" text="Agregar Salidas">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label text="Agregar Destino">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Label layoutX="40.0" layoutY="10.0" text="Agregar Salida">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="180.0" top="-20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="txt_tipo" onAction="#acc_txt_tipo" prefHeight="30.0" prefWidth="140.0" style="-fx-background-color: #fbfcf5;" text="ingresa el tipo de puesto">
+                           <VBox.margin>
+                              <Insets left="20.0" right="190.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="8.0" />
+                           </font>
+                        </TextField>
+                        <Label text="Destino">
+                           <VBox.margin>
+                              <Insets left="180.0" top="-20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbox_destino" onAction="#acc_cbox_destino" prefHeight="17.0" prefWidth="150.0">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Label layoutX="190.0" layoutY="35.0" text="Producto">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbox_producto" layoutX="190.0" layoutY="53.0" onAction="#acc_cbox_producto" prefHeight="17.0" prefWidth="150.0">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Label layoutX="190.0" layoutY="81.0" text="Cantidad">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="txt_cantidad" layoutX="30.0" layoutY="28.0" onAction="#acc_txt_cantidad" prefHeight="26.0" prefWidth="132.0" text="ingresa la cantidad">
+                           <font>
+                              <Font size="7.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="180.0" right="6.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label layoutX="190.0" layoutY="128.0" text="Precio">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Button fx:id="btn_agregar_tipo" mnemonicParsing="false" onAction="#acc_btn_agregar_tipo" style="-fx-background-color: #e2e784; -fx-text-fill: black;" stylesheets="@fxmlsalida.css" text="Agregar tipo">
+                           <VBox.margin>
+                              <Insets left="50.0" top="-100.0" />
+                           </VBox.margin>
+                        </Button>
+                        <TextField fx:id="txt_precio" layoutX="190.0" layoutY="146.0" onAction="#acc_txt_precio" prefHeight="26.0" prefWidth="132.0" style="-fx-background-color: #fbfcf5;" text="ingresa el precio">
+                           <font>
+                              <Font size="7.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="180.0" right="6.0" top="70.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label layoutX="190.0" layoutY="128.0" text="Estado">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbox_estado" layoutX="190.0" layoutY="53.0" onAction="#acc_cbox_estado" prefHeight="17.0" prefWidth="150.0">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Button fx:id="btn_agregar_salida" layoutX="60.0" layoutY="97.0" mnemonicParsing="false" onAction="#acc_btn_agregar_salida" style="-fx-background-color: #e2e784; -fx-text-fill: black;" text="Agregar Salida">
+                           <VBox.margin>
+                              <Insets left="220.0" top="30.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</View>
