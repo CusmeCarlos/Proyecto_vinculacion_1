@@ -9,7 +9,7 @@
 
 /* TAB 1 → PRODUCTOS */
 .tab-pane .tab-header-area .tab.tab1 {
-    -fx-background-color: #24A0FF; 
+    -fx-background-color: #42CB82; 
         -fx-text-fill: black;
     -fx-font-weight: bold;
 }

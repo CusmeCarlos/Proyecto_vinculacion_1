@@ -23,19 +23,19 @@
             <content>
                   <VBox alignment="CENTER">
                      <children>
-                        <HBox alignment="CENTER" prefHeight="65.0" prefWidth="306.0" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER" prefHeight="0.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
                            <children>
                               <ComboBox fx:id="filtrar_local" prefHeight="40.0" prefWidth="314.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
-                        <HBox alignment="CENTER" prefHeight="257.0" prefWidth="304.0" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER" prefHeight="367.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
                            <children>
                               <Region prefHeight="257.0" prefWidth="29.0" />
-                              <ListView fx:id="List_locales" prefHeight="100.0" prefWidth="252.0" style="-fx-background-color: #cbc8c4;" HBox.hgrow="ALWAYS" />
+                              <ListView fx:id="List_locales" prefHeight="571.0" prefWidth="277.0" style="-fx-background-color: #cbc8c4;" HBox.hgrow="ALWAYS" />
                               <Region prefHeight="257.0" prefWidth="29.0" />
                            </children>
                         </HBox>
-                        <HBox alignment="CENTER" prefHeight="54.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER" prefHeight="0.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
                            <children>
                               <Region prefHeight="53.0" prefWidth="53.0" />
                               <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
@@ -54,10 +54,10 @@
                      <children>
                         <VBox HBox.hgrow="ALWAYS">
                            <children>
-                              <HBox prefHeight="61.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                              <HBox prefHeight="3.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
                                  <children>
                                     <Region prefHeight="33.0" prefWidth="32.0" />
-                                    <Label prefHeight="49.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Puesto">
+                                    <Label prefHeight="49.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Puesto" HBox.hgrow="ALWAYS">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
@@ -71,7 +71,7 @@
                                        <children>
                                           <VBox alignment="CENTER" prefHeight="200.0" prefWidth="315.0" VBox.vgrow="ALWAYS">
                                              <children>
-                                                <TextField fx:id="tipo_puesto" alignment="TOP_LEFT" prefHeight="32.0" prefWidth="323.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" VBox.vgrow="ALWAYS" />
+                                                <TextField fx:id="tipo_puesto" alignment="TOP_LEFT" prefHeight="32.0" prefWidth="323.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 7; -fx-background-radius: 7; -fx-border-color: #716e69; -fx-border-width: 1;" VBox.vgrow="ALWAYS" />
                                              </children>
                                           </VBox>
                                           <HBox alignment="TOP_RIGHT" prefHeight="199.0" prefWidth="840.0" VBox.vgrow="ALWAYS">
@@ -84,10 +84,10 @@
                                     <Region prefHeight="82.0" prefWidth="38.0" />
                                  </children>
                               </HBox>
-                              <HBox prefHeight="61.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;">
+                              <HBox prefHeight="17.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
                                  <children>
                                     <Region prefHeight="33.0" prefWidth="32.0" />
-                                    <Label prefHeight="42.0" prefWidth="305.0" style="-fx-background-color: #f2f1ed;" text="Agregar Local">
+                                    <Label prefHeight="40.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Agregar Local" HBox.hgrow="ALWAYS">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
@@ -100,9 +100,9 @@
                                     <VBox prefHeight="248.0" prefWidth="309.0" spacing="5.0" HBox.hgrow="ALWAYS">
                                        <children>
                                           <Label prefHeight="15.0" prefWidth="58.0" text="Categoría" VBox.vgrow="ALWAYS" />
-                                          <ComboBox fx:id="selec_categoria" prefHeight="32.0" prefWidth="340.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: black; -fx-border-radius: 10;" VBox.vgrow="ALWAYS" />
+                                          <ComboBox fx:id="selec_categoria" prefHeight="32.0" prefWidth="340.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" VBox.vgrow="ALWAYS" />
                                           <Label prefHeight="15.0" prefWidth="71.0" text="Descripción" VBox.vgrow="ALWAYS" />
-                                          <TextField fx:id="descripcion" prefHeight="30.0" prefWidth="306.0" promptText="Ingrese a descripcion" style="-fx-border-color: black; -fx-border-width: 1; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+                                          <TextField fx:id="descripcion" prefHeight="30.0" prefWidth="306.0" promptText="Ingrese a descripcion" style="-fx-border-color: #716e69; -fx-border-width: 1; -fx-border-radius: 7;" VBox.vgrow="ALWAYS">
                                              <VBox.margin>
                                                 <Insets />
                                              </VBox.margin>
