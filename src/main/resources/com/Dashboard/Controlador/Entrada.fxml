@@ -1,45 +1,130 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<View fx:id="primary" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.EntradaController">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.EntradaController">
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
-         <children>
-            <HBox prefHeight="44.0" prefWidth="350.0" style="-fx-background-color: #FFFFAA;">
-               <children>
-                  <Button fx:id="btn_listaProvedores" mnemonicParsing="false" onAction="#acc_btn_listaProvedores" prefHeight="42.0" prefWidth="186.0" style="-fx-background-color: #edeee5;" text="Lista de provedores" />
-                  <Button fx:id="btn_Agregarprovedor" mnemonicParsing="false" onAction="#acc_Agregarprovedor" prefHeight="46.0" prefWidth="184.0" style="-fx-background-color: #edeee5;" text="ButtAgregar provedoron" textFill="#000000b5" />
-               </children>
-            </HBox>
-            <HBox prefHeight="544.0" prefWidth="350.0">
-               <children>
-                  <AnchorPane prefHeight="542.0" prefWidth="350.0">
+      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #fafafa;" styleClass="tab_pane" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <Tab closable="false" styleClass="tab1" text="Lista de Proveedores">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <ComboBox fx:id="cbo_filtrarpor" layoutX="63.0" layoutY="14.0" onAction="#acc_cbo_filtrarpor" prefHeight="29.0" prefWidth="218.0" promptText="Filtrar por" style="-fx-background-color: #fbfbfb;" />
-                        <TableView fx:id="id_tableview" layoutX="37.0" layoutY="65.0" prefHeight="301.0" prefWidth="278.0">
-                          <columns>
-                            <TableColumn fx:id="columna_nombre" prefWidth="82.4000244140625" text="Nombre" />
-                            <TableColumn fx:id="columna_correo" prefWidth="62.39995574951172" text="Correo" />
-                              <TableColumn fx:id="columna_telefono" prefWidth="58.4000244140625" text="Telefono" />
-                              <TableColumn fx:id="columna_ubicacion" prefWidth="81.5999755859375" text="Ubicacion" />
-                          </columns>
+                        <ComboBox fx:id="cbox_filtrar_por" onAction="#acc_cbox_filtrar_por" prefHeight="24.0" prefWidth="334.0" promptText="Filtrar por" style="-fx-background-color: #fafafa;" />
+                        <TableView fx:id="table_ListaProveedores" prefHeight="373.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_nombre" maxWidth="1.7976931348623157E308" prefWidth="90.0" text="Nombre" />
+                              <TableColumn fx:id="colum_correo" prefWidth="90.0" text="Correo" />
+                              <TableColumn fx:id="colum_telefono" prefWidth="70.0" text="Telefono" />
+                              <TableColumn fx:id="colum_ubicacion" minWidth="20.0" prefWidth="90.0" text="Ubicacion" />
+                           </columns>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
                         </TableView>
-                        <Button fx:id="btn_eliminar" layoutX="108.0" layoutY="442.0" mnemonicParsing="false" onAction="#acc_btn_eliminar" style="-fx-background-color: #e784ab;" text="Eliminar" />
-                        <Button fx:id="btn_editar" layoutX="178.0" layoutY="442.0" mnemonicParsing="false" onAction="#acc_btn_editar" prefHeight="30.0" prefWidth="62.0" style="-fx-background-color: #e2e784;" text="Editar" textFill="#080707" />
+                        <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#acc_btn_eliminar" style="-fx-background-color: #f37a7a; -fx-text-fill: black;" text="Eliminar">
+                           <VBox.margin>
+                              <Insets bottom="-40.0" left="110.0" top="30.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#acc_btn_editar" style="-fx-background-color: #e2e784; -fx-text-fill: black;" text="Editar">
+                           <VBox.margin>
+                              <Insets left="180.0" top="10.0" />
+                           </VBox.margin>
+                        </Button>
                      </children>
-                  </AnchorPane>
-               </children>
-            </HBox>
-         </children>
-      </VBox>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab styleClass="tab1" text="Agregar Proveedor">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label layoutX="40.0" layoutY="10.0" text="Agregar Salida">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="180.0" top="-20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="Destino">
+                           <VBox.margin>
+                              <Insets left="180.0" top="-20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Label layoutX="190.0" layoutY="35.0" text="Nombre">
+                           <VBox.margin>
+                              <Insets left="110.0" top="20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="txt_nombre" prefHeight="26.0" prefWidth="226.0">
+                           <VBox.margin>
+                              <Insets left="110.0" right="80.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label layoutX="190.0" layoutY="81.0" text="Correo">
+                           <VBox.margin>
+                              <Insets left="110.0" top="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Label layoutX="190.0" layoutY="128.0" text="Telefono">
+                           <VBox.margin>
+                              <Insets left="110.0" top="40.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="txt_correo" layoutX="120.0" layoutY="46.0" prefHeight="26.0" prefWidth="226.0">
+                           <VBox.margin>
+                              <Insets left="110.0" right="80.0" top="-55.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <TextField fx:id="txt_telefono" layoutX="120.0" layoutY="109.0" prefHeight="26.0" prefWidth="226.0">
+                           <VBox.margin>
+                              <Insets left="110.0" right="80.0" top="30.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label layoutX="120.0" layoutY="146.0" text="Ubicacion">
+                           <VBox.margin>
+                              <Insets left="110.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="txt_ubicacion" layoutX="120.0" layoutY="166.0" prefHeight="26.0" prefWidth="226.0">
+                           <VBox.margin>
+                              <Insets left="110.0" right="80.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label layoutX="120.0" layoutY="203.0" text="Estado">
+                           <VBox.margin>
+                              <Insets left="110.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbox_estado" onAction="#acc_cbox_estado" prefWidth="150.0">
+                           <VBox.margin>
+                              <Insets left="110.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Button fx:id="btn_Agregarprovedor" mnemonicParsing="false" onAction="#acc_btn_Agregarprovedor" style="-fx-background-color: #e5d352; -fx-text-fill: black;" text="Agregar Proveedor">
+                           <VBox.margin>
+                              <Insets left="135.0" top="30.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
    </center>
 </View>
