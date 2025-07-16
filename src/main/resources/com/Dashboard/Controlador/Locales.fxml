@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@locales.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.LocalesController">
+   <center>
+      <TabPane fx:id="tab_pane" prefHeight="200.0" prefWidth="200.0" style="-fx-tab-min-height: 8px;" styleClass="tab_pane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab fx:id="tab0" styleClass="tab1" text="       Lista de Locales      ">
+            <content>
+                  <VBox alignment="CENTER">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="0.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <ComboBox fx:id="filtrar_local" prefHeight="40.0" prefWidth="314.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" prefHeight="367.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Region prefHeight="257.0" prefWidth="29.0" />
+                              <ListView fx:id="List_locales" prefHeight="571.0" prefWidth="277.0" style="-fx-background-color: #cbc8c4;" HBox.hgrow="ALWAYS" />
+                              <Region prefHeight="257.0" prefWidth="29.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" prefHeight="0.0" prefWidth="335.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Region prefHeight="53.0" prefWidth="53.0" />
+                              <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                              <Region prefHeight="53.0" prefWidth="53.0" />
+                              <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="144.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS" />
+                              <Region prefHeight="53.0" prefWidth="53.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+            </content>
+          </Tab>
+          <Tab fx:id="tab1" styleClass="tab1" text="       Agregar Local     ">
+            <content>
+                  <HBox alignment="CENTER">
+                     <children>
+                        <VBox HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox prefHeight="3.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Region prefHeight="33.0" prefWidth="32.0" />
+                                    <Label prefHeight="49.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Tipo de Puesto" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="119.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Region prefHeight="82.0" prefWidth="37.0" />
+                                    <VBox prefHeight="82.0" prefWidth="310.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="315.0" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <TextField fx:id="tipo_puesto" alignment="TOP_LEFT" prefHeight="32.0" prefWidth="323.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 7; -fx-background-radius: 7; -fx-border-color: #716e69; -fx-border-width: 1;" VBox.vgrow="ALWAYS" />
+                                             </children>
+                                          </VBox>
+                                          <HBox alignment="TOP_RIGHT" prefHeight="199.0" prefWidth="840.0" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Button fx:id="btn_Agg_tipo" alignment="CENTER" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Tipo" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <Region prefHeight="82.0" prefWidth="38.0" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="17.0" prefWidth="335.0" style="-fx-background-color: #f2f1ed;" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Region prefHeight="33.0" prefWidth="32.0" />
+                                    <Label prefHeight="40.0" prefWidth="304.0" style="-fx-background-color: #f2f1ed;" text="Agregar Local" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Region prefHeight="200.0" prefWidth="39.0" />
+                                    <VBox prefHeight="248.0" prefWidth="309.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label prefHeight="15.0" prefWidth="58.0" text="Categoría" VBox.vgrow="ALWAYS" />
+                                          <ComboBox fx:id="selec_categoria" prefHeight="32.0" prefWidth="340.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" VBox.vgrow="ALWAYS" />
+                                          <Label prefHeight="15.0" prefWidth="71.0" text="Descripción" VBox.vgrow="ALWAYS" />
+                                          <TextField fx:id="descripcion" prefHeight="30.0" prefWidth="306.0" promptText="Ingrese a descripcion" style="-fx-border-color: #716e69; -fx-border-width: 1; -fx-border-radius: 7;" VBox.vgrow="ALWAYS">
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                          </TextField>
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="39.0" prefWidth="306.0">
+                                             <children>
+                                                <Button fx:id="btn_agg_salida" alignment="CENTER_RIGHT" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Salida" textFill="#110e0e" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <Region prefHeight="200.0" prefWidth="39.0" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</View>

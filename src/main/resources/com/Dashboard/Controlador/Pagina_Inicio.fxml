@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Pagina_InicioController">
+   <center>
+      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #EFEFEF;" styleClass="tab_pane" stylesheets="@pagina_inicio.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab styleClass="tab1" text="      Inicio">
+               <content>
+                  <VBox>
+                     <children>
+                        <Label fx:id="label_bienvenido" text="BIENVENIDO USUARIO">
+                           <font>
+                              <Font name="Roboto" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="ACCESOS DIRECTOS">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <HBox prefHeight="130.0" prefWidth="335.0">
+                           <children>
+                              <Button fx:id="btn_usuarios" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #24A0FF;" text="Agregar usuarios" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="150.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/Usuario.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="Roboto" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btn_locales" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #FFA1A1;" text="Agregar locales" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="43.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/local.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="Roboto" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="30.0" right="30.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                        <HBox prefHeight="130.0" prefWidth="200.0">
+                           <children>
+                              <Button fx:id="btn_entradas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="90.0" prefWidth="108.0" style="-fx-background-color: #42CB82;" text="Agregar entradas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/entrada.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button fx:id="btn_salidas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #E1E140;" text="Agregar salida" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="150.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/dinero.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="30.0" right="30.0" />
+                           </padding>
+                        </HBox>
+                        <HBox prefHeight="130.0" prefWidth="200.0">
+                           <children>
+                              <Button fx:id="btn_proveedores1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="90.0" prefWidth="134.0" style="-fx-background-color: #EBCA6F;" text="Agregar proveedores" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="150.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/proveedor.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button fx:id="btn_productos1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #C488F2;" text="Agregar productos" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../img/productos.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="30.0" right="30.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+            <Tab closable="false" styleClass="tab1" text="          Recientes">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label text="Productos vendidos">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_productos_vendidos" prefHeight="171.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_titulo" maxWidth="1.7976931348623157E308" prefWidth="110.0" text="Titulo" />
+                              <TableColumn fx:id="colum_total_vendido" prefWidth="129.99999237060547" text="Total vendido" />
+                              <TableColumn fx:id="colum_cantidad_total" prefWidth="110.0" text="Cantidad total" />
+                           </columns>
+                        </TableView>
+                        <Label text="Ultimas ventas">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_ultimas_ventas" prefHeight="182.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_titulo_ventas" prefWidth="110.0" text="Titulo" />
+                              <TableColumn fx:id="colum_fecha_ventas" prefWidth="110.0" text="Fecha" />
+                              <TableColumn fx:id="colum_venta_total" prefWidth="110.0" text="Venta total" />
+                           </columns>
+                        </TableView>
+                        <Label text="Productos recien añadidos">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_productos_anadidos" prefHeight="152.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_nombre" prefWidth="85.0" text="Nombre" />
+                              <TableColumn fx:id="colum_categoria" prefWidth="85.0" text="Categoria" />
+                              <TableColumn fx:id="colum_fecha_anadidos" prefWidth="85.0" text="Fecha" />
+                              <TableColumn fx:id="colum_precio_anadidos" text="Precio" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab styleClass="tab1" text="       Pendientes">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label text="Productos menos vendidos">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_productos_menos_vendidos" prefHeight="140.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_titulo_vendidos" prefWidth="110.0" text="Titulo" />
+                              <TableColumn fx:id="colum_total_vendido_menos" prefWidth="110.0" text="Total vendido" />
+                              <TableColumn fx:id="colum_cantidad_total_productos" prefWidth="110.0" text="Cantidad total" />
+                           </columns>
+                        </TableView>
+                        <Label text="Productos bajos en stock">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_productos_bajos_stock" prefHeight="149.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_titulo_bajos" prefWidth="200.0" text="Titulo" />
+                              <TableColumn fx:id="colum_stock_bajos" prefWidth="130.0" text="Stock" />
+                           </columns>
+                        </TableView>
+                        <Label text="Proveedores frecuentes">
+                           <font>
+                              <Font name="Roboto Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="30.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TableView fx:id="table_proveedores_frecuentes" prefHeight="208.0" prefWidth="335.0">
+                           <columns>
+                              <TableColumn fx:id="colum_nombre_proveedores" prefWidth="110.0" text="Nombre" />
+                              <TableColumn fx:id="colum_telefono_proveedores" prefWidth="110.0" text="Telefono" />
+                              <TableColumn fx:id="colum_correo_proveedores" prefWidth="110.0" text="Correo" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</View>
