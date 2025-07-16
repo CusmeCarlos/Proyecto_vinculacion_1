@@ -24,33 +24,37 @@ import javafx.scene.control.TextField;
 public class EntradaController implements Initializable {
 
     @FXML
-    private Button btn_Agregarprovedor;
-    @FXML
     private Button btn_eliminar;
     @FXML
     private Button btn_editar;
     @FXML
     private ComboBox<?> cbox_filtrar_por;
     @FXML
-    private TableView<?> table_ListaProveedores;
-    @FXML
-    private TableColumn<?, ?> colum_nombre;
-    @FXML
-    private TableColumn<?, ?> colum_correo;
-    @FXML
-    private TableColumn<?, ?> colum_telefono;
-    @FXML
-    private TableColumn<?, ?> colum_ubicacion;
-    @FXML
-    private TextField txt_nombre;
-    @FXML
-    private TextField txt_correo;
-    @FXML
-    private TextField txt_telefono;
-    @FXML
-    private TextField txt_ubicacion;
-    @FXML
     private ComboBox<?> cbox_estado;
+    @FXML
+    private TableView<?> table_ListaEntradas;
+    @FXML
+    private TableColumn<?, ?> colum_proveedor;
+    @FXML
+    private TableColumn<?, ?> colum_producto;
+    @FXML
+    private TableColumn<?, ?> colum_cantidad;
+    @FXML
+    private TableColumn<?, ?> colum_precio;
+    @FXML
+    private TableColumn<?, ?> colum_iva;
+    @FXML
+    private ComboBox<?> cbox_proveedor;
+    @FXML
+    private TextField txt_cantidad;
+    @FXML
+    private TextField txt_precio;
+    @FXML
+    private Button btn_AgregarEntrada;
+    @FXML
+    private ComboBox<?> cbox_producto;
+    @FXML
+    private TextField txt_iva;
 
     /**
      * Initializes the controller class.
@@ -78,7 +82,15 @@ public class EntradaController implements Initializable {
     }
 
     @FXML
-    private void acc_btn_Agregarprovedor(ActionEvent event) {
+    private void acc_cbox_proveedor(ActionEvent event) {
+    }
+
+    @FXML
+    private void acc_btn_AgregarEntrada(ActionEvent event) {
+    }
+
+    @FXML
+    private void acc_cbox_producto(ActionEvent event) {
     }
     
 }
