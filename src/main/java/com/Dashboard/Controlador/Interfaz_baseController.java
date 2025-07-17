@@ -150,7 +150,7 @@ public class Interfaz_baseController implements Initializable {
     private void acc_btn_entradas(ActionEvent event) {
         try {
             // Cargar la nueva vista de Productos.fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Entrada.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLEntrdda.fxml"));
             Parent nuevaPagina = loader.load();
 
             // Verifica si dynamicCenter es nulo
