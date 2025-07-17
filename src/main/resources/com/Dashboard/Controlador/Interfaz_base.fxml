@@ -14,11 +14,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@interfaz_base.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
    <bottom>
-      <BottomNavigation prefHeight="76.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
+      <BottomNavigation prefHeight="76.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" stylesheets="@interfaz_base.css" BorderPane.alignment="CENTER">
           <actionItems>
-            <BottomNavigationButton fx:id="btn_salidas" text="Salidas">
+            <BottomNavigationButton fx:id="btn_salidas" onAction="#acc_btn_salidas" style="-fx-background-color: #42CB82;">
                <font>
                   <Font name="Roboto Medium" size="10.0" />
                </font>
@@ -29,7 +29,7 @@
                      </image>
                   </ImageView>
                </graphic></BottomNavigationButton>
-              <BottomNavigationButton fx:id="btn_entradas" text="Entradas">
+              <BottomNavigationButton fx:id="btn_entradas" onAction="#acc_btn_entradas" style="-fx-background-color: #42CB82;">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -40,7 +40,7 @@
                <font>
                   <Font name="Roboto Medium" size="10.0" />
                </font></BottomNavigationButton>
-              <BottomNavigationButton fx:id="btn_inicio" text="Inicio">
+              <BottomNavigationButton fx:id="btn_inicio" onAction="#acc_btn_inicio" style="-fx-background-color: #42CB82;">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -51,7 +51,7 @@
                <font>
                   <Font name="Roboto Medium" size="10.0" />
                </font></BottomNavigationButton>
-              <BottomNavigationButton fx:id="btn_productos" text="Productos">
+              <BottomNavigationButton fx:id="btn_productos" onAction="#acc_btn_productos" style="-fx-background-color: #42CB82;">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -62,7 +62,7 @@
                <font>
                   <Font name="Roboto Medium" size="10.0" />
                </font></BottomNavigationButton>
-              <BottomNavigationButton fx:id="btn_locales" text="Locales">
+              <BottomNavigationButton fx:id="btn_locales" onAction="#acc_btn_locales" style="-fx-background-color: #42CB82;">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -77,7 +77,7 @@
       </BottomNavigation>
    </bottom>
    <top>
-      <VBox alignment="CENTER" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
+      <VBox id="top" alignment="CENTER" style="-fx-background-color: #42CB82;" stylesheets="@interfaz_base.css" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" VBox.vgrow="ALWAYS">
                <children>
@@ -90,7 +90,7 @@
                      </HBox.margin>
                   </Label>
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btn_usuario" contentDisplay="RIGHT" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Usuario" HBox.hgrow="ALWAYS">
+                  <Button fx:id="btn_usuario" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#acc_btn_usuario" style="-fx-background-color: transparent;" text="Usuario" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -105,9 +105,9 @@
                         <Insets />
                      </HBox.margin>
                   </Button>
-                  <Button contentDisplay="RIGHT" mnemonicParsing="false" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
+                  <Button fx:id="btn_ajustes" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#acc_btn_ajustes" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
                      <graphic>
-                        <ImageView fx:id="btn_ajustes" fitHeight="30.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="30.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../../../img/Configuracion%20icono.png" />
                            </image>
@@ -121,4 +121,7 @@
          </children>
       </VBox>
    </top>
+   <center>
+      <VBox fx:id="dynamicCenter" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
+   </center>
 </View>

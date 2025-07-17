@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@usuarios.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="501.0" prefWidth="335.0" styleClass="mainFxmlClass" stylesheets="@usuarios.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
    <center>
       <TabPane fx:id="tab_pane" style="-fx-tab-min-height: 8px;" styleClass="tab_pane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>

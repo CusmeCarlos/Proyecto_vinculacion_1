@@ -4,6 +4,7 @@
  */
 package com.Dashboard.Controlador;
 
+import com.gluonhq.charm.glisten.mvc.View;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -82,12 +83,16 @@ public class Pagina_InicioController implements Initializable {
     private TableColumn<?, ?> colum_telefono_proveedores;
     @FXML
     private TableColumn<?, ?> colum_correo_proveedores;
+    @FXML
+    private View Inicio;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        
         // TODO
     }    
     

@@ -5,3 +5,7 @@
 .mainFxmlClass {
 
 }
+
+.bottom-navigation .bottom-navigation-bar {
+    -fx-background-color: #42CB82; /* Color de fondo */
+}
