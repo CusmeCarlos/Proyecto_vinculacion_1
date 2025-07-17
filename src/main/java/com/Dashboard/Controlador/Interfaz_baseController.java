@@ -5,11 +5,15 @@
 package com.Dashboard.Controlador;
 
 import com.gluonhq.charm.glisten.control.BottomNavigationButton;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -20,6 +24,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -33,7 +39,7 @@ public class Interfaz_baseController implements Initializable {
     @FXML
     private Button btn_usuario;
     @FXML
-    private ImageView btn_ajustes;
+    private Button btn_ajustes;
     @FXML
     private BottomNavigationButton btn_salidas;
     @FXML
@@ -44,14 +50,155 @@ public class Interfaz_baseController implements Initializable {
     private BottomNavigationButton btn_productos;
     @FXML
     private BottomNavigationButton btn_locales;
+    @FXML
+    private VBox dynamicCenter;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+        try {
+            // Cargar la vista de Pagina_inicio.fxml al inicio
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
+            Parent nuevaPagina = loader.load();
+            
+            // Cambiar el contenido de dynamicCenter por la nueva página
+            dynamicCenter.getChildren().setAll(nuevaPagina);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }    
+    } 
 
-    
+    @FXML
+    private void acc_btn_inicio(ActionEvent event) { 
+        try {
+            // Cargar la nueva vista de Pagina_inicio.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
+            // Cargar el nodo raíz de Pagina_inicio
+            Parent nuevaPagina = loader.load();
+        
+            // Obtener el contenedor del CENTER en tu interfaz base
+            // Asegúrate de que este sea el contenedor donde se debe cargar la nueva página
+            VBox dynamicCenter = (VBox) btn_inicio.getScene().lookup("#dynamicCenter");
+            // Cambiar el contenido del CENTER dinámicamente
+            dynamicCenter.getChildren().setAll(nuevaPagina);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void acc_btn_usuario(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Usuarios.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void acc_btn_ajustes(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLConfiguraciones.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void acc_btn_salidas(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLSalida.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void acc_btn_entradas(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Entrada.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void acc_btn_productos(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Productos.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void acc_btn_locales(ActionEvent event) {
+        try {
+            // Cargar la nueva vista de Productos.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Locales.fxml"));
+            Parent nuevaPagina = loader.load();
+
+            // Verifica si dynamicCenter es nulo
+            if (dynamicCenter != null) {
+                // Cambiar el contenido del CENTER dinámicamente
+                dynamicCenter.getChildren().setAll(nuevaPagina);
+            } else {
+                System.out.println("dynamicCenter es nulo");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

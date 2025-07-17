@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -19,11 +20,17 @@ public class MIndala extends Application {
     @Override
     public void init() {
         AppViewManager.registerViewsAndDrawer();
+        AppManager.getInstance().switchView("Login");
     }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        appManager.start(primaryStage);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Login1.fxml"));
+        Scene loginScene = new Scene(loader.load());
+        primaryStage.setTitle("Login");
+        primaryStage.setScene(loginScene);
+        primaryStage.show();
+
     }
 
     private void postInit(Scene scene) {

@@ -19,6 +19,7 @@ public class PrimaryPresenter {
     private ResourceBundle resources;
     
     public void initialize() {
+
         primary.showingProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue) {
                 AppManager appManager = AppManager.getInstance();

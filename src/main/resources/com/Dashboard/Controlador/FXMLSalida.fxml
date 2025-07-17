@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLSalidaController">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="501.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLSalidaController">
    <center>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #fafafa;" styleClass="tab_pane" stylesheets="@fxmlsalida.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -23,7 +23,7 @@
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
                         <ComboBox fx:id="cbox_filtrar_por" onAction="#acc_cbox_filtrar_por" prefHeight="24.0" prefWidth="334.0" promptText="Filtrar por" style="-fx-background-color: #fafafa;" />
-                        <TableView fx:id="table_Lista_de_salidas" prefHeight="373.0" prefWidth="335.0">
+                        <TableView fx:id="table_Lista_de_salidas" prefHeight="305.0" prefWidth="335.0">
                            <columns>
                               <TableColumn fx:id="colum_proveedor" maxWidth="1.7976931348623157E308" text="Proveedor" />
                               <TableColumn fx:id="colum_producto" prefWidth="70.0" text="Producto" />

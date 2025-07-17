@@ -9,7 +9,11 @@ import com.Modelo.ProductosDetallados;
 import com.Modelo.SalidaDetallada;
 import com.Modelo.Usuario;
 import com.Modelo.UsuariosDetallados;
+import com.gluonhq.charm.glisten.animation.BounceInRightTransition;
+import com.gluonhq.charm.glisten.application.AppManager;
 import com.gluonhq.charm.glisten.mvc.View;
+import com.mindala.controller_general.AppViewManager;
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -20,7 +24,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
@@ -28,11 +34,10 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 
 public class Login1Controller implements Initializable {
 
-    @FXML
-    private View view;
     @FXML
     private Circle circle;
     @FXML
@@ -53,14 +58,16 @@ public class Login1Controller implements Initializable {
     private Hyperlink link;
 
     private List<Usuario> listaUsuarios = new ArrayList<>();
+    @FXML
+    private View Login;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+
         Connection conn = Servicio_Conexion.conectar();
         if (conn != null) {
             try {
-                listaUsuarios = Usuario.getAll(conn);
-                
+                listaUsuarios = Usuario.getAll(conn); 
             } catch (SQLException ex) {
                 Logger.getLogger(Login1Controller.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -72,7 +79,7 @@ public class Login1Controller implements Initializable {
     @FXML
     private void acc_btn_ingresar(ActionEvent event) {
         String usuarioIngresado = user.getText().trim();
-        String contraseñaIngresada = contraseña.getText().trim();
+        String contraseñaIngresada = contraseña.getText().trim();  
         boolean encontrado = false;
 
         for (Usuario u : listaUsuarios) {
@@ -87,14 +94,22 @@ public class Login1Controller implements Initializable {
                 System.out.println("Usuario en sesión: " + UsuariosDetallados.getUsuarioSesion().getIdUsuario());
 
                 // Aquí puedes redirigir a otra vista si lo deseas
-                
-
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Interfaz_base.fxml"));
+                    Scene interfazBaseScene = new Scene(loader.load());
+                    Stage stage = (Stage) btn_Ingresar.getScene().getWindow(); // Obtener la ventana actual
+                    stage.setTitle("Interfaz Base");
+                    stage.setScene(interfazBaseScene); // Cargar la nueva vista
+                    stage.show(); // Mostrar la nueva vista
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 break;
             }
         }
-
+        
         if (!encontrado) {
-            System.out.println("Credenciales inválidas.");
+            System.out.println("Credenciales inválidas");
         }
     }
 }
