@@ -191,7 +191,7 @@
                   </TabPane>
                </content>
             </Tab>
-            <Tab fx:id="tab1" styleClass="tab1" text="     PRODUCTOS    ">
+            <Tab fx:id="tab1" styleClass="tab1" text="      PRODUCTOS    ">
                <content>
                   <VBox>
                      <children>
