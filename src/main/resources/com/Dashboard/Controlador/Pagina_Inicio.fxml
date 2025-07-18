@@ -15,17 +15,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View fx:id="Inicio" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Pagina_InicioController">
+<View fx:id="Inicio" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Pagina_InicioController">
    <center>
-      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" prefWidth="350.0" style="-fx-background-color: #EFEFEF;" styleClass="tab_pane" stylesheets="@pagina_inicio.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+      <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #EFEFEF;" styleClass="tab_pane" stylesheets="@pagina_inicio.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
-          <Tab styleClass="tab1" text="      Inicio">
+          <Tab styleClass="tab1" text="Inicio">
                <content>
                   <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                      <children>
                         <Label fx:id="label_bienvenido" text="BIENVENIDO USUARIO">
                            <font>
-                              <Font name="Roboto" size="15.0" />
+                              <Font size="15.0" />
                            </font>
                            <VBox.margin>
                               <Insets left="30.0" top="10.0" />
@@ -43,7 +43,7 @@
                            <children>
                               <Button fx:id="btn_usuarios" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #24A0FF;" text="Agregar usuarios" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="150.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView cache="true" fitHeight="50.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/Usuario.png" />
                                        </image>
@@ -58,7 +58,7 @@
                               </Button>
                               <Button fx:id="btn_locales" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #FFA1A1;" text="Agregar locales" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="43.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="63.0" fitWidth="67.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/local.png" />
                                        </image>
@@ -80,7 +80,7 @@
                            <children>
                               <Button fx:id="btn_entradas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="90.0" prefWidth="108.0" style="-fx-background-color: #42CB82;" text="Agregar entradas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="60.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/entrada.png" />
                                        </image>
@@ -92,7 +92,7 @@
                               </Button>
                               <Button fx:id="btn_salidas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #E1E140;" text="Agregar salida" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="150.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="57.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/dinero.png" />
                                        </image>
@@ -111,7 +111,7 @@
                            <children>
                               <Button fx:id="btn_proveedores1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="90.0" prefWidth="134.0" style="-fx-background-color: #EBCA6F;" text="Agregar proveedores" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="150.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="58.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/proveedor.png" />
                                        </image>
@@ -123,7 +123,7 @@
                               </Button>
                               <Button fx:id="btn_productos1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #C488F2;" text="Agregar productos" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="150.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="64.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../../img/productos.png" />
                                        </image>
@@ -139,7 +139,7 @@
                   </VBox>
                </content>
           </Tab>
-            <Tab closable="false" styleClass="tab1" text="          Recientes">
+            <Tab styleClass="tab1" text="Recientes">
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
@@ -193,7 +193,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab styleClass="tab1" text="       Pendientes">
+            <Tab styleClass="tab1" text="Pendientes">
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
