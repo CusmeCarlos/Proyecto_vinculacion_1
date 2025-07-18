@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.Modelo;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,22 +11,26 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  *
  * @author e_d_d
  */
 public class Proveedor {
-        private int idProveedor;
+
+    private int idProveedor;
     private String nombre, correo, telefono, ubicacion;
     private int estado;
+    private int id_usuario;
 
-    public Proveedor(int idProveedor, String nombre, String correo, String telefono, String ubicacion, int estado) {
+    public Proveedor(int idProveedor, String nombre, String correo, String telefono, String ubicacion, int estado, int id_usuario) {
         this.idProveedor = idProveedor;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
         this.ubicacion = ubicacion;
         this.estado = estado;
+        this.id_usuario = id_usuario;
     }
 
     public Proveedor() {
@@ -78,20 +83,30 @@ public class Proveedor {
     public void setEstado(int estado) {
         this.estado = estado;
     }
-    
-    public static List<Proveedor> getAll(Connection conn) throws SQLException {
-        String sql = "SELECT * FROM Proveedor";
-        try (Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            List<Proveedor> l = new ArrayList<>();
+
+    public int getId_usuario() {
+        return id_usuario;
+    }
+
+    public void setId_usuario(int id_usuario) {
+        this.id_usuario = id_usuario;
+    }
+
+    public static List<Proveedor> getAll(Connection conn, int idUsuario) throws SQLException {
+        String sql = "SELECT * FROM Proveedor where Id_usuario = ?";
+        List<Proveedor> l = new ArrayList<>();
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Proveedor p = new Proveedor();
                 p.idProveedor = rs.getInt("Id_proveedor");
-                p.nombre      = rs.getString("Nombre_proveedor");
-                p.correo      = rs.getString("Correo_proveedor");
-                p.telefono    = rs.getString("Telefono_proveedor");
-                p.ubicacion   = rs.getString("Ubicacion");
-                p.estado      = rs.getInt("Estado");
+                p.nombre = rs.getString("Nombre_proveedor");
+                p.correo = rs.getString("Correo_proveedor");
+                p.telefono = rs.getString("Telefono_proveedor");
+                p.ubicacion = rs.getString("Ubicacion");
+                p.estado = rs.getInt("Estado");
+                p.id_usuario = rs.getInt("Id_usuario");
                 l.add(p);
             }
             return l;
@@ -103,14 +118,16 @@ public class Proveedor {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) return null;
+                if (!rs.next()) {
+                    return null;
+                }
                 Proveedor p = new Proveedor();
                 p.idProveedor = id;
-                p.nombre      = rs.getString("Nombre_proveedor");
-                p.correo      = rs.getString("Correo_proveedor");
-                p.telefono    = rs.getString("Telefono_proveedor");
-                p.ubicacion   = rs.getString("Ubicacion");
-                p.estado      = rs.getInt("Estado");
+                p.nombre = rs.getString("Nombre_proveedor");
+                p.correo = rs.getString("Correo_proveedor");
+                p.telefono = rs.getString("Telefono_proveedor");
+                p.ubicacion = rs.getString("Ubicacion");
+                p.estado = rs.getInt("Estado");
                 return p;
             }
         }
@@ -126,7 +143,9 @@ public class Proveedor {
             ps.setInt(5, estado);
             ps.executeUpdate();
             try (ResultSet k = ps.getGeneratedKeys()) {
-                if (k.next()) this.idProveedor = k.getInt(1);
+                if (k.next()) {
+                    this.idProveedor = k.getInt(1);
+                }
             }
         }
     }
@@ -151,4 +170,21 @@ public class Proveedor {
             ps.executeUpdate();
         }
     }
+
+    @Override
+    public String toString() {
+        return this.nombre;
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+

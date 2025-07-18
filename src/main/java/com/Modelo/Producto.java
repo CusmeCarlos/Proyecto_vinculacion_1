@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -11,12 +12,14 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  *
  * @author e_d_d
  */
 public class Producto {
-        private int idProducto, stock, estado;
+
+    private int idProducto, stock, estado;
     private String nombreProducto;
     private double precioUnitario, precio, iva, precioInicial;
     private int idTM;
@@ -107,22 +110,22 @@ public class Producto {
     public void setIdTM(int idTM) {
         this.idTM = idTM;
     }
-     public static List<Producto> getAll(Connection conn) throws SQLException {
+
+    public static List<Producto> getAll(Connection conn) throws SQLException {
         String sql = "SELECT * FROM Productos";
-        try (Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+        try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(sql)) {
             List<Producto> l = new ArrayList<>();
             while (rs.next()) {
                 Producto p = new Producto();
-                p.idProducto     = rs.getInt("Id_producto");
+                p.idProducto = rs.getInt("Id_producto");
                 p.nombreProducto = rs.getString("Nombre_producto");
                 p.precioUnitario = rs.getDouble("Precio_unitario");
-                p.precio         = rs.getDouble("Precio");
-                p.stock          = rs.getInt("Stock");
-                p.idTM           = rs.getInt("Id_TM");
-                p.iva            = rs.getDouble("Iva");
-                p.precioInicial  = rs.getDouble("Precio_inicial");
-                p.estado         = rs.getInt("Estado");
+                p.precio = rs.getDouble("Precio");
+                p.stock = rs.getInt("Stock");
+                p.idTM = rs.getInt("Id_TM");
+                p.iva = rs.getDouble("Iva");
+                p.precioInicial = rs.getDouble("Precio_inicial");
+                p.estado = rs.getInt("Estado");
                 l.add(p);
             }
             return l;
@@ -134,17 +137,19 @@ public class Producto {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) return null;
+                if (!rs.next()) {
+                    return null;
+                }
                 Producto p = new Producto();
-                p.idProducto     = id;
+                p.idProducto = id;
                 p.nombreProducto = rs.getString("Nombre_producto");
                 p.precioUnitario = rs.getDouble("Precio_unitario");
-                p.precio         = rs.getDouble("Precio");
-                p.stock          = rs.getInt("Stock");
-                p.idTM           = rs.getInt("Id_TM");
-                p.iva            = rs.getDouble("Iva");
-                p.precioInicial  = rs.getDouble("Precio_inicial");
-                p.estado         = rs.getInt("Estado");
+                p.precio = rs.getDouble("Precio");
+                p.stock = rs.getInt("Stock");
+                p.idTM = rs.getInt("Id_TM");
+                p.iva = rs.getDouble("Iva");
+                p.precioInicial = rs.getDouble("Precio_inicial");
+                p.estado = rs.getInt("Estado");
                 return p;
             }
         }
@@ -163,7 +168,9 @@ public class Producto {
             ps.setInt(8, estado);
             ps.executeUpdate();
             try (ResultSet k = ps.getGeneratedKeys()) {
-                if (k.next()) this.idProducto = k.getInt(1);
+                if (k.next()) {
+                    this.idProducto = k.getInt(1);
+                }
             }
         }
     }
@@ -191,5 +198,19 @@ public class Producto {
             ps.executeUpdate();
         }
     }
-    
+
+    @Override
+    public String toString() {
+        return this.nombreProducto;
+    }
 }
+
+
+
+
+
+
+
+
+
+
