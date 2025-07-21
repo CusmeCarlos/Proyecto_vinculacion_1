@@ -33,37 +33,79 @@ public class ProductosController implements Initializable {
     @FXML
     private Tab tab0;
     @FXML
+    private Tab tab1;
+    @FXML
+    private TableColumn<?, ?> colum_num;
+    @FXML
+    private Tab List_Material;
+    @FXML
+    private TableView<?> tabla_lis_categoria;
+    @FXML
+    private TableColumn<?, ?> colum_categoria;
+    @FXML
     private Button btn_eliminar;
     @FXML
     private Button btn_editar;
     @FXML
-    private Tab tab1;
+    private TableView<?> tabla_tipo_material;
     @FXML
-    private ComboBox<?> selec_estado;
+    private TableColumn<?, ?> colum_material;
+    @FXML
+    private TableColumn<?, ?> colum_desc;
+    @FXML
+    private Button btn_eliminar1;
+    @FXML
+    private Button btn_editar1;
+    @FXML
+    private Tab Agg_Categoria_material;
+    @FXML
+    private TextField ingrese_nom_puesto;
+    @FXML
+    private Button btn_Agg_Cate;
+    @FXML
+    private ComboBox<?> selec_tipo_puesto;
+    @FXML
+    private TextField ingrese_descripcion;
+    @FXML
+    private Button btn_agg_mater;
+    @FXML
+    private Tab lista_tab;
+    @FXML
+    private ComboBox<?> filtrar_Producto;
+    @FXML
+    private TableView<?> table_Lista_de_salidas;
+    @FXML
+    private TableColumn<?, ?> colum_producto;
+    @FXML
+    private TableColumn<?, ?> colum_precio_u;
+    @FXML
+    private TableColumn<?, ?> colum_precio;
+    @FXML
+    private TableColumn<?, ?> colum_stock;
+    @FXML
+    private TableColumn<?, ?> colum_iva;
+    @FXML
+    private TableColumn<?, ?> colum_precio_i;
     @FXML
     private Tab Agregar_Producto;
     @FXML
-    private ImageView img_usuario;
+    private TextField ingrese_nom;
     @FXML
-    private TextField ingrese_nom_usuario;
+    private TextField ingrese_precioUni;
     @FXML
-    private TextField ingrese_apell_usuario;
+    private TextField ingrese_precio_base;
     @FXML
-    private TextField ingrese_correo;
+    private TextField ingrese_stock;
     @FXML
-    private TextField ingrese_telefono;
+    private ComboBox<?> seleccion_material;
     @FXML
-    private TextField ingrese_usuario;
+    private TextField ingrese_iva;
     @FXML
-    private TextField ingrese_contraseña;
+    private TextField ingrese_precioiNICIAL;
     @FXML
-    private Button btn_editar_perfil;
+    private ComboBox<?> selec_estado;
     @FXML
-    private ListView<?> List_usuarios;
-    @FXML
-    private TextField ingrese_nuevam_contraseña;
-    @FXML
-    private Button btn_agg_usuario;
+    private Button btn_agg_producto;
 
     /**
      * Initializes the controller class.
@@ -80,6 +122,19 @@ public class ProductosController implements Initializable {
     @FXML
     private void editarcategoria(ActionEvent event) {
     }
+
+    @FXML
+    private void eliminarmaterial(ActionEvent event) {
+    }
+
+    @FXML
+    private void editarmaterial(ActionEvent event) {
+    }
+
+
+
+
+
 
     
 }

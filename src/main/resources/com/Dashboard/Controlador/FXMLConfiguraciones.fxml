@@ -1,48 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.gluonhq.charm.glisten.mvc.View?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<View fx:id="primary" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="501.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLConfiguracionesController">
+<View fx:id="primary" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLConfiguracionesController">
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="20.0" style="-fx-background-color: #EFEFEF;" BorderPane.alignment="CENTER">
          <children>
-            <HBox prefHeight="595.0" prefWidth="350.0">
+            <!-- Sección Perfil -->
+            <VBox spacing="10.0">
                <children>
-                  <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="542.0" prefWidth="350.0" style="-fx-background-color: #fcfcfc;">
-                     <children>
-                        <Label layoutX="61.0" layoutY="28.0" text="Perfil" />
-                        <Button fx:id="btn_editarUsuario" layoutX="61.0" layoutY="47.0" mnemonicParsing="false" onAction="#acc_btn_editarUsuario" prefHeight="30.0" prefWidth="204.0" style="-fx-background-color: #f5f2f2; -fx-text-fill: black;" text="Editar Usuario" />
-                        <Button fx:id="btn_cerrarSesion" layoutX="61.0" layoutY="87.0" mnemonicParsing="false" onAction="#acc_btn_cerrarSesion" prefHeight="30.0" prefWidth="204.0" style="-fx-background-color: #e784ab; -fx-text-fill: black;" text="Cerrar Sesion" />
-                        <Label layoutX="61.0" layoutY="126.0" text="Pantalla" />
-                        <Button fx:id="btn_ActivarModoOscuro" layoutX="61.0" layoutY="151.0" mnemonicParsing="false" onAction="#acc_btn_ActivarModoOscuro" prefHeight="30.0" prefWidth="204.0" style="-fx-background-color: #f5f2f2; -fx-text-fill: black;" text="Activar Modo Oscuro" />
-                        <Label layoutX="61.0" layoutY="188.0" text="Accesibilidad" />
-                        <MenuButton fx:id="btn_temaDeLaApp" layoutX="59.0" layoutY="213.0" mnemonicParsing="false" onAction="#acc_btn_temaDeLaApp" prefHeight="27.0" prefWidth="207.0" text="Temas de la Aplicacion">
-                          <items>
-                            <MenuItem fx:id="item_tema1" mnemonicParsing="false" text="tema1" />
-                            <MenuItem fx:id="item_tema2" mnemonicParsing="false" text="tema2" />
-                          </items>
-                        </MenuButton>
-                        <Button fx:id="btn_Talkback" layoutX="61.0" layoutY="252.0" mnemonicParsing="false" onAction="#acc_btn_Talkback" prefHeight="30.0" prefWidth="204.0" style="-fx-background-color: #f5f2f2; -fx-text-fill: black;" text="Talkback (leer elementos de pantalla)" />
-                        <MenuButton fx:id="btn_TamanoTexto" layoutX="59.0" layoutY="298.0" mnemonicParsing="false" onAction="#acc_btn_TamanoTexto" prefHeight="27.0" prefWidth="207.0" text="Tamaño de texto">
-                           <items>
-                              <MenuItem fx:id="item_textopequeno" mnemonicParsing="false" text="pequeño" />
-                              <MenuItem fx:id="item_textomediano" mnemonicParsing="false" text="mediano" />
-                              <MenuItem fx:id="item_textogrande" mnemonicParsing="false" text="grande" />
-                           </items>
-                        </MenuButton>
-                     </children>
-                  </AnchorPane>
+                  <Label style="-fx-background-color: #f2f1ed; -fx-padding: 8 12;" text="Perfil">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  
+                  <Button fx:id="btn_editarUsuario" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_editarUsuario" prefHeight="35.0" style="-fx-background-color: #c4c4c4; -fx-text-fill: black; -fx-background-radius: 8; -fx-border-radius: 8;" text="Editar Usuario">
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font>
+                  </Button>
+                  
+                  <Button fx:id="btn_cerrarSesion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_cerrarSesion" prefHeight="35.0" style="-fx-background-color: #e784ab; -fx-text-fill: black; -fx-background-radius: 8; -fx-border-radius: 8;" text="Cerrar Sesión">
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font>
+                  </Button>
                </children>
-            </HBox>
+            </VBox>
+            
+            <!-- Sección Pantalla -->
+            <VBox prefWidth="310.0" spacing="10.0">
+               <children>
+                  <Label style="-fx-background-color: #f2f1ed; -fx-padding: 8 12;" text="Pantalla">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  
+                  <Button fx:id="btn_ActivarModoOscuro" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_ActivarModoOscuro" prefHeight="35.0" style="-fx-background-color: #c4c4c4; -fx-text-fill: black; -fx-background-radius: 8; -fx-border-radius: 8;" text="Activar Modo Oscuro">
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            
+            <!-- Sección Accesibilidad -->
+            <VBox spacing="10.0">
+               <children>
+                  <Label style="-fx-background-color: #f2f1ed; -fx-padding: 8 12;" text="Accesibilidad">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  
+                  <MenuButton fx:id="btn_temaDeLaApp" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_temaDeLaApp" prefHeight="35.0" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 8; -fx-background-radius: 8;" text="Temas de la Aplicación">
+                    <items>
+                      <MenuItem fx:id="item_tema1" mnemonicParsing="false" text="Tema 1" />
+                      <MenuItem fx:id="item_tema2" mnemonicParsing="false" text="Tema 2" />
+                    </items>
+                    <font>
+                       <Font name="System Bold" size="11.0" />
+                    </font>
+                  </MenuButton>
+                  
+                  <Button fx:id="btn_Talkback" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_Talkback" prefHeight="35.0" style="-fx-background-color: #c4c4c4; -fx-text-fill: black; -fx-background-radius: 8; -fx-border-radius: 8;" text="Talkback (Leer elementos de pantalla)">
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font>
+                  </Button>
+                  
+                  <MenuButton fx:id="btn_TamanoTexto" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_btn_TamanoTexto" prefHeight="35.0" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 8; -fx-background-radius: 8;" text="Tamaño de Texto">
+                     <items>
+                        <MenuItem fx:id="item_textopequeno" mnemonicParsing="false" text="Pequeño" />
+                        <MenuItem fx:id="item_textomediano" mnemonicParsing="false" text="Mediano" />
+                        <MenuItem fx:id="item_textogrande" mnemonicParsing="false" text="Grande" />
+                     </items>
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font>
+                  </MenuButton>
+               </children>
+            </VBox>
          </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
       </VBox>
    </center>
 </View>

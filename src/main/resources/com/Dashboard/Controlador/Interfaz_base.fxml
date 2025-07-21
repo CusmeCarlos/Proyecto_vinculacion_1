@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@interfaz_base.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@interfaz_base.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Interfaz_baseController">
    <bottom>
       <BottomNavigation prefHeight="76.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" stylesheets="@interfaz_base.css" BorderPane.alignment="CENTER">
           <actionItems>
@@ -79,18 +79,18 @@
    <top>
       <VBox id="top" alignment="CENTER" style="-fx-background-color: #42CB82;" stylesheets="@interfaz_base.css" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" nodeOrientation="LEFT_TO_RIGHT" prefWidth="367.0" VBox.vgrow="ALWAYS">
                <children>
-                  <Label fx:id="label_nombrepagina" alignment="CENTER" contentDisplay="CENTER" text="PAGINA 1" textFill="WHITE" HBox.hgrow="ALWAYS">
+                  <Label fx:id="label_nombrepagina" alignment="CENTER" contentDisplay="CENTER" text="INICIO" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
-                        <Font name="Roboto Bold" size="18.0" />
+                        <Font name="System Bold" size="18.0" />
                      </font>
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </Label>
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btn_usuario" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#acc_btn_usuario" style="-fx-background-color: transparent;" text="Usuario" HBox.hgrow="ALWAYS">
+                  <Button fx:id="btn_usuario" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#acc_btn_usuario" style="-fx-background-color: transparent;" text="Usuario" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -98,16 +98,13 @@
                            </image>
                         </ImageView>
                      </graphic>
-                     <font>
-                        <Font name="Roboto Medium" size="12.0" />
-                     </font>
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </Button>
                   <Button fx:id="btn_ajustes" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#acc_btn_ajustes" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
                      <graphic>
-                        <ImageView fitHeight="30.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="30.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../../../img/Configuracion%20icono.png" />
                            </image>
@@ -122,6 +119,6 @@
       </VBox>
    </top>
    <center>
-      <VBox fx:id="dynamicCenter" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER" />
+      <VBox fx:id="dynamicCenter" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="495.0" prefWidth="335.0" BorderPane.alignment="CENTER" />
    </center>
 </View>
