@@ -14,6 +14,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /**
@@ -30,8 +32,6 @@ public class LocalesController implements Initializable {
     @FXML
     private ComboBox<?> filtrar_local;
     @FXML
-    private ListView<?> List_locales;
-    @FXML
     private Button btn_eliminar;
     @FXML
     private Button btn_editar;
@@ -47,6 +47,12 @@ public class LocalesController implements Initializable {
     private TextField descripcion;
     @FXML
     private Button btn_agg_salida;
+    @FXML
+    private TableView<?> tabla_locales;
+    @FXML
+    private TableColumn<?, ?> colum_tipo_puesto;
+    @FXML
+    private TableColumn<?, ?> colum_descripcion_local;
 
     /**
      * Initializes the controller class.

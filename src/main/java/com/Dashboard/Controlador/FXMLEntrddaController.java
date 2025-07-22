@@ -18,6 +18,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -98,6 +100,22 @@ public class FXMLEntrddaController implements Initializable {
     private int id_proovedor;
 
     private int id_producto;
+    @FXML
+    private TabPane tab_pane;
+    @FXML
+    private Tab tab0;
+    @FXML
+    private Tab List_Proveedores;
+    @FXML
+    private TableColumn<?, ?> colum_num;
+    @FXML
+    private Tab Agg_Proveedor;
+    @FXML
+    private Tab tab1;
+    @FXML
+    private Tab lista_entradas_tab;
+    @FXML
+    private Tab Agregar_Entrada;
 
     /**
      * Initializes the controller class.
