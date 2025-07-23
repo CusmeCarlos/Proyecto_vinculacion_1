@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLSalidaController">
+<View maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLSalidaController">
    
    <center>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-width: 141; -fx-tab-min-height: 20; -fx-tab-max-width: 150;" styleClass="tab_pane" stylesheets="@fxmlsalida.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
@@ -47,11 +47,10 @@
                                     <TableView fx:id="table_Lista_de_salidas" maxHeight="310.0" minHeight="316.0" prefHeight="300.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                        <columns>
                                           <TableColumn fx:id="colum_num" prefWidth="50.0" text="#" />
-                                          <TableColumn fx:id="colum_proveedor" prefWidth="75.0" text="Proveedor" />
+                                          <TableColumn fx:id="colum_destino" prefWidth="75.0" text="Destino" />
                                           <TableColumn fx:id="colum_producto" prefWidth="70.0" text="Producto" />
                                           <TableColumn fx:id="colum_cantidad" prefWidth="70.0" text="Cantidad" />
                                           <TableColumn fx:id="colum_precio" prefWidth="60.0" text="Precio" />
-                                          <TableColumn fx:id="colum_iva" prefWidth="50.0" text="IVA" />
                                        </columns>
                                     </TableView>
                                     <HBox alignment="CENTER" spacing="15.0">
@@ -96,10 +95,10 @@
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField fx:id="txt_tipo" onAction="#acc_txt_tipo" prefHeight="32.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" />
+                                    <TextField fx:id="txt_tipo" onAction="#acc_txt_tipo" prefHeight="32.0" promptText="Ingresa el tipo de destino" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" />
                                     <HBox alignment="CENTER_RIGHT">
                                        <children>
-                                          <Button fx:id="btn_agregar_tipo" mnemonicParsing="false" onAction="#acc_btn_agregar_tipo" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Tipo">
+                                          <Button fx:id="btn_agregar_tipo" mnemonicParsing="false" onAction="#acc_btn_agregar_tipo" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Destino">
                                              <font>
                                                 <Font name="System Bold" size="12.0" />
                                              </font>

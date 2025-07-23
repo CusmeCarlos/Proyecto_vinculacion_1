@@ -4,8 +4,15 @@
  */
 package com.Dashboard.Controlador;
 
+import com.Modelo.SalidaDetallada;
+import com.Modelo.Producto;
+import com.Modelo.TipoDestino;
+import java.sql.Connection;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -14,6 +21,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * FXML Controller class
@@ -25,17 +33,17 @@ public class FXMLSalidaController implements Initializable {
     @FXML
     private ComboBox<?> cbox_filtrar_por;
     @FXML
-    private TableView<?> table_Lista_de_salidas;
+    private TableView<SalidaDetallada> table_Lista_de_salidas;
     @FXML
-    private TableColumn<?, ?> colum_proveedor;
+    private TableColumn<SalidaDetallada, Integer> colum_num;
     @FXML
-    private TableColumn<?, ?> colum_producto;
+    private TableColumn<SalidaDetallada, String> colum_destino;
     @FXML
-    private TableColumn<?, ?> colum_cantidad;
+    private TableColumn<SalidaDetallada, String> colum_producto;
     @FXML
-    private TableColumn<?, ?> colum_precio;
+    private TableColumn<SalidaDetallada, Integer> colum_cantidad;
     @FXML
-    private TableColumn<?, ?> colum_iva;
+    private TableColumn<SalidaDetallada, Double> colum_precio;
     @FXML
     private Button btn_eliminar;
     @FXML
@@ -43,9 +51,12 @@ public class FXMLSalidaController implements Initializable {
     @FXML
     private TextField txt_tipo;
     @FXML
-    private ComboBox<?> cbox_destino;
+    private ComboBox<TipoDestino> cbox_destino;
+    private int id_destino;
+    private int idUsuario;
     @FXML
-    private ComboBox<?> cbox_producto;
+    private ComboBox<Producto> cbox_producto;
+    private int id_producto;   
     @FXML
     private TextField txt_cantidad;
     @FXML
@@ -53,18 +64,43 @@ public class FXMLSalidaController implements Initializable {
     @FXML
     private TextField txt_precio;
     @FXML
-    private ComboBox<?> cbox_estado;
+    private ComboBox<String> cbox_estado;
+    private int estado;
     @FXML
     private Button btn_agregar_salida;
-    @FXML
-    private TableColumn<?, ?> colum_num;
+
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+     
+        cargarComboBoxProductos();
+        cargarComboBoxEstado();
+        cargarComboBoxDestino();
+        cargarusuarioId();
+        cargarinformaciondetablaSalida(idUsuario);
+        
+        
+        colum_num.setCellValueFactory(new PropertyValueFactory<>("num"));
+        colum_destino.setCellValueFactory(new PropertyValueFactory<>("nombreDestino"));
+        colum_producto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
+        colum_cantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
+        colum_precio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+        
+         
+        txt_cantidad.textProperty().addListener((obs, oldText, newText) -> {
+            if (!newText.matches("\\d*")) {
+                txt_cantidad.setText(oldText);
+            }
+        });
+
+        txt_precio.textProperty().addListener((obs, oldText, newText) -> {
+            if (!newText.matches("\\d*(\\.\\d{0,2})?")) {
+                txt_precio.setText(oldText); 
+            }
+        });
     }    
 
     @FXML
@@ -85,10 +121,28 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_destino(ActionEvent event) {
+                try {
+            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
+            if (DestinoSeleccionado != null) {
+                int idDestino = DestinoSeleccionado.getIdDestino();
+                id_destino = idDestino;
+                System.out.println(id_destino);
+            }
+        } catch (Exception e) {
+        }
     }
 
     @FXML
     private void acc_cbox_producto(ActionEvent event) {
+            try {
+            Producto ProductoSeleccionado = cbox_producto.getSelectionModel().getSelectedItem();
+            if (ProductoSeleccionado != null) {
+                int idProducto = ProductoSeleccionado.getIdProducto();
+                id_producto = idProducto;
+                System.out.println(id_producto);
+            }
+        } catch (Exception e) {
+        }
     }
 
     @FXML
@@ -105,10 +159,69 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_estado(ActionEvent event) {
+        String estadoSeleccionado = cbox_estado.getSelectionModel().getSelectedItem();
+        int estadoact = "Activo".equals(estadoSeleccionado) ? 1 : 0;
+        estado = estadoact;
+      
     }
 
     @FXML
     private void acc_btn_agregar_salida(ActionEvent event) {
     }
+  
+        
     
+    private void cargarComboBoxProductos() {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                List<Producto> lista = Producto.getAll(conn);
+                ObservableList<Producto> data = FXCollections.observableArrayList(lista);
+                cbox_producto.setItems(data);                
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+        
+    private void cargarComboBoxEstado() {
+        ObservableList<String> estados = FXCollections.observableArrayList("Activo", "Inactivo");
+        cbox_estado.setItems(estados);
+    }        
+        
+        private void cargarComboBoxDestino() {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                List<TipoDestino> lista = TipoDestino.getAll(conn);
+                ObservableList<TipoDestino> data = FXCollections.observableArrayList(lista);
+                cbox_destino.setItems(data);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }  
+
+    private void cargarusuarioId() {
+        try {
+            Connection conn = com.Database.Servicio_Conexion.conectar();
+            if (conn != null) {
+                idUsuario = com.Modelo.UsuariosDetallados.getUsuarioSesion().getIdUsuario();
+            } else {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    
+        private void cargarinformaciondetablaSalida(int idUsuarioActual) {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.getSalidasPorUsuario(conn, idUsuarioActual);
+                ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
+                table_Lista_de_salidas.setItems(data);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
