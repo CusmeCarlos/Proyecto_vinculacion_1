@@ -4,19 +4,27 @@
  */
 package com.Dashboard.Controlador;
 
+import com.Modelo.DetalleSalida;
 import com.Modelo.SalidaDetallada;
 import com.Modelo.Producto;
+import com.Modelo.Salida;
 import com.Modelo.TipoDestino;
 import java.sql.Connection;
 import java.net.URL;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -31,7 +39,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class FXMLSalidaController implements Initializable {
 
     @FXML
-    private ComboBox<?> cbox_filtrar_por;
+    private ComboBox<String> cbox_filtrar_por;
     @FXML
     private TableView<SalidaDetallada> table_Lista_de_salidas;
     @FXML
@@ -83,8 +91,8 @@ public class FXMLSalidaController implements Initializable {
         cargarinformaciondetablaSalida(idUsuario);
         
         
-        colum_num.setCellValueFactory(new PropertyValueFactory<>("num"));
-        colum_destino.setCellValueFactory(new PropertyValueFactory<>("nombreDestino"));
+        colum_num.setCellValueFactory(new PropertyValueFactory<>("idSalida"));
+        colum_destino.setCellValueFactory(new PropertyValueFactory<>("destino"));
         colum_producto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colum_cantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
         colum_precio.setCellValueFactory(new PropertyValueFactory<>("precio"));
@@ -109,10 +117,61 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_btn_eliminar(ActionEvent event) {
+            SalidaDetallada salidaAEliminar = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
+
+        if (salidaAEliminar != null) {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmar Eliminación");
+            alert.setHeaderText("¿Está seguro de que desea eliminar esta salida?");
+            alert.setContentText("Salida ID: " + salidaAEliminar.getIdSalida() + "\nProducto: " + salidaAEliminar.getNombreProducto());
+
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+                    if (conn != null) {
+                        conn.setAutoCommit(false); // Iniciar transacción
+
+                        try {
+                            // 1. Eliminar el DetalleSalida asociado
+                            // CRÍTICO: SalidaDetallada debe tener un getIdDetalle()
+                            //DetalleSalida detalle = new DetalleSalida();
+                            //detalle.setIdDetalle(salidaAEliminar.getIdDetalle()); // Asume que SalidaDetallada tiene este método
+                            //detalle.deactivate(conn); // O .delete(conn) si es eliminación física
+
+                            // 2. Eliminar la Salida principal
+                            Salida salida = new Salida();
+                            salida.setIdSalida(salidaAEliminar.getIdSalida());
+                            salida.delete(conn);
+
+                            conn.commit(); // Confirmar transacción
+                            mostrarAlerta("Éxito", "Salida eliminada correctamente.", Alert.AlertType.INFORMATION);
+                            cargarinformaciondetablaSalida(idUsuario); // Recargar la tabla
+                            limpiarCampos(); // Limpiar formulario y resetear estado
+                        } catch (SQLException e) {
+                            conn.rollback(); // Revertir transacción en caso de error
+                            throw e; // Relanzar la excepción para el catch externo
+                        } finally {
+                            conn.setAutoCommit(true); // Restaurar auto-commit
+                        }
+                    } else {
+                        mostrarAlerta("Error", "No se pudo conectar a la base de datos.", Alert.AlertType.ERROR);
+                    }
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                    mostrarAlerta("Error", "Error de base de datos al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    mostrarAlerta("Error", "Error inesperado al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+                }
+            }
+        } else {
+            mostrarAlerta("Advertencia", "Por favor, seleccione una salida para eliminar.", Alert.AlertType.WARNING);
+        }
+     
     }
 
     @FXML
-    private void acc_btn_editar(ActionEvent event) {
+    private void acc_btn_editar(ActionEvent event) {       
     }
 
     @FXML
@@ -134,12 +193,12 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_producto(ActionEvent event) {
-            try {
-            Producto ProductoSeleccionado = cbox_producto.getSelectionModel().getSelectedItem();
-            if (ProductoSeleccionado != null) {
-                int idProducto = ProductoSeleccionado.getIdProducto();
-                id_producto = idProducto;
-                System.out.println(id_producto);
+                try {
+            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
+            if (DestinoSeleccionado != null) {
+                int idDestino = DestinoSeleccionado.getIdDestino();
+                id_destino = idDestino;
+                System.out.println(id_destino);
             }
         } catch (Exception e) {
         }
@@ -149,9 +208,67 @@ public class FXMLSalidaController implements Initializable {
     private void acc_txt_cantidad(ActionEvent event) {
     }
 
+    // Verificación previa
+    private boolean existeDestino(Connection conn, String descripcion) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM Tipo_destino WHERE LOWER(descripcion_destino) = LOWER(?)";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, descripcion);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        }
+    }
+    
     @FXML
     private void acc_btn_agregar_tipo(ActionEvent event) {
+        
+        // 1. Obtener el texto ingresado
+    String descripcionDestino = txt_tipo.getText().trim();
+    
+    // 2. Validar que no esté vacío
+    if (descripcionDestino.isEmpty()) {
+        mostrarAlerta("Error", "Debe ingresar una descripción para el destino", Alert.AlertType.ERROR);
+        return;
     }
+    
+    
+    try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // 4. Crear nuevo objeto TipoDestino
+            TipoDestino nuevoDestino = new TipoDestino();
+            nuevoDestino.setDescripcionDestino(descripcionDestino);
+            
+            // Verificar duplicado antes de insertar
+            if (existeDestino(conn, descripcionDestino)) {
+            mostrarAlerta("Error", "Ya existe un destino con esa descripción", Alert.AlertType.ERROR);
+            return;
+            }
+            
+            // 5. Insertar en la base de datos usando save()
+            nuevoDestino.save(conn);
+            
+            // 6. Si llegamos aquí, la inserción fue exitosa
+            // Limpiar el campo de texto
+            txt_tipo.clear();
+            
+            // 7. Recargar el ComboBox de destinos
+            cargarComboBoxDestino();
+            
+            // 8. Mostrar mensaje de éxito
+            mostrarAlerta("Éxito", "Destino agregado correctamente", Alert.AlertType.INFORMATION);
+            
+            } else {
+            mostrarAlerta("Error", "No se pudo conectar a la base de datos", Alert.AlertType.ERROR);
+            }
+        } catch (SQLException e) {
+        e.printStackTrace();
+        
+    } catch (Exception e) {
+        e.printStackTrace();
+        mostrarAlerta("Error", "Error inesperado: " + e.getMessage(), Alert.AlertType.ERROR);
+    }
+}
+
 
     @FXML
     private void acc_txt_precio(ActionEvent event) {
@@ -167,6 +284,75 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_btn_agregar_salida(ActionEvent event) {
+            // 1. Validar que todos los campos estén completos
+    if (!validarCampos()) {
+        return;
+    }
+    
+     try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // Iniciar transacción
+            conn.setAutoCommit(false);
+            
+            try {
+                // 2. Crear y guardar la Salida principal
+                Salida nuevaSalida = new Salida();
+                nuevaSalida.setIdDestino(id_destino);
+                nuevaSalida.setIdUsuario(idUsuario);
+                
+                // Establecer fecha actual
+                java.time.LocalDate fechaActual = java.time.LocalDate.now();
+                nuevaSalida.setFecha(fechaActual.toString());
+                
+                // Guardar salida y obtener el ID generado
+                nuevaSalida.save(conn);
+                int idSalidaGenerado = nuevaSalida.getIdSalida();
+                
+                // 3. Crear y guardar el DetalleSalida
+                DetalleSalida nuevoDetalle = new DetalleSalida();
+                nuevoDetalle.setIdSalida(idSalidaGenerado);
+                nuevoDetalle.setIdProd(id_producto);
+                nuevoDetalle.setCant(Integer.parseInt(txt_cantidad.getText().trim()));
+                nuevoDetalle.setPrecio(Double.parseDouble(txt_precio.getText().trim()));
+                nuevoDetalle.setEstado(estado);
+                
+                // Guardar detalle
+                nuevoDetalle.save(conn);
+                
+                // Confirmar transacción
+                conn.commit();
+                
+                // 4. Limpiar campos después del éxito
+                limpiarCampos();
+                
+                // 5. Recargar la tabla
+                cargarinformaciondetablaSalida(idUsuario);
+                
+                // 6. Mostrar mensaje de éxito
+                mostrarAlerta("Éxito", "Salida agregada correctamente", Alert.AlertType.INFORMATION);
+                
+            } catch (Exception e) {
+                // Rollback en caso de error
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+            
+        } else {
+            mostrarAlerta("Error", "No se pudo conectar a la base de datos", Alert.AlertType.ERROR);
+        }
+        
+    } catch (NumberFormatException e) {
+        mostrarAlerta("Error", "Por favor, ingrese valores numéricos válidos para cantidad y precio", Alert.AlertType.ERROR);
+    } catch (SQLException e) {
+        e.printStackTrace();
+        mostrarAlerta("Error", "Error de base de datos: " + e.getMessage(), Alert.AlertType.ERROR);
+    } catch (Exception e) {
+        e.printStackTrace();
+        mostrarAlerta("Error", "Error inesperado: " + e.getMessage(), Alert.AlertType.ERROR);
+    }
+   
     }
   
         
@@ -213,10 +399,10 @@ public class FXMLSalidaController implements Initializable {
     }
     
     
-        private void cargarinformaciondetablaSalida(int idUsuarioActual) {
+    private void cargarinformaciondetablaSalida(int idUsuarioActual) {
         try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
             if (conn != null) {
-                List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.getSalidasPorUsuario(conn, idUsuarioActual);
+                List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.get20SalidasPorUsuario(conn, idUsuarioActual);
                 ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
                 table_Lista_de_salidas.setItems(data);
             }
@@ -224,4 +410,83 @@ public class FXMLSalidaController implements Initializable {
             e.printStackTrace();
         }
     }
+    
+   //Metodos de validaciones (Agregar Salida)
+    private boolean validarCampos() {
+    // Validar destino seleccionado
+    if (cbox_destino.getSelectionModel().getSelectedItem() == null) {
+        mostrarAlerta("Error", "Debe seleccionar un destino", Alert.AlertType.ERROR);
+        return false;
+    }
+    
+    // Validar producto seleccionado
+    if (cbox_producto.getSelectionModel().getSelectedItem() == null) {
+        mostrarAlerta("Error", "Debe seleccionar un producto", Alert.AlertType.ERROR);
+        return false;
+    }
+    
+    // Validar cantidad
+    if (txt_cantidad.getText().trim().isEmpty()) {
+        mostrarAlerta("Error", "Debe ingresar la cantidad", Alert.AlertType.ERROR);
+        return false;
+    } try {
+        int cantidad = Integer.parseInt(txt_cantidad.getText().trim());
+        if (cantidad <= 0) {
+            mostrarAlerta("Error", "La cantidad debe ser mayor a 0", Alert.AlertType.ERROR);
+            return false;
+        }
+    } catch (NumberFormatException e) {
+        mostrarAlerta("Error", "La cantidad debe ser un número válido", Alert.AlertType.ERROR);
+        return false;
+    }
+    
+    // Validar precio
+    if (txt_precio.getText().trim().isEmpty()) {
+        mostrarAlerta("Error", "Debe ingresar el precio", Alert.AlertType.ERROR);
+        return false;
+    } try {
+        double precio = Double.parseDouble(txt_precio.getText().trim());
+        if (precio <= 0) {
+            mostrarAlerta("Error", "El precio debe ser mayor a 0", Alert.AlertType.ERROR);
+            return false;
+        }
+    } catch (NumberFormatException e) {
+        mostrarAlerta("Error", "El precio debe ser un número válido", Alert.AlertType.ERROR);
+        return false;
+    }
+    
+    // Validar estado seleccionado
+    if (cbox_estado.getSelectionModel().getSelectedItem() == null) {
+        mostrarAlerta("Error", "Debe seleccionar un estado", Alert.AlertType.ERROR);
+        return false;
+    }
+    
+    return true;
+}
+
+    //Limpiar los campos después de agregar
+    private void limpiarCampos() {
+    cbox_destino.getSelectionModel().clearSelection();
+    cbox_producto.getSelectionModel().clearSelection();
+    txt_cantidad.clear();
+    txt_precio.clear();
+    cbox_estado.getSelectionModel().clearSelection();
+    
+    //Resetear variables
+    id_destino = 0;
+    id_producto = 0;
+    estado = 0;
+    }
+
+   //Metodo para mostrar alertas
+    private void mostrarAlerta(String titulo, String mensaje, Alert.AlertType tipo) {
+    Alert alert = new Alert(tipo);
+    alert.setTitle(titulo);
+    alert.setHeaderText(null);
+    alert.setContentText(mensaje);
+    alert.showAndWait();
+    }
+    
+        
+ 
 }

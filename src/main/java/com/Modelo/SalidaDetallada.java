@@ -9,6 +9,7 @@ package com.Modelo;
  * @author Usuario
  */
 public class SalidaDetallada {
+    private int idDetalle;
     private int idSalida;
     private String fecha;
     private int idDestino;
@@ -19,6 +20,9 @@ public class SalidaDetallada {
     private double precio;
 
     // Getters y setters
+    public int getIdDetalle() { return idDetalle; }
+    public void setIdDetalle(int idDetalle) { this.idDetalle = idDetalle; }
+    
     public int getIdSalida() { return idSalida; }
     public void setIdSalida(int idSalida) { this.idSalida = idSalida; }
 

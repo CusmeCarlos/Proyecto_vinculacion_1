@@ -106,6 +106,40 @@ public class UsuariosDetallados extends Usuario{
         }
         return lista;
     }
+    
+    
+    // Salidas por ID de usuario - Últimas 20 registros
+    public static List<SalidaDetallada> get20SalidasPorUsuario(Connection conn, int idUsuario) throws SQLException {
+    String sql =
+        "SELECT S.Id_salida, S.Fecha, TD.Id_destino, TD.Descripcion_destino, " +
+        "D.Id_prod, P.Nombre_producto, D.Cant, D.Precio " +
+        "FROM Salida S " +
+        "JOIN Tipo_destino TD ON S.Id_destino = TD.Id_destino " +
+        "JOIN Detalle_salida D ON S.Id_salida = D.Id_salida " +
+        "JOIN Productos P ON D.Id_prod = P.Id_producto " +
+        "WHERE S.Id_usuario = ? AND D.Estado = 1 " +
+        "ORDER BY S.Fecha DESC, S.Id_salida DESC " +
+        "LIMIT 20";
+
+    List<SalidaDetallada> lista = new ArrayList<>();
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, idUsuario);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            SalidaDetallada s = new SalidaDetallada();
+            s.setIdSalida(rs.getInt("Id_salida"));
+            s.setFecha(rs.getString("Fecha"));
+            s.setIdDestino(rs.getInt("Id_destino"));
+            s.setDestino(rs.getString("Descripcion_destino"));
+            s.setIdProducto(rs.getInt("Id_prod"));
+            s.setNombreProducto(rs.getString("Nombre_producto"));
+            s.setCantidad(rs.getInt("Cant"));
+            s.setPrecio(rs.getDouble("Precio"));
+            lista.add(s);
+        }
+    }
+    return lista;
+}
 
     // Locales por ID de usuario
     public static List<LocalDetallado> getLocalesPorUsuario(Connection conn, int idUsuario) throws SQLException {

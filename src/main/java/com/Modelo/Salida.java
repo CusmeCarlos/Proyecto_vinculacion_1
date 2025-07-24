@@ -110,7 +110,7 @@ public class Salida {
             ps.executeUpdate();
         }
     }
-
+/**
     public void delete(Connection conn) throws SQLException {
         String sql = "DELETE FROM Salida WHERE Id_salida=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -118,4 +118,30 @@ public class Salida {
             ps.executeUpdate();
         }
     }
+    public void deactivate(Connection conn) throws SQLException {
+        String sql = "UPDATE Detalle_salida SET Estado=0 WHERE Id_salida=?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idSalida);
+            ps.executeUpdate();
+        }
+    } 
+    * */
+    public void delete(Connection conn) throws SQLException {
+    String sqlUpdateDetalle = "UPDATE Detalle_salida SET Estado=0 WHERE Id_salida=?";
+    String sqlDeleteSalida = "DELETE FROM Salida WHERE Id_salida=?";
+
+    try (
+        PreparedStatement psUpdate = conn.prepareStatement(sqlUpdateDetalle);
+        PreparedStatement psDelete = conn.prepareStatement(sqlDeleteSalida)
+    ) {
+        // Primero actualizar Detalle_salida
+        psUpdate.setInt(1, idSalida);
+        psUpdate.executeUpdate();
+
+        // Luego eliminar de Salida
+        psDelete.setInt(1, idSalida);
+        psDelete.executeUpdate();
+    }
+}
+
 }
