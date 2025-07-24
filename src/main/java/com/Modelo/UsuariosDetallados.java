@@ -85,7 +85,7 @@ public class UsuariosDetallados extends Usuario{
             "JOIN Tipo_destino TD ON S.Id_destino = TD.Id_destino " +
             "JOIN Detalle_salida D ON S.Id_salida = D.Id_salida " +
             "JOIN Productos P ON D.Id_prod = P.Id_producto " +
-            "WHERE S.Id_usuario = ?";
+            "WHERE S.Id_usuario = ? AND D.Estado = 1 ";
 
         List<SalidaDetallada> lista = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(sql)) {

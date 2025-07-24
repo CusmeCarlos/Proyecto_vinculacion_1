@@ -50,49 +50,17 @@ public class Editar_SalidaController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        cargarComboBoxProductos();
-        cargarComboBoxEstado();
-        cargarComboBoxDestino();
-        cargarusuarioId();
-        
-        
-         txt_cantidad.textProperty().addListener((obs, oldText, newText) -> {
-            if (!newText.matches("\\d*")) {
-                txt_cantidad.setText(oldText);
-            }
-        });
 
-        txt_precio.textProperty().addListener((obs, oldText, newText) -> {
-            if (!newText.matches("\\d*(\\.\\d{0,2})?")) {
-                txt_precio.setText(oldText); 
-            }
-        });
     }    
 
     @FXML
     private void acc_cbox_destino(ActionEvent event) {
-                try {
-            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
-            if (DestinoSeleccionado != null) {
-                int idDestino = DestinoSeleccionado.getIdDestino();
-                id_destino = idDestino;
-                System.out.println(id_destino);
-            }
-        } catch (Exception e) {
-        }
+
     }
 
     @FXML
     private void acc_cbox_producto(ActionEvent event) {
-                try {
-            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
-            if (DestinoSeleccionado != null) {
-                int idDestino = DestinoSeleccionado.getIdDestino();
-                id_destino = idDestino;
-                System.out.println(id_destino);
-            }
-        } catch (Exception e) {
-        }        
+      
     }
 
     @FXML
@@ -106,9 +74,6 @@ public class Editar_SalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_estado(ActionEvent event) {
-        String estadoSeleccionado = cbox_estado.getSelectionModel().getSelectedItem();
-        int estadoact = "Activo".equals(estadoSeleccionado) ? 1 : 0;
-        estado = estadoact;
               
     }
 
@@ -120,47 +85,4 @@ public class Editar_SalidaController implements Initializable {
     private void acc_btn_actualizar(ActionEvent event) {
     }
     
-    
-    
-    
-        private void cargarComboBoxProductos() {
-        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
-            if (conn != null) {
-                List<Producto> lista = Producto.getAll(conn);
-                ObservableList<Producto> data = FXCollections.observableArrayList(lista);
-                cbox_producto.setItems(data);                
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-        
-    private void cargarComboBoxEstado() {
-        ObservableList<String> estados = FXCollections.observableArrayList("Activo", "Inactivo");
-        cbox_estado.setItems(estados);
-    }        
-        
-        private void cargarComboBoxDestino() {
-        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
-            if (conn != null) {
-                List<TipoDestino> lista = TipoDestino.getAll(conn);
-                ObservableList<TipoDestino> data = FXCollections.observableArrayList(lista);
-                cbox_destino.setItems(data);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }  
-
-    private void cargarusuarioId() {
-        try {
-            Connection conn = com.Database.Servicio_Conexion.conectar();
-            if (conn != null) {
-                idUsuario = com.Modelo.UsuariosDetallados.getUsuarioSesion().getIdUsuario();
-            } else {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 }

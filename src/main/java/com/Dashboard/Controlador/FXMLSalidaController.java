@@ -90,14 +90,24 @@ public class FXMLSalidaController implements Initializable {
         cargarusuarioId();
         cargarinformaciondetablaSalida(idUsuario);
         
+        // NUMERACIÓN INVERSA: El más reciente (arriba) tiene el número más alto
+        colum_num.setCellValueFactory(cellData -> {
+        int totalItems = table_Lista_de_salidas.getItems().size();
+        int index = table_Lista_de_salidas.getItems().indexOf(cellData.getValue());
+        int numeroMostrar = totalItems - index; // Inversión: último = mayor número
+        return new javafx.beans.property.SimpleIntegerProperty(numeroMostrar).asObject();
+        });
         
-        colum_num.setCellValueFactory(new PropertyValueFactory<>("idSalida"));
         colum_destino.setCellValueFactory(new PropertyValueFactory<>("destino"));
         colum_producto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colum_cantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
         colum_precio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         
-         
+        // Listener para actualizar numeración cuando cambien los datos
+        table_Lista_de_salidas.getItems().addListener((javafx.collections.ListChangeListener.Change<? extends SalidaDetallada> change) -> {
+        table_Lista_de_salidas.refresh(); // Refrescar numeración
+        }); 
+        
         txt_cantidad.textProperty().addListener((obs, oldText, newText) -> {
             if (!newText.matches("\\d*")) {
                 txt_cantidad.setText(oldText);
@@ -120,10 +130,12 @@ public class FXMLSalidaController implements Initializable {
             SalidaDetallada salidaAEliminar = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
 
         if (salidaAEliminar != null) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Confirmar Eliminación");
-            alert.setHeaderText("¿Está seguro de que desea eliminar esta salida?");
-            alert.setContentText("Salida ID: " + salidaAEliminar.getIdSalida() + "\nProducto: " + salidaAEliminar.getNombreProducto());
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmar Eliminación");
+        alert.setHeaderText("¿Está seguro de que desea eliminar esta salida?");
+        alert.setContentText("Destino: " + salidaAEliminar.getDestino() + 
+                            "\nProducto: " + salidaAEliminar.getNombreProducto() + 
+                            "\nCantidad: " + salidaAEliminar.getCantidad());
 
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -193,12 +205,12 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_producto(ActionEvent event) {
-                try {
-            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
-            if (DestinoSeleccionado != null) {
-                int idDestino = DestinoSeleccionado.getIdDestino();
-                id_destino = idDestino;
-                System.out.println(id_destino);
+            try {
+            Producto ProductoSeleccionado = cbox_producto.getSelectionModel().getSelectedItem();
+            if (ProductoSeleccionado != null) {
+                int idProducto = ProductoSeleccionado.getIdProducto();
+                id_producto = idProducto;
+                System.out.println(id_producto);
             }
         } catch (Exception e) {
         }
