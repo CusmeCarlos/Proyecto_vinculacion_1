@@ -193,12 +193,12 @@ public class FXMLSalidaController implements Initializable {
 
     @FXML
     private void acc_cbox_producto(ActionEvent event) {
-                try {
-            TipoDestino DestinoSeleccionado = cbox_destino.getSelectionModel().getSelectedItem();
-            if (DestinoSeleccionado != null) {
-                int idDestino = DestinoSeleccionado.getIdDestino();
-                id_destino = idDestino;
-                System.out.println(id_destino);
+            try {
+            Producto ProductoSeleccionado = cbox_producto.getSelectionModel().getSelectedItem();
+            if (ProductoSeleccionado != null) {
+                int idProducto = ProductoSeleccionado.getIdProducto();
+                id_producto = idProducto;
+                System.out.println(id_producto);
             }
         } catch (Exception e) {
         }
