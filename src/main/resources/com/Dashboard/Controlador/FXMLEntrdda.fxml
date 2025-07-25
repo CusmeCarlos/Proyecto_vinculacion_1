@@ -23,11 +23,12 @@
          <tabs>
             <Tab fx:id="tab0" styleClass="tab1" text="Proveedores">
                <content>
-                  <TabPane prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-max-width: 190; -fx-tab-min-width: 140;" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE">
+                  <TabPane fx:id="TabProveedor" prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-max-width: 190; -fx-tab-min-width: 140;" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE">
                      <tabs>
-                        <Tab fx:id="List_Proveedores" text="Lista de Proveedores">
+                        <Tab fx:id="TabListaProveedor" text="Lista de Proveedores">
                            <content>
                               <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
                                  <content>
                                     <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="15.0">
                                        <children>
@@ -75,7 +76,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab fx:id="Agg_Proveedor" text="Agregar Proveedor">
+                        <Tab fx:id="TabAgregarProveedor" text="Agregar Proveedor">
                            <content>
                               <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
                                  <content>
@@ -154,7 +155,7 @@
             </Tab>
             <Tab fx:id="tab1" styleClass="tab1" text="Entradas">
                <content>
-                  <TabPane prefHeight="404.0" prefWidth="306.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-min-width: 140; -fx-tab-max-width: 190;" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE">
+                  <TabPane fx:id="TabEntrada" prefHeight="404.0" prefWidth="306.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-min-width: 140; -fx-tab-max-width: 190;" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE">
                      <tabs>
                         <Tab fx:id="lista_entradas_tab" text="Lista de Entradas">
                            <content>
@@ -207,7 +208,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab fx:id="Agregar_Entrada" text="Agregar Entradas">
+                        <Tab fx:id="TabAgregarEntrada" text="Agregar Entradas">
                            <content>
                               <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
                                  <content>

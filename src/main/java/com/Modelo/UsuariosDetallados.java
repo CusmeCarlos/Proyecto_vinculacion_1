@@ -48,7 +48,7 @@ public class UsuariosDetallados extends Usuario{
     public static List<EntradaDetallada> getEntradasPorUsuario(Connection conn, int idUsuario) throws SQLException {
         String sql =
             "SELECT E.Id_entrada, E.Fecha, P.Id_proveedor, P.Nombre_proveedor, " +
-            "D.Id_prod, PR.Nombre_producto, D.Cant, D.Precio, D.Iva " +
+            "D.Id_prod, PR.Nombre_producto, D.Cant, D.Precio, D.Iva, D.Estado, D.Id_detalle " +
             "FROM Entrada E " +
             "JOIN Proveedor P ON E.Id_prov = P.Id_proveedor " +
             "JOIN Detalle_Entrada D ON E.Id_entrada = D.Id_entrada " +
@@ -70,6 +70,8 @@ public class UsuariosDetallados extends Usuario{
                 e.setCantidad(rs.getInt("Cant"));
                 e.setPrecio(rs.getDouble("Precio"));
                 e.setIva(rs.getDouble("Iva"));
+                e.setEstado(rs.getInt("Estado"));
+                e.setIdDetalle(rs.getInt("Id_detalle"));
                 lista.add(e);
             }
         }

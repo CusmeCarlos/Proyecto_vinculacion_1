@@ -8,24 +8,25 @@ package com.Modelo;
  *
  * @author Usuario
  */
-public class EntradaDetallada {
-    private int idEntrada;
-    private String fecha;
+public class EntradaDetallada extends Entrada {
     private int idProveedor;
     private String nombreProveedor;
     private int idProducto;
+    private int idDetalle;
     private String nombreProducto;
     private int cantidad;
     private double precio;
     private double iva;
+    private int estado;
 
     // Getters y setters
-    public int getIdEntrada() { return idEntrada; }
-    public void setIdEntrada(int idEntrada) { this.idEntrada = idEntrada; }
 
-    public String getFecha() { return fecha; }
-    public void setFecha(String fecha) { this.fecha = fecha; }
+    public int getIdDetalle() { return idDetalle; }
+    public void setIdDetalle(int idDetalle) { this.idDetalle = idDetalle; }
 
+    public int getEstado() { return estado; }
+    public void setEstado(int estado) { this.estado = estado; }
+    
     public int getIdProveedor() { return idProveedor; }
     public void setIdProveedor(int idProveedor) { this.idProveedor = idProveedor; }
 
