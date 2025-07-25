@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLEntrddaController">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLEntrddaController">
    <center>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #fafafa;" styleClass="tab_pane" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -21,9 +21,9 @@
                <content>
                   <VBox prefHeight="522.0" prefWidth="335.0">
                      <children>
-                        <TabPane prefHeight="579.0" prefWidth="335.0" tabClosingPolicy="UNAVAILABLE">
+                        <TabPane fx:id="TabProveedor" prefHeight="579.0" prefWidth="335.0" tabClosingPolicy="UNAVAILABLE">
                           <tabs>
-                            <Tab text="Lista de Proveedores">
+                            <Tab fx:id="TabListaProveedor" text="Lista de Proveedores">
                                  <content>
                                     <VBox prefHeight="200.0" prefWidth="100.0">
                                        <children>
@@ -54,7 +54,7 @@
                                     </VBox>
                                  </content>
                             </Tab>
-                            <Tab text="Agregar Proveedor">
+                            <Tab fx:id="TabAgregarProveedor" text="Agregar Proveedor">
                                  <content>
                                     <VBox prefHeight="200.0" prefWidth="100.0">
                                        <children>
@@ -127,9 +127,9 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <TabPane prefHeight="574.0" prefWidth="335.0" tabClosingPolicy="UNAVAILABLE">
+                        <TabPane fx:id="TabEntrada" prefHeight="574.0" prefWidth="335.0" tabClosingPolicy="UNAVAILABLE">
                           <tabs>
-                            <Tab text="Lista de Entradas">
+                            <Tab fx:id="TabListaEntrada" text="Lista de Entradas">
                                  <content>
                                     <VBox prefHeight="200.0" prefWidth="100.0">
                                        <children>
@@ -157,7 +157,7 @@
                                     </VBox>
                                  </content>
                             </Tab>
-                            <Tab text="Agregar Entradas">
+                            <Tab fx:id="TabAgregarEntrada" text="Agregar Entradas">
                                  <content>
                                     <VBox prefHeight="200.0" prefWidth="100.0">
                                        <children>
