@@ -21,26 +21,7 @@ public class MIndala extends Application {
     public void init() {
         AppViewManager.registerViewsAndDrawer();
         AppManager.getInstance().switchView("Login");
-    }
-
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Login1.fxml"));
-        Scene loginScene = new Scene(loader.load());
-        primaryStage.setTitle("Login");
-        primaryStage.setScene(loginScene);
-        primaryStage.show();
-
-    }
-
-    private void postInit(Scene scene) {
-        Swatch.RED.assignTo(scene);
-
-        scene.getStylesheets().add(MIndala.class.getResource("style.css").toExternalForm());
-        ((Stage) scene.getWindow()).getIcons().add(new Image(MIndala.class.getResourceAsStream("/icon.png")));
-    }
-
-    public static void main(String args[]) {
+        
         Connection conn = Servicio_Conexion.conectar();
         
         if (conn != null) {
@@ -64,6 +45,27 @@ public class MIndala extends Application {
         } else {
             System.err.println("❌ La conexión falló.");
         }
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Login1.fxml"));
+        Scene loginScene = new Scene(loader.load());
+        primaryStage.setTitle("Login");
+        primaryStage.setScene(loginScene);
+        primaryStage.show();
+
+    }
+
+    private void postInit(Scene scene) {
+        Swatch.RED.assignTo(scene);
+
+        scene.getStylesheets().add(MIndala.class.getResource("style.css").toExternalForm());
+        ((Stage) scene.getWindow()).getIcons().add(new Image(MIndala.class.getResourceAsStream("/icon.png")));
+    }
+
+    public static void main(String args[]) {
+        
         launch(args);
     }
 }

@@ -9,6 +9,7 @@ import com.Modelo.SalidaDetallada;
 import com.Modelo.Producto;
 import com.Modelo.Salida;
 import com.Modelo.TipoDestino;
+import java.io.IOException;
 import java.sql.Connection;
 import java.net.URL;
 import java.sql.PreparedStatement;
@@ -21,7 +22,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -30,6 +34,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -144,8 +150,7 @@ public class FXMLSalidaController implements Initializable {
                         conn.setAutoCommit(false); // Iniciar transacción
 
                         try {
-                            // 1. Eliminar el DetalleSalida asociado
-                            // CRÍTICO: SalidaDetallada debe tener un getIdDetalle()
+                            // 1. Eliminar el DetalleSalida asociado                           
                             //DetalleSalida detalle = new DetalleSalida();
                             //detalle.setIdDetalle(salidaAEliminar.getIdDetalle()); // Asume que SalidaDetallada tiene este método
                             //detalle.deactivate(conn); // O .delete(conn) si es eliminación física
@@ -183,7 +188,54 @@ public class FXMLSalidaController implements Initializable {
     }
 
     @FXML
-    private void acc_btn_editar(ActionEvent event) {       
+    private void acc_btn_editar(ActionEvent event) {
+        
+        // 1. Obtener el elemento seleccionado
+        SalidaDetallada salidaSeleccionada = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
+    
+        if (salidaSeleccionada == null) {
+            mostrarAlerta("Advertencia", "Por favor, seleccione una salida para editar.", Alert.AlertType.WARNING);
+            return;
+        }
+        
+        try {
+            // 2. Cargar el FXML de la ventana de edición
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Editar_Salida.fxml"));
+            Parent root = loader.load();
+        
+            // 3. Obtener el controlador de la ventana de edición
+            Editar_SalidaController editarController = loader.getController();
+        
+            // 4. Pasar los datos del registro seleccionado al controlador de edición
+            editarController.inicializarDatos(salidaSeleccionada, this);
+        
+            // 5. Crear y configurar la ventana modal
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Editar Salida");
+            modalStage.setScene(new Scene(root));
+        
+            // Configurar como modal
+            modalStage.initModality(Modality.WINDOW_MODAL);
+            modalStage.initOwner(btn_editar.getScene().getWindow());
+        
+            // Hacer que no se pueda redimensionar
+            modalStage.setResizable(false);
+        
+            // 6. Mostrar la ventana modal y esperar hasta que se cierre
+            modalStage.showAndWait();
+        
+        } catch (IOException e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de edición: " + e.getMessage(), Alert.AlertType.ERROR);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "Error inesperado: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+
+    // Método público para recargar la tabla desde el controlador de edición
+    public void recargarTabla() {
+    cargarinformaciondetablaSalida(idUsuario);
     }
 
     @FXML
