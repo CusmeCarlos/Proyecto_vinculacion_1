@@ -56,6 +56,8 @@ public class FXMLSalidaController implements Initializable {
     private ComboBox<?> cbox_estado;
     @FXML
     private Button btn_agregar_salida;
+    @FXML
+    private TableColumn<?, ?> colum_num;
 
     /**
      * Initializes the controller class.

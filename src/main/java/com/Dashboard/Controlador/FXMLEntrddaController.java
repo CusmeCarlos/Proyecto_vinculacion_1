@@ -103,6 +103,7 @@ public class FXMLEntrddaController implements Initializable {
     private int id_proovedor;
 
     private int id_producto;
+
     
     private List<Proveedor> listaProveedoresCompleta;
     private List<EntradaDetallada> listaEntradasCompleta;
@@ -116,10 +117,21 @@ public class FXMLEntrddaController implements Initializable {
     private Tab TabListaProveedor;
     @FXML
     private TabPane TabEntrada;
-    @FXML
-    private Tab TabListaEntrada;
     
     private Proveedor proveedorEnEdicion = null;
+
+    @FXML
+    private TabPane tab_pane;
+    @FXML
+    private Tab tab0; 
+    @FXML
+    private TableColumn<?, ?> colum_num;
+    @FXML
+    private Tab tab1; 
+    @FXML
+    private Tab lista_entradas_tab; 
+
+
     /**
      * Initializes the controller class.
      */

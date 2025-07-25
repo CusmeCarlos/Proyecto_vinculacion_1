@@ -15,7 +15,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<View fx:id="Login" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Login1Controller">
+<View fx:id="Login" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Login1Controller">
    <center>
       <VBox alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #42CB82;" BorderPane.alignment="CENTER">
          <children>
@@ -64,12 +64,12 @@
                         </PasswordField>
                      </children>
                   </HBox>
-                  <Button fx:id="btn_Ingresar" maxWidth="150" onAction="#acc_btn_ingresar" style="-fx-background-color: #f4ec3a; -fx-text-fill: black; -fx-background-radius: 5;" text="INGRESAR">
+                  <Button fx:id="btn_Ingresar" maxWidth="150" onAction="#acc_btn_ingresar" style="-fx-background-color: #f4ec3a; -fx-text-fill: black; -fx-background-radius: 5;" text="Ingresar">
                      <font>
-                        <Font name="Arial" size="13.0" />
+                        <Font name="System Bold" size="13.0" />
                      </font>
                   </Button>
-                  <Hyperlink fx:id="link" prefHeight="45.0" prefWidth="162.0" text="¿Olvidaste la contraseña?" textFill="#030202">
+                  <Hyperlink fx:id="link" opacity="0.93" prefHeight="45.0" prefWidth="162.0" text="¿Olvidaste la contraseña?" textFill="#403838">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
