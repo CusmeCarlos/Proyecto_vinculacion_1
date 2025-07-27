@@ -134,13 +134,14 @@ public class Proveedor {
     }
 
     public void save(Connection conn) throws SQLException {
-        String sql = "INSERT INTO Proveedor(Nombre_proveedor,Correo_proveedor,Telefono_proveedor,Ubicacion,Estado) VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO Proveedor(Nombre_proveedor,Correo_proveedor,Telefono_proveedor,Ubicacion,Estado,Id_usuario) VALUES(?,?,?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, nombre);
             ps.setString(2, correo);
             ps.setString(3, telefono);
             ps.setString(4, ubicacion);
             ps.setInt(5, estado);
+            ps.setInt(6, id_usuario);
             ps.executeUpdate();
             try (ResultSet k = ps.getGeneratedKeys()) {
                 if (k.next()) {
@@ -176,15 +177,3 @@ public class Proveedor {
         return this.nombre;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
