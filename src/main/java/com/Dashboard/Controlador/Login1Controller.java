@@ -1,5 +1,6 @@
 package com.Dashboard.Controlador;
 
+import com.Asistente.Asistente;
 import com.Database.Servicio_Conexion;
 import com.Modelo.DetalleEntradaDetallado;
 import com.Modelo.DetalleSalidaDetallado;
@@ -95,6 +96,9 @@ public class Login1Controller implements Initializable {
 
                 // Aquí puedes redirigir a otra vista si lo deseas
                 try {
+                    Asistente asistente = new Asistente();
+                asistente.iniciar();  // Iniciar el asistente (esto puede ser una interacción que inicie el flujo)
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Interfaz_base.fxml"));
                     Scene interfazBaseScene = new Scene(loader.load());
                     Stage stage = (Stage) btn_Ingresar.getScene().getWindow(); // Obtener la ventana actual
@@ -103,6 +107,8 @@ public class Login1Controller implements Initializable {
                     stage.show(); // Mostrar la nueva vista
                 } catch (IOException e) {
                     e.printStackTrace();
+                } catch (Exception ex) {
+                    Logger.getLogger(Login1Controller.class.getName()).log(Level.SEVERE, null, ex);
                 }
                 break;
             }

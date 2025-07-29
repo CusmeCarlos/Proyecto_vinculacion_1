@@ -4,10 +4,13 @@
  */
 package com.Dashboard.Controlador;
 
+import com.Asistente.Asistente;
 import com.gluonhq.charm.glisten.control.BottomNavigationButton;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -61,12 +64,19 @@ public class Interfaz_baseController implements Initializable {
         try {
             // Cargar la vista de Pagina_inicio.fxml al inicio
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
-            Parent nuevaPagina = loader.load();
             
+            Parent nuevaPagina = loader.load();
+        
             // Cambiar el contenido de dynamicCenter por la nueva página
+               Asistente asistente = new Asistente();
+            asistente.iniciar();
             dynamicCenter.getChildren().setAll(nuevaPagina);
+          
+       
         } catch (IOException e) {
             e.printStackTrace();
+        } catch (Exception ex) {
+            Logger.getLogger(Interfaz_baseController.class.getName()).log(Level.SEVERE, null, ex);
         }    
     } 
 

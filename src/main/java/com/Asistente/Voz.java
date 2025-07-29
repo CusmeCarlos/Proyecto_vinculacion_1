@@ -40,7 +40,7 @@ private static void speakWindows(String text) throws IOException {
     String fallbackVoice = "Microsoft Zira Desktop"; // Inglés
 
     String escapedText = text.replace("'", "''");
-/*
+
     String script = String.format("""
         powershell.exe -Command "Add-Type -AssemblyName System.Speech;
         $speak = New-Object System.Speech.Synthesis.SpeechSynthesizer;
@@ -52,9 +52,9 @@ private static void speakWindows(String text) throws IOException {
         }
         $speak.Speak('%s');"
         """, voiceName, voiceName, fallbackVoice, escapedText);
-*/
+
     try {
-        Process p = Runtime.getRuntime().exec("");
+        Process p = Runtime.getRuntime().exec(script);
         p.waitFor(); // Espera a que termine el TTS
     } catch (InterruptedException e) {
         e.printStackTrace();
