@@ -110,6 +110,8 @@ public class Salida {
             ps.executeUpdate();
         }
     }
+    
+    
 /**
     public void delete(Connection conn) throws SQLException {
         String sql = "DELETE FROM Salida WHERE Id_salida=?";
