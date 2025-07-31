@@ -55,6 +55,8 @@ public class Editar_SalidaController implements Initializable {
     private SalidaDetallada salidaAEditar;
     private FXMLSalidaController controladorPrincipal;
     
+    
+    
     /**
      * Initializes the controller class.
      */
@@ -208,7 +210,7 @@ public class Editar_SalidaController implements Initializable {
                     
                     // 5. Actualizar la tabla en el controlador principal
                     if (controladorPrincipal != null) {
-                        controladorPrincipal.recargarTabla();
+                        controladorPrincipal.recargarTablaConReajuste();
                     }
                     
                     // 6. Cerrar la ventana modal
@@ -253,6 +255,12 @@ public class Editar_SalidaController implements Initializable {
     private void cargarComboBoxEstado() {
         ObservableList<String> estados = FXCollections.observableArrayList("Activo", "Inactivo");
         cbox_estado.setItems(estados);
+        
+        // Preseleccionar "Activo" por defecto
+        cbox_estado.getSelectionModel().select("Activo");
+    
+        // También establecer la variable estado con el valor correspondiente
+        estado = 1; // 1 para Activo
     }        
         
     private void cargarComboBoxDestino() {

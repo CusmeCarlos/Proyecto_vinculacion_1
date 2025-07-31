@@ -5,6 +5,7 @@ package com.Modelo;
  * @author Usuario
  */
 public class SalidaDetallada {
+    private int numeroVisual; // Nueva propiedad para la numeración
     private int idDetalle;
     private int idSalida;
     private String fecha;
@@ -18,6 +19,15 @@ public class SalidaDetallada {
     private int estado;    
     
     // Getters y setters existentes
+    // Nuevo getter y setter para numeroVisual
+    public int getNumeroVisual() {
+        return numeroVisual;
+    }
+    
+    public void setNumeroVisual(int numeroVisual) {
+        this.numeroVisual = numeroVisual;
+    }
+    
     public int getIdDetalle() { return idDetalle; }
     public void setIdDetalle(int idDetalle) { this.idDetalle = idDetalle; }
     

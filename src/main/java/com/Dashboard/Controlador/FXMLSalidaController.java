@@ -24,12 +24,15 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -82,6 +85,9 @@ public class FXMLSalidaController implements Initializable {
     private int estado;
     @FXML
     private Button btn_agregar_salida;
+    
+    private int totalRegistros = 0; //
+    private String filtroActual = "Recientes"; // Variable para rastrear el filtro actual
 
 
     /**
@@ -94,16 +100,15 @@ public class FXMLSalidaController implements Initializable {
         cargarComboBoxEstado();
         cargarComboBoxDestino();
         cargarusuarioId();
-        cargarinformaciondetablaSalida(idUsuario);
         
-        // NUMERACIÓN INVERSA: El más reciente (arriba) tiene el número más alto
-        colum_num.setCellValueFactory(cellData -> {
-        int totalItems = table_Lista_de_salidas.getItems().size();
-        int index = table_Lista_de_salidas.getItems().indexOf(cellData.getValue());
-        int numeroMostrar = totalItems - index; // Inversión: último = mayor número
-        return new javafx.beans.property.SimpleIntegerProperty(numeroMostrar).asObject();
-        });
+        cargarTotalRegistros();
+        cargarinformaciondetablaSalidaConReajuste(idUsuario);
         
+        configurarComboBoxFiltro();
+        
+     
+        // NUMERACIÓN FIJA: Usar la propiedad numeroVisual del objeto
+        colum_num.setCellValueFactory(new PropertyValueFactory<>("numeroVisual"));
         colum_destino.setCellValueFactory(new PropertyValueFactory<>("destino"));
         colum_producto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colum_cantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
@@ -113,6 +118,11 @@ public class FXMLSalidaController implements Initializable {
         table_Lista_de_salidas.getItems().addListener((javafx.collections.ListChangeListener.Change<? extends SalidaDetallada> change) -> {
         table_Lista_de_salidas.refresh(); // Refrescar numeración
         }); 
+        
+        // Solo para refrescar si es necesario
+        table_Lista_de_salidas.getItems().addListener((javafx.collections.ListChangeListener.Change<? extends SalidaDetallada> change) -> {
+        table_Lista_de_salidas.refresh(); 
+        });
         
         txt_cantidad.textProperty().addListener((obs, oldText, newText) -> {
             if (!newText.matches("\\d*")) {
@@ -125,67 +135,287 @@ public class FXMLSalidaController implements Initializable {
                 txt_precio.setText(oldText); 
             }
         });
-    }    
+        
+    // listener para cambiar el texto del botón dinámicamente
 
-    @FXML
-    private void acc_cbox_filtrar_por(ActionEvent event) {
+    table_Lista_de_salidas.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+    actualizarTextoBotones();
+    });
     }
 
+    //Actualizar texto de botones según el filtro
+    private void actualizarTextoBotones() {
+    if ("Eliminados".equals(filtroActual)) {
+        btn_eliminar.setText("Restaurar");
+    } else {
+        btn_eliminar.setText("Eliminar");
+    }
+    }
+    
+    //Configurarcion de combobox filtros
+    private void configurarComboBoxFiltro() {
+    ObservableList<String> opcionesFiltro = FXCollections.observableArrayList(
+        "Recientes", // 
+        "Todos", 
+        "Eliminados"
+    );
+    cbox_filtrar_por.setItems(opcionesFiltro);
+    cbox_filtrar_por.getSelectionModel().select("Recientes"); // Seleccionar "Recientes" por defecto
+    filtroActual = "Recientes"; // Cambiar variable inicial
+    }   
+    
+    @FXML
+    private void acc_cbox_filtrar_por(ActionEvent event) {
+    String filtroSeleccionado = cbox_filtrar_por.getSelectionModel().getSelectedItem();
+    if (filtroSeleccionado != null) {
+        filtroActual = filtroSeleccionado;
+        
+        // Recargar la tabla según el filtro seleccionado
+        switch (filtroSeleccionado) {
+            case "Recientes":
+                // Cargar últimos 20 registros activos (vista inicial)
+                cargarinformaciondetablaSalidaConReajuste(idUsuario);
+                configurarBotonesParaTodos();
+                break;
+                
+            case "Todos":
+                // Cargar TODOS los registros ACTIVOS (sin límite)
+                cargarTodasLasSalidasActivasConReajuste(idUsuario);
+                configurarBotonesParaTodos();
+                break;
+                
+            case "Eliminados":
+                // Cargar TODOS los registros ELIMINADOS
+                cargarTodasLasSalidasEliminadasConReajuste(idUsuario);
+                configurarBotonesParaEliminados();
+                break;
+        }
+        
+        // Actualizar texto de botones
+        actualizarTextoBotones();
+    }
+}
+    
+    //Regresar al filtro inicial después de agregar
+    private void regresarAFiltroInicial() {
+    // Cambiar el filtro a "Todos" y cargar últimos 20 activos
+    filtroActual = "Recientes";
+    cbox_filtrar_por.getSelectionModel().select("Recientes");
+    
+    // Cargar vista inicial (últimos 20 activos) - NO todos los registros
+    cargarinformaciondetablaSalidaConReajuste(idUsuario);
+    
+    // Configurar botones para modo "Todos"
+    configurarBotonesParaTodos();
+    
+    System.out.println("Regresando al filtro inicial después de agregar registro");
+}
+    
+    private void configurarBotonesParaTodos() {
+    // En filtro "Todos": habilitar Editar y Eliminar
+    btn_editar.setDisable(false);
+    btn_eliminar.setDisable(false);
+    btn_eliminar.setText("Eliminar");
+}
+
+    private void configurarBotonesParaEliminados() {
+    // En filtro "Eliminados": deshabilitar Editar, habilitar Restaurar
+    btn_editar.setDisable(true);
+    btn_eliminar.setDisable(false); // MANTENER HABILITADO para restaurar
+    btn_eliminar.setText("Restaurar");
+}
+    
+    //Cargar TODAS las salidas activas (sin límite de 20)
+    private void cargarTodasLasSalidasActivasConReajuste(int idUsuarioActual) {
+    try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // Obtener TODOS los registros ACTIVOS (estado = 1) - sin límite
+            List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.getSalidasPorUsuario(conn, idUsuarioActual);
+            
+            // NUMERACIÓN CONSECUTIVA - SE REAJUSTA SIEMPRE
+            for (int i = 0; i < lista.size(); i++) {
+                SalidaDetallada salida = lista.get(i);
+                salida.setNumeroVisual(lista.size() - i); // Siempre consecutivo: n, n-1, n-2...
+            }
+            
+            ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
+            table_Lista_de_salidas.setItems(data);
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    }
+    
+    //Cargar TODAS las salidas eliminadas (sin límite de 20)
+    private void cargarTodasLasSalidasEliminadasConReajuste(int idUsuarioActual) {
+    try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // Obtener TODOS los registros ELIMINADOS (estado = 0) - sin límite
+            List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.getSalidasEliminadasPorUsuario(conn, idUsuarioActual);
+            
+            // NUMERACIÓN CONSECUTIVA - SE REAJUSTA SIEMPRE
+            for (int i = 0; i < lista.size(); i++) {
+                SalidaDetallada salida = lista.get(i);
+                salida.setNumeroVisual(lista.size() - i); // Siempre consecutivo: n, n-1, n-2...
+            }
+            
+            ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
+            table_Lista_de_salidas.setItems(data);
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    }
+    
+    
+
+    // 7. MODIFICAR el método acc_btn_eliminar para cambiar texto del botón dinámicamente
     @FXML
     private void acc_btn_eliminar(ActionEvent event) {
-            SalidaDetallada salidaAEliminar = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
+    SalidaDetallada salidaSeleccionada = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
 
-        if (salidaAEliminar != null) {
+    if (salidaSeleccionada != null) {
+        
+        // Verificar si estamos en el filtro "Eliminados" para restaurar
+        if ("Eliminados".equals(filtroActual)) {
+            restaurarSalida(salidaSeleccionada);
+            return;
+        }
+        
+        // Código existente para eliminar (cuando filtro es "Todos")
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmar Eliminación");
         alert.setHeaderText("¿Está seguro de que desea eliminar esta salida?");
-        alert.setContentText("Destino: " + salidaAEliminar.getDestino() + 
-                            "\nProducto: " + salidaAEliminar.getNombreProducto() + 
-                            "\nCantidad: " + salidaAEliminar.getCantidad());
+        alert.setContentText("Destino: " + salidaSeleccionada.getDestino() + 
+                            "\nProducto: " + salidaSeleccionada.getNombreProducto() + 
+                            "\nCantidad: " + salidaSeleccionada.getCantidad());
 
-            Optional<ButtonType> result = alert.showAndWait();
-            if (result.isPresent() && result.get() == ButtonType.OK) {
-                try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
-                    if (conn != null) {
-                        conn.setAutoCommit(false); // Iniciar transacción
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+                if (conn != null) {
+                    conn.setAutoCommit(false);
 
-                        try {
-                            // 1. Eliminar el DetalleSalida asociado                           
-                            //DetalleSalida detalle = new DetalleSalida();
-                            //detalle.setIdDetalle(salidaAEliminar.getIdDetalle()); // Asume que SalidaDetallada tiene este método
-                            //detalle.deactivate(conn); // O .delete(conn) si es eliminación física
+                    try {
+                        // Eliminación lógica: cambiar estado a 0 en DetalleSalida
+                        DetalleSalida detalle = new DetalleSalida();
+                        detalle.setIdDetalle(salidaSeleccionada.getIdDetalle());
+                        detalle.setIdSalida(salidaSeleccionada.getIdSalida());
+                        detalle.setIdProd(salidaSeleccionada.getIdProducto());
+                        detalle.setCant(salidaSeleccionada.getCantidad());
+                        detalle.setPrecio(salidaSeleccionada.getPrecio());
+                        detalle.setEstado(0); // Cambiar a eliminado
+                        
+                        detalle.update(conn); // Actualizar en lugar de eliminar
 
-                            // 2. Eliminar la Salida principal
-                            Salida salida = new Salida();
-                            salida.setIdSalida(salidaAEliminar.getIdSalida());
-                            salida.delete(conn);
-
-                            conn.commit(); // Confirmar transacción
-                            mostrarAlerta("Éxito", "Salida eliminada correctamente.", Alert.AlertType.INFORMATION);
-                            cargarinformaciondetablaSalida(idUsuario); // Recargar la tabla
-                            limpiarCampos(); // Limpiar formulario y resetear estado
-                        } catch (SQLException e) {
-                            conn.rollback(); // Revertir transacción en caso de error
-                            throw e; // Relanzar la excepción para el catch externo
-                        } finally {
-                            conn.setAutoCommit(true); // Restaurar auto-commit
-                        }
-                    } else {
-                        mostrarAlerta("Error", "No se pudo conectar a la base de datos.", Alert.AlertType.ERROR);
+                        conn.commit();
+                        mostrarAlerta("Éxito", "Salida eliminada correctamente.", Alert.AlertType.INFORMATION);
+                        recargarTablaConReajuste();
+                        limpiarCampos();
+                    } catch (SQLException e) {
+                        conn.rollback();
+                        throw e;
+                    } finally {
+                        conn.setAutoCommit(true);
                     }
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                    mostrarAlerta("Error", "Error de base de datos al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    mostrarAlerta("Error", "Error inesperado al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+                } else {
+                    mostrarAlerta("Error", "No se pudo conectar a la base de datos.", Alert.AlertType.ERROR);
                 }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                mostrarAlerta("Error", "Error de base de datos al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+            } catch (Exception e) {
+                e.printStackTrace();
+                mostrarAlerta("Error", "Error inesperado al eliminar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
             }
-        } else {
-            mostrarAlerta("Advertencia", "Por favor, seleccione una salida para eliminar.", Alert.AlertType.WARNING);
         }
-     
+    } else {
+        mostrarAlerta("Advertencia", "Por favor, seleccione una salida para eliminar.", Alert.AlertType.WARNING);
     }
+    }
+
+    //Restaurar salida eliminada
+    private void restaurarSalida(SalidaDetallada salidaARestaurar) {
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+    alert.setTitle("Confirmar Restauración");
+    alert.setHeaderText("¿Está seguro de que desea restaurar esta salida?");
+    alert.setContentText("Destino: " + salidaARestaurar.getDestino() + 
+                        "\nProducto: " + salidaARestaurar.getNombreProducto() + 
+                        "\nCantidad: " + salidaARestaurar.getCantidad());
+
+    Optional<ButtonType> result = alert.showAndWait();
+    if (result.isPresent() && result.get() == ButtonType.OK) {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                conn.setAutoCommit(false);
+
+                try {
+                    // Restaurar: cambiar estado a 1 en DetalleSalida
+                    DetalleSalida detalle = new DetalleSalida();
+                    detalle.setIdDetalle(salidaARestaurar.getIdDetalle());
+                    detalle.setIdSalida(salidaARestaurar.getIdSalida());
+                    detalle.setIdProd(salidaARestaurar.getIdProducto());
+                    detalle.setCant(salidaARestaurar.getCantidad());
+                    detalle.setPrecio(salidaARestaurar.getPrecio());
+                    detalle.setEstado(1); // Cambiar a activo
+                    
+                    detalle.update(conn);
+
+                    conn.commit();
+                    mostrarAlerta("Éxito", "Salida restaurada correctamente.", Alert.AlertType.INFORMATION);
+                    
+                    // Recargar la vista actual (eliminados)
+                    cargarTodasLasSalidasEliminadasConReajuste(idUsuario);
+                    
+                } catch (SQLException e) {
+                    conn.rollback();
+                    throw e;
+                } finally {
+                    conn.setAutoCommit(true);
+                }
+            } else {
+                mostrarAlerta("Error", "No se pudo conectar a la base de datos.", Alert.AlertType.ERROR);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "Error de base de datos al restaurar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "Error inesperado al restaurar la salida: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+}
+    
+    public void recargarTablaConReajuste() {
+    cargarTotalRegistros();
+    
+    // Recargar según el filtro actual
+    switch (filtroActual) {
+        case "Recientes":
+            // Vista inicial: últimos 20 activos
+            cargarinformaciondetablaSalidaConReajuste(idUsuario);
+            break;
+            
+        case "Todos":
+            // Todos los registros activos
+            cargarTodasLasSalidasActivasConReajuste(idUsuario);
+            break;
+            
+        case "Eliminados":
+            // Todos los registros eliminados
+            cargarTodasLasSalidasEliminadasConReajuste(idUsuario);
+            break;
+            
+        default:
+            // Fallback: vista inicial
+            cargarinformaciondetablaSalidaConReajuste(idUsuario);
+            break;
+    }
+    
+    table_Lista_de_salidas.refresh();
+}
+    
+    
 
     @FXML
     private void acc_btn_editar(ActionEvent event) {
@@ -233,10 +463,26 @@ public class FXMLSalidaController implements Initializable {
         }
     }
 
-    // Método público para recargar la tabla desde el controlador de edición
-    public void recargarTabla() {
-    cargarinformaciondetablaSalida(idUsuario);
-    }
+    // 1. NUEVO MÉTODO: Reset completo del estado después de agregar
+    void resetearEstadoDespuesDeAgregar() {
+    // 1. Resetear filtro a "Todos"
+    filtroActual = "Recientes";
+    cbox_filtrar_por.getSelectionModel().select("Recientes");
+    
+    // 2. Cargar vista inicial (últimos 20 activos)
+    cargarinformaciondetablaSalidaConReajuste(idUsuario);
+    
+    // 3. Configurar botones para modo "Todos"
+    configurarBotonesParaTodos();
+    
+    // 4. Limpiar selección de tabla
+    table_Lista_de_salidas.getSelectionModel().clearSelection();
+    
+    // 5. Refrescar tabla
+    table_Lista_de_salidas.refresh();
+    
+    System.out.println("Estado reseteado completamente - Filtro: " + filtroActual);
+}
 
     @FXML
     private void acc_txt_tipo(ActionEvent event) {
@@ -386,14 +632,17 @@ public class FXMLSalidaController implements Initializable {
                 // Confirmar transacción
                 conn.commit();
                 
-                // 4. Limpiar campos después del éxito
+                //Limpiar campos después del éxito
                 limpiarCampos();
                 
-                // 5. Recargar la tabla
-                cargarinformaciondetablaSalida(idUsuario);
-                
-                // 6. Mostrar mensaje de éxito
+                //Mostrar mensaje de éxito
                 mostrarAlerta("Éxito", "Salida agregada correctamente", Alert.AlertType.INFORMATION);
+                
+                // 
+                cambiarAPestanaListaSalidas();
+                
+                // Reset completo del estado
+                resetearEstadoDespuesDeAgregar();
                 
             } catch (Exception e) {
                 // Rollback en caso de error
@@ -418,7 +667,44 @@ public class FXMLSalidaController implements Initializable {
     }
    
     }
-  
+    
+ //Mejorar el método cambiarAPestanaListaSalidas
+    private void cambiarAPestanaListaSalidas() {
+    try {
+        Node current = btn_agregar_salida;
+        while (current != null && !(current instanceof TabPane)) {
+            current = current.getParent();
+        }
+        
+        if (current instanceof TabPane) {
+            TabPane tabPane = (TabPane) current;
+            
+            // Buscar la pestaña por múltiples criterios
+            for (Tab tab : tabPane.getTabs()) {
+                String tabText = tab.getText();
+                if (tabText != null) {
+                    String textoLower = tabText.toLowerCase();
+                    if (textoLower.contains("lista") || 
+                        textoLower.contains("salidas") || 
+                        textoLower.contains("list")) {
+                        
+                        tabPane.getSelectionModel().select(tab);
+                        System.out.println("✅ Cambiando a pestaña: " + tabText);
+                        return;
+                    }
+                }
+            }
+            
+            // Fallback: primera pestaña
+            if (tabPane.getTabs().size() > 0) {
+                tabPane.getSelectionModel().select(0);
+                System.out.println("✅ Cambiando a primera pestaña (fallback)");
+            }
+        }
+    } catch (Exception e) {
+        System.err.println("❌ Error al cambiar de pestaña: " + e.getMessage());
+    }
+}
         
     
     private void cargarComboBoxProductos() {
@@ -433,10 +719,15 @@ public class FXMLSalidaController implements Initializable {
         }
     }
         
-    private void cargarComboBoxEstado() {
+        private void cargarComboBoxEstado() {
         ObservableList<String> estados = FXCollections.observableArrayList("Activo", "Inactivo");
         cbox_estado.setItems(estados);
-    }        
+        // Preseleccionar "Activo" por defecto
+        cbox_estado.getSelectionModel().select("Activo");
+    
+        // También establecer la variable estado con el valor correspondiente
+        estado = 1; // 1 para Activo
+        }        
         
         private void cargarComboBoxDestino() {
         try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
@@ -462,18 +753,55 @@ public class FXMLSalidaController implements Initializable {
         }
     }
     
-    
-    private void cargarinformaciondetablaSalida(int idUsuarioActual) {
+    // AGREGAR ESTE MÉTODO
+    private void cargarTotalRegistros() {
         try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
             if (conn != null) {
-                List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.get20SalidasPorUsuario(conn, idUsuarioActual);
-                ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
-                table_Lista_de_salidas.setItems(data);
+                totalRegistros = com.Modelo.UsuariosDetallados.getTotalSalidasPorUsuario(conn, idUsuario);
+                System.out.println("Total de registros: " + totalRegistros); // Para debug
             }
         } catch (Exception e) {
             e.printStackTrace();
+            totalRegistros = 0;
         }
     }
+    
+    
+    // OPCIÓN A: CON REAJUSTE AUTOMÁTICO (numeración siempre consecutiva)
+    // Los números se reajustan después de eliminar: 5,4,3,2,1 → eliminar #3 → 4,3,2,1
+
+    private void cargarinformaciondetablaSalidaConReajuste(int idUsuarioActual) {
+    try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // 1. Obtener los últimos 20 registros
+            List<SalidaDetallada> lista = com.Modelo.UsuariosDetallados.get20SalidasPorUsuario(conn, idUsuarioActual);
+            
+            // 2. Obtener el TOTAL REAL de registros activos
+            int totalRegistrosActivos = com.Modelo.UsuariosDetallados.getTotalSalidasPorUsuario(conn, idUsuarioActual);
+            
+            // 3. ✅ NUMERACIÓN CORRECTA - Usar el total real
+            for (int i = 0; i < lista.size(); i++) {
+                SalidaDetallada salida = lista.get(i);
+                // El primer registro (más reciente) lleva el número más alto
+                salida.setNumeroVisual(totalRegistrosActivos - i);
+            }
+            
+            ObservableList<SalidaDetallada> data = FXCollections.observableArrayList(lista);
+            table_Lista_de_salidas.setItems(data);
+            
+            // Debug para verificar
+            System.out.println("📊 Total registros activos: " + totalRegistrosActivos);
+            System.out.println("📋 Registros mostrados: " + lista.size());
+            if (!lista.isEmpty()) {
+                System.out.println("🔢 Numeración: " + lista.get(0).getNumeroVisual() + 
+                                 " hasta " + lista.get(lista.size()-1).getNumeroVisual());
+            }
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+
     
    //Metodos de validaciones (Agregar Salida)
     private boolean validarCampos() {

@@ -85,7 +85,8 @@ public class UsuariosDetallados extends Usuario{
         "JOIN Tipo_destino TD ON S.Id_destino = TD.Id_destino " +
         "JOIN Detalle_salida D ON S.Id_salida = D.Id_salida " +
         "JOIN Productos P ON D.Id_prod = P.Id_producto " +
-        "WHERE S.Id_usuario = ? AND D.Estado = 1 ";
+        "WHERE S.Id_usuario = ? AND D.Estado = 1 " +
+        "ORDER BY S.Fecha DESC, S.Id_salida DESC"; // ⭐ CLAVE: Ordenar por fecha y ID descendente
 
     List<SalidaDetallada> lista = new ArrayList<>();
     try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -136,6 +137,60 @@ public class UsuariosDetallados extends Usuario{
         while (rs.next()) {
             SalidaDetallada s = new SalidaDetallada();
             
+            
+            s.setIdSalida(rs.getInt("Id_salida"));
+            s.setFecha(rs.getString("Fecha"));
+            s.setIdDestino(rs.getInt("Id_destino"));
+            s.setDestino(rs.getString("Descripcion_destino"));
+            s.setIdProducto(rs.getInt("Id_prod"));
+            s.setNombreProducto(rs.getString("Nombre_producto"));
+            s.setCantidad(rs.getInt("Cant"));
+            s.setPrecio(rs.getDouble("Precio"));
+            s.setIdDetalle(rs.getInt("Id_detalle"));  
+            s.setIdUsuario(rs.getInt("Id_usuario")); 
+            s.setEstado(rs.getInt("Estado"));  
+            
+            lista.add(s);
+        }
+    }
+    
+    return lista;
+}
+    
+    // Salida total, recuento total de registros.
+    public static int getTotalSalidasPorUsuario(Connection conn, int idUsuario) throws SQLException {
+    String sql = "SELECT COUNT(*) as total FROM Salida S " +
+                "JOIN Detalle_salida D ON S.Id_salida = D.Id_salida " +
+                "WHERE S.Id_usuario = ? AND D.Estado = 1";
+    
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, idUsuario);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            return rs.getInt("total");
+        }
+    }
+    return 0;
+    }
+    
+    // TODAS las salidas eliminadas por ID de usuario (sin límite de 20)
+    public static List<SalidaDetallada> getSalidasEliminadasPorUsuario(Connection conn, int idUsuario) throws SQLException {
+    String sql =
+        "SELECT D.Id_detalle, S.Id_salida, S.Fecha, S.Id_usuario, TD.Id_destino, TD.Descripcion_destino, " +
+        "D.Id_prod, P.Nombre_producto, D.Cant, D.Precio, D.Estado " +
+        "FROM Salida S " +
+        "JOIN Tipo_destino TD ON S.Id_destino = TD.Id_destino " +
+        "JOIN Detalle_salida D ON S.Id_salida = D.Id_salida " +
+        "JOIN Productos P ON D.Id_prod = P.Id_producto " +
+        "WHERE S.Id_usuario = ? AND D.Estado = 0 " +  // Estado = 0 para eliminados
+        "ORDER BY S.Fecha DESC, S.Id_salida DESC";  
+
+    List<SalidaDetallada> lista = new ArrayList<>();
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, idUsuario);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            SalidaDetallada s = new SalidaDetallada();
             
             s.setIdSalida(rs.getInt("Id_salida"));
             s.setFecha(rs.getString("Fecha"));
