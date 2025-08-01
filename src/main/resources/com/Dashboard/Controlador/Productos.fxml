@@ -41,18 +41,18 @@
                                                 </Label>
                                                 <TableView fx:id="tabla_lis_categoria" maxHeight="160.0" minHeight="180.0" prefHeight="160.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
-                                                      <TableColumn fx:id="colum_num" prefWidth="50.0" text="#" />
+                                                      <TableColumn fx:id="colum_num_categoria" prefWidth="50.0" text="#" />
                                                       <TableColumn fx:id="colum_categoria" prefWidth="255.0" text="Categoría" />
                                                    </columns>
                                                 </TableView>
                                                 <HBox alignment="CENTER" spacing="15.0">
                                                    <children>
-                                                      <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
+                                                      <Button fx:id="btn_eliminar_categoria" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
                                                       </Button>
-                                                      <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
+                                                      <Button fx:id="btn_editar_categoria" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
@@ -72,7 +72,7 @@
                                                 </Label>
                                                 <TableView fx:id="tabla_tipo_material" maxHeight="160.0" minHeight="180.0" prefHeight="160.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
-                                                      <TableColumn fx:id="colum_num" prefWidth="40.0" text="#" />
+                                                      <TableColumn fx:id="colum_num_material" prefWidth="40.0" text="#" />
                                                       <TableColumn fx:id="colum_material" prefWidth="120.0" text="Material" />
                                                       <TableColumn fx:id="colum_desc" prefWidth="145.0" text="Descripción" />
                                                    </columns>
@@ -209,9 +209,9 @@
                                           <!-- Lista de Productos Section -->
                                           <VBox spacing="8.0">
                                              <children>
-                                                <TableView fx:id="table_Lista_de_salidas" maxHeight="300.0" prefHeight="250.0" prefWidth="300.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
+                                                <TableView fx:id="table_Lista_de_productos" maxHeight="300.0" prefHeight="250.0" prefWidth="300.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
-                                                      <TableColumn fx:id="colum_num" prefWidth="50.0" text="#" />
+                                                      <TableColumn fx:id="colum_num_producto" prefWidth="50.0" text="#" />
                                                       <TableColumn fx:id="colum_producto" prefWidth="75.0" text="Nombre" />
                                                       <TableColumn fx:id="colum_precio_u" prefWidth="70.0" text="Precio/u" />
                                                       <TableColumn fx:id="colum_precio" prefWidth="70.0" text="Precio" />
@@ -222,12 +222,12 @@
                                                 </TableView>
                                                 <HBox alignment="CENTER" spacing="15.0">
                                                    <children>
-                                                      <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
+                                                      <Button fx:id="btn_eliminar_producto" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
                                                       </Button>
-                                                      <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
+                                                      <Button fx:id="btn_editar_producto" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>

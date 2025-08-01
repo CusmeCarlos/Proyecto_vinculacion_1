@@ -60,7 +60,7 @@ public class Interfaz_baseController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         try {
             // Cargar la vista de Pagina_inicio.fxml al inicio
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_Inicio.fxml"));
             Parent nuevaPagina = loader.load();
             
             // Cambiar el contenido de dynamicCenter por la nueva página
@@ -74,7 +74,7 @@ public class Interfaz_baseController implements Initializable {
     private void acc_btn_inicio(ActionEvent event) { 
         try {
             // Cargar la nueva vista de Pagina_inicio.fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_Inicio.fxml"));
             // Cargar el nodo raíz de Pagina_inicio
             Parent nuevaPagina = loader.load();
         
@@ -168,7 +168,7 @@ public class Interfaz_baseController implements Initializable {
     private void acc_btn_productos(ActionEvent event) {
         try {
             // Cargar la nueva vista de Productos.fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Productos.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Productos.fxmL"));
             Parent nuevaPagina = loader.load();
 
             // Verifica si dynamicCenter es nulo
