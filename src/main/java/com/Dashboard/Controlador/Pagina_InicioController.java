@@ -4,9 +4,17 @@
  */
 package com.Dashboard.Controlador;
 
+import com.Database.Servicio_Conexion;
+import com.Modelo.ProductoAnadido;
+import com.Modelo.ProductoBajoStock;
+import com.Modelo.ProductoVendido;
+import com.Modelo.Proveedor_frecuente;
+import com.Modelo.Venta;
 import com.gluonhq.charm.glisten.mvc.View;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -36,53 +44,53 @@ public class Pagina_InicioController implements Initializable {
     @FXML
     private Button btn_productos1;
     @FXML
-    private TableView<?> table_productos_vendidos;
+    private TableView<ProductoVendido> table_productos_vendidos;
     @FXML
-    private TableColumn<?, ?> colum_titulo;
+    private TableColumn<ProductoVendido, String> colum_titulo;
     @FXML
-    private TableColumn<?, ?> colum_total_vendido;
+    private TableColumn<ProductoVendido, Double> colum_total_vendido;
     @FXML
-    private TableColumn<?, ?> colum_cantidad_total;
+    private TableColumn<ProductoVendido, Integer> colum_cantidad_total;
     @FXML
-    private TableView<?> table_ultimas_ventas;
+    private TableView<Venta> table_ultimas_ventas;
     @FXML
-    private TableColumn<?, ?> colum_titulo_ventas;
+    private TableColumn<Venta, String> colum_titulo_ventas;
     @FXML
-    private TableColumn<?, ?> colum_fecha_ventas;
+    private TableColumn<Venta, String> colum_fecha_ventas;
     @FXML
-    private TableColumn<?, ?> colum_venta_total;
+    private TableColumn<Venta, Double> colum_venta_total;
     @FXML
-    private TableView<?> table_productos_anadidos;
+    private TableView<ProductoAnadido> table_productos_anadidos;
     @FXML
-    private TableColumn<?, ?> colum_nombre;
+    private TableColumn<ProductoAnadido, String> colum_nombre;
     @FXML
-    private TableColumn<?, ?> colum_categoria;
+    private TableColumn<ProductoAnadido, String> colum_categoria;
     @FXML
-    private TableColumn<?, ?> colum_fecha_anadidos;
+    private TableColumn<ProductoAnadido, String> colum_fecha_anadidos;
     @FXML
-    private TableColumn<?, ?> colum_precio_anadidos;
+    private TableColumn<ProductoAnadido, Double> colum_precio_anadidos;
     @FXML
-    private TableView<?> table_productos_menos_vendidos;
+    private TableView<ProductoVendido> table_productos_menos_vendidos;
     @FXML
-    private TableColumn<?, ?> colum_titulo_vendidos;
+    private TableColumn<ProductoVendido, String> colum_titulo_vendidos;
     @FXML
-    private TableColumn<?, ?> colum_total_vendido_menos;
+    private TableColumn<ProductoVendido, Double> colum_total_vendido_menos;
     @FXML
-    private TableColumn<?, ?> colum_cantidad_total_productos;
+    private TableColumn<ProductoVendido, Integer> colum_cantidad_total_productos;
     @FXML
-    private TableView<?> table_productos_bajos_stock;
+    private TableView<ProductoBajoStock> table_productos_bajos_stock;
     @FXML
-    private TableColumn<?, ?> colum_titulo_bajos;
+    private TableColumn<ProductoBajoStock, String> colum_titulo_bajos;
     @FXML
-    private TableColumn<?, ?> colum_stock_bajos;
+    private TableColumn<ProductoBajoStock, Integer> colum_stock_bajos;
     @FXML
-    private TableView<?> table_proveedores_frecuentes;
+    private TableView<Proveedor_frecuente> table_proveedores_frecuentes;
     @FXML
-    private TableColumn<?, ?> colum_nombre_proveedores;
+    private TableColumn<Proveedor_frecuente, String> colum_nombre_proveedores;
     @FXML
-    private TableColumn<?, ?> colum_telefono_proveedores;
+    private TableColumn<Proveedor_frecuente, String> colum_telefono_proveedores;
     @FXML
-    private TableColumn<?, ?> colum_correo_proveedores;
+    private TableColumn<Proveedor_frecuente, String> colum_correo_proveedores;
     @FXML
     private View Inicio;
 
@@ -91,9 +99,73 @@ public class Pagina_InicioController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        // Configurar las columnas para productos vendidos
+        colum_titulo.setCellValueFactory(cellData -> cellData.getValue().getNombreProductoProperty());
+        colum_cantidad_total.setCellValueFactory(cellData -> cellData.getValue().getCantidadVendidaProperty().asObject());
+        colum_total_vendido.setCellValueFactory(cellData -> cellData.getValue().getTotalVendidoProperty().asObject());
+
+        // Configurar las columnas para últimas ventas
+        colum_titulo_ventas.setCellValueFactory(cellData -> cellData.getValue().getTituloProperty());
+        colum_fecha_ventas.setCellValueFactory(cellData -> cellData.getValue().getFechaProperty());
+        colum_venta_total.setCellValueFactory(cellData -> cellData.getValue().getVentaTotalProperty().asObject());
+
+        // Configurar las columnas para proveedores frecuentes
+        colum_nombre_proveedores.setCellValueFactory(cellData -> cellData.getValue().getNombreProperty());
+        colum_telefono_proveedores.setCellValueFactory(cellData -> cellData.getValue().getTelefonoProperty());
+        colum_correo_proveedores.setCellValueFactory(cellData -> cellData.getValue().getCorreoProperty());
         
+        // Configurar las columnas para productos añadidos
+        colum_nombre.setCellValueFactory(cellData -> cellData.getValue().getNombreProperty());
+        colum_categoria.setCellValueFactory(cellData -> cellData.getValue().getCategoriaProperty());
+        colum_fecha_anadidos.setCellValueFactory(cellData -> cellData.getValue().getFechaAnadidoProperty());
+        colum_precio_anadidos.setCellValueFactory(cellData -> cellData.getValue().getPrecioProperty().asObject());
         
-        // TODO
-    }    
+        // Configurar las columnas para productos menos vendidos
+        colum_titulo_vendidos.setCellValueFactory(cellData -> cellData.getValue().getNombreProductoProperty());
+        colum_cantidad_total_productos.setCellValueFactory(cellData -> cellData.getValue().getCantidadVendidaProperty().asObject());
+        colum_total_vendido_menos.setCellValueFactory(cellData -> cellData.getValue().getTotalVendidoProperty().asObject());
+        
+        // Configurar las columnas para productos bajos en stock
+        colum_titulo_bajos.setCellValueFactory(cellData -> cellData.getValue().getNombreProductoProperty());
+        colum_stock_bajos.setCellValueFactory(cellData -> cellData.getValue().getStockProperty().asObject()); // Utiliza `asObject()` para valores numéricos
+        
+        // Cargar los datos en las tablas
+        cargarProductosVendidos();
+        cargarUltimasVentas();
+        cargarProveedoresFrecuentes();
+        
+        cargarProductosAnadidos();
+        cargarProductosMenosVendidos();
+        cargarProductosBajosStock();
+    }
     
-}
+    private void cargarProductosVendidos() {
+        ObservableList<ProductoVendido> productosVendidos = Servicio_Conexion.loadProductosVendidos();
+        table_productos_vendidos.setItems(productosVendidos);
+    }
+
+    private void cargarUltimasVentas() {
+        ObservableList<Venta> ventas = Servicio_Conexion.loadUltimasVentas();
+        table_ultimas_ventas.setItems(ventas);
+    }
+
+    private void cargarProveedoresFrecuentes() {
+        ObservableList<Proveedor_frecuente> proveedores = Servicio_Conexion.loadProveedoresFrecuentes();
+        table_proveedores_frecuentes.setItems(proveedores);
+    }
+    
+    private void cargarProductosAnadidos() {
+        ObservableList<ProductoAnadido> productoAnadido = Servicio_Conexion.loadProductosAnadidos(); // Cargar los productos añadidos desde la base de datos
+        table_productos_anadidos.setItems(productoAnadido); 
+    }
+    
+    private void cargarProductosMenosVendidos() {
+        ObservableList<ProductoVendido> productosMenosVendidos = Servicio_Conexion.loadProductosMenosVendidos();
+        table_productos_menos_vendidos.setItems(productosMenosVendidos);
+    }
+    
+    private void cargarProductosBajosStock() {
+        ObservableList<ProductoBajoStock> productosBajosStock = Servicio_Conexion.loadProductosBajosStock(); // Cargar los productos con bajo stock desde la base de datos
+        table_productos_bajos_stock.setItems(productosBajosStock);
+    }
+} //Fin de la clase
