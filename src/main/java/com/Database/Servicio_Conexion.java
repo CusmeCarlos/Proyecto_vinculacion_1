@@ -4,6 +4,11 @@
  */
 package com.Database;
 
+import com.Modelo.ProductoAnadido;
+import com.Modelo.ProductoBajoStock;
+import com.Modelo.ProductoVendido;
+import com.Modelo.Proveedor_frecuente;
+import com.Modelo.Venta;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -19,6 +24,10 @@ import java.io.File;
 import java.util.Optional;
 import com.gluonhq.charm.down.Services;
 import com.gluonhq.charm.down.plugins.StorageService;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 /**
  *
  * @author e_d_d
@@ -80,4 +89,176 @@ public class Servicio_Conexion {
         return userDir + File.separator + "db" + File.separator + DB_NAME;
     }
     }
+    
+    // Método para cargar productos vendidos
+    public static ObservableList<ProductoVendido> loadProductosVendidos() {
+        ObservableList<ProductoVendido> productosVendidos = FXCollections.observableArrayList();
+
+        String query = "SELECT Nombre_producto, SUM(de.Cant) AS cantidad_vendida, SUM(de.Cant * de.Precio) AS total_vendido " +
+                       "FROM Detalle_salida de " +
+                       "JOIN Productos p ON de.Id_prod = p.Id_producto " +
+                       "GROUP BY p.Id_producto";
+
+        try (Connection conn = Servicio_Conexion.conectar(); // Usamos Servicio_Conexion para obtener la conexión
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                String nombreProducto = rs.getString("Nombre_producto");
+                int cantidadVendida = rs.getInt("cantidad_vendida");
+                double totalVendido = rs.getDouble("total_vendido");
+
+                productosVendidos.add(new ProductoVendido(nombreProducto, cantidadVendida, totalVendido));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return productosVendidos;
+    }
+
+    // Método para cargar últimas ventas
+    public static ObservableList<Venta> loadUltimasVentas() {
+        ObservableList<Venta> ventas = FXCollections.observableArrayList();
+
+        String query = "SELECT p.Nombre_producto, e.Fecha, de.Cant * de.Precio AS total_venta " +
+                       "FROM Detalle_Entrada de " +
+                       "JOIN Entrada e ON de.Id_entrada = e.Id_entrada " +
+                       "JOIN Productos p ON de.Id_prod = p.Id_producto " +
+                       "ORDER BY e.Fecha DESC LIMIT 10";
+
+        try (Connection conn = Servicio_Conexion.conectar(); // Usamos Servicio_Conexion para obtener la conexión
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                String nombreProducto = rs.getString("Nombre_producto");
+                String fecha = rs.getString("Fecha");
+                double totalVenta = rs.getDouble("total_venta");
+
+                ventas.add(new Venta(nombreProducto, fecha, totalVenta));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return ventas;
+    }
+
+    // Método para cargar proveedores frecuentes
+    public static ObservableList<Proveedor_frecuente> loadProveedoresFrecuentes() {
+        ObservableList<Proveedor_frecuente> proveedores = FXCollections.observableArrayList();
+
+        String query = "SELECT Nombre_proveedor, Telefono_proveedor, Correo_proveedor FROM Proveedor ORDER BY Nombre_proveedor";
+
+        try (Connection conn = Servicio_Conexion.conectar(); // Usamos Servicio_Conexion para obtener la conexión
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                String nombre = rs.getString("Nombre_proveedor");
+                String telefono = rs.getString("Telefono_proveedor");
+                String correo = rs.getString("Correo_proveedor");
+
+                proveedores.add(new Proveedor_frecuente(nombre, telefono, correo));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return proveedores;
+    }
+    
+    public static ObservableList<ProductoAnadido> loadProductosAnadidos() {
+    ObservableList<ProductoAnadido> productosAnadidos = FXCollections.observableArrayList();
+
+    String query = "SELECT p.Nombre_producto, c.Descripcion AS categoria, p.Fecha_added, p.Precio " +
+                   "FROM Productos p " +
+                   "JOIN Categoria c ON p.Id_TM = c.Id_categoria " +
+                   "ORDER BY p.Fecha_added DESC";
+
+    try (Connection conn = Servicio_Conexion.conectar();
+         PreparedStatement stmt = conn.prepareStatement(query);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+            String nombre = rs.getString("Nombre_producto");
+            String categoria = rs.getString("categoria");
+            String fechaAnadido = rs.getString("Fecha_added");
+            double precio = rs.getDouble("Precio");
+
+            productosAnadidos.add(new ProductoAnadido(nombre, categoria, fechaAnadido, precio));
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return productosAnadidos;
 }
+    
+    public static ObservableList<ProductoVendido> loadProductosMenosVendidos() {
+    ObservableList<ProductoVendido> productosMenosVendidos = FXCollections.observableArrayList();
+
+    String query = "SELECT p.Nombre_producto, SUM(de.Cant) AS cantidad_vendida, SUM(de.Cant * de.Precio) AS total_vendido " +
+                   "FROM Detalle_salida de " +
+                   "JOIN Productos p ON de.Id_prod = p.Id_producto " +
+                   "GROUP BY p.Id_producto " +
+                   "ORDER BY cantidad_vendida ASC";
+
+    try (Connection conn = Servicio_Conexion.conectar();
+         PreparedStatement stmt = conn.prepareStatement(query);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+            String nombre = rs.getString("Nombre_producto");
+            int cantidadVendida = rs.getInt("cantidad_vendida");
+            double totalVendido = rs.getDouble("total_vendido");
+
+            productosMenosVendidos.add(new ProductoVendido(nombre, cantidadVendida, totalVendido));
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return productosMenosVendidos;
+}
+    
+    public static ObservableList<ProductoBajoStock> loadProductosBajosStock() {
+    ObservableList<ProductoBajoStock> productosBajosStock = FXCollections.observableArrayList();
+
+    String query = "SELECT Nombre_producto, Stock FROM Productos WHERE Stock < 10"; // Cambiar el valor según lo que definas como bajo stock
+
+    try (Connection conn = Servicio_Conexion.conectar();
+         PreparedStatement stmt = conn.prepareStatement(query);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+            String nombreProducto = rs.getString("Nombre_producto");
+            int stock = rs.getInt("Stock");
+
+            productosBajosStock.add(new ProductoBajoStock(nombreProducto, stock));
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return productosBajosStock;
+    }
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+} //fin del codigo 
