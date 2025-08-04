@@ -35,17 +35,11 @@ public class ProductosController implements Initializable {
     @FXML
     private Tab tab1;
     @FXML
-    private TableColumn<?, ?> colum_num;
-    @FXML
     private Tab List_Material;
     @FXML
     private TableView<?> tabla_lis_categoria;
     @FXML
     private TableColumn<?, ?> colum_categoria;
-    @FXML
-    private Button btn_eliminar;
-    @FXML
-    private Button btn_editar;
     @FXML
     private TableView<?> tabla_tipo_material;
     @FXML
@@ -72,8 +66,6 @@ public class ProductosController implements Initializable {
     private Tab lista_tab;
     @FXML
     private ComboBox<?> filtrar_Producto;
-    @FXML
-    private TableView<?> table_Lista_de_salidas;
     @FXML
     private TableColumn<?, ?> colum_producto;
     @FXML
@@ -106,6 +98,22 @@ public class ProductosController implements Initializable {
     private ComboBox<?> selec_estado;
     @FXML
     private Button btn_agg_producto;
+    @FXML
+    private TableColumn<?, ?> colum_num_categoria;
+    @FXML
+    private Button btn_eliminar_categoria;
+    @FXML
+    private Button btn_editar_categoria;
+    @FXML
+    private TableColumn<?, ?> colum_num_material;
+    @FXML
+    private TableView<?> table_Lista_de_productos;
+    @FXML
+    private TableColumn<?, ?> colum_num_producto;
+    @FXML
+    private Button btn_eliminar_producto;
+    @FXML
+    private Button btn_editar_producto;
 
     /**
      * Initializes the controller class.

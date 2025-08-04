@@ -27,6 +27,10 @@
       {
         "texto": "Ver inventario",
         "siguiente": "verInventario"
+      },
+         {
+        "texto": "Salir del asistente",
+        "siguiente": "fin"
       }
     ]
   },
@@ -136,7 +140,7 @@
       },
       {
         "texto": "No",
-        "siguiente": "productoPrecioUnitario"
+        "siguiente": "productoCantidad"
       }
     ]
   },

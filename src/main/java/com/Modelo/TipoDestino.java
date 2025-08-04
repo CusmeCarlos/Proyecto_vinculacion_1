@@ -94,4 +94,8 @@ public class TipoDestino {
             ps.executeUpdate();
         }
     }
+    @Override
+    public String toString() {
+        return this.descripcionDestino;
+    }
 }

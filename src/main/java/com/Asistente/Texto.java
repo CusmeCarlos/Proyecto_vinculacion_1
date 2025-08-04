@@ -71,29 +71,34 @@ public class Texto {
     
     // Escuchar una frase y procesarla
     public String escucharFrase() {
-        // Verificar que todo esté inicializado
-        if (!estaInicializado()) {
-            System.err.println("❌ El sistema de reconocimiento de voz no está inicializado correctamente");
-            return null;
-        }
-        
-        try {
-            System.out.println("🎤 Escuchando... (habla ahora)");
-            
+    // Verificar que todo esté inicializado
+    if (!estaInicializado()) {
+        System.err.println("❌ El sistema de reconocimiento de voz no está inicializado correctamente");
+        return null;
+    }
+
+    try {
+        int intentos = 0;
+        int maxIntentos = 3; // Número máximo de intentos
+        String resultado = null;
+
+        while (intentos < maxIntentos) {
+            System.out.println("🎤 Escuchando... (habla ahora) - Intento " + (intentos + 1));
+
             // Usar un timeout para evitar esperas infinitas
             long startTime = System.currentTimeMillis();
             long timeout = 5000; // 5 segundos de timeout
-            
+
             byte[] buffer = new byte[4096];
             boolean haySonido = false;
-            
+
             while (System.currentTimeMillis() - startTime < timeout) {
                 if (microphone.available() > 0) {
                     int bytesRead = microphone.read(buffer, 0, buffer.length);
                     if (bytesRead > 0) {
                         haySonido = true;
                         if (recognizer.acceptWaveForm(buffer, bytesRead)) {
-                            String resultado = recognizer.getResult();
+                            resultado = recognizer.getResult();
                             String texto = extraerTexto(resultado);
                             if (!texto.isEmpty()) {
                                 System.out.println("✅ Reconocido: " + texto);
@@ -102,8 +107,8 @@ public class Texto {
                         }
                     }
                 }
-                
-                // Pequeña pausa para no saturar el CPU
+
+                // Pausa para evitar saturar el CPU
                 try {
                     Thread.sleep(50);
                 } catch (InterruptedException e) {
@@ -111,21 +116,37 @@ public class Texto {
                     break;
                 }
             }
-            
-            // Si llegamos aquí, no se reconoció nada
+
+            // Si no se reconoció nada, aumentar el contador de intentos
             if (!haySonido) {
                 System.err.println("⚠️ No se detectó sonido del micrófono");
             } else {
                 System.err.println("⚠️ No se pudo reconocer el texto hablado");
             }
-            
-        } catch (Exception e) {
-            System.err.println("💥 Error al escuchar: " + e.getMessage());
-            e.printStackTrace();
+
+            intentos++;  // Aumenta el contador de intentos
+
+            // Pausa entre intentos para evitar sobrecargar el sistema
+            if (intentos < maxIntentos) {
+                System.out.println("⏳ Reintentando...");
+                Thread.sleep(1000); // Pausa de 1 segundo antes de reintentar
+            }
         }
-        
-        return null; // Devolver null en caso de error
+
+        // Si se alcanzaron los intentos máximos sin éxito
+        if (resultado == null) {
+            System.err.println("⚠️ No se pudo reconocer ninguna frase después de " + maxIntentos + " intentos.");
+        }
+
+    } catch (Exception e) {
+        System.err.println("💥 Error al escuchar: " + e.getMessage());
+        e.printStackTrace();
     }
+
+    // Devolver un mensaje para indicar que no se reconoció nada
+    return "No se reconoció ninguna frase";
+}
+
     
     // Detener el micrófono
     public void detenerMicrofono() {
