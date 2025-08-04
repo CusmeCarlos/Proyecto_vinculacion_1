@@ -96,8 +96,8 @@ public class Login1Controller implements Initializable {
 
                 // Aquí puedes redirigir a otra vista si lo deseas
                 try {
-                    Asistente asistente = new Asistente();
-                asistente.iniciar();  // Iniciar el asistente (esto puede ser una interacción que inicie el flujo)
+                  //  Asistente asistente = new Asistente();
+                //asistente.iniciar();  // Iniciar el asistente (esto puede ser una interacción que inicie el flujo)
 
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Interfaz_base.fxml"));
                     Scene interfazBaseScene = new Scene(loader.load());

@@ -25,7 +25,7 @@ public class Texto {
     // Inicializar el modelo de voz para Vosk
     public boolean inicializarModelo() {
         try {
-            System.out.println("sexo");
+        
             LibVosk.setLogLevel(org.vosk.LogLevel.WARNINGS);
             model = new Model("src/main/resources/model");
             recognizer = new Recognizer(model, 16000);

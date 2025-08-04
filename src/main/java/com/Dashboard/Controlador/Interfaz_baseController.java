@@ -64,20 +64,29 @@ public class Interfaz_baseController implements Initializable {
         try {
             // Cargar la vista de Pagina_inicio.fxml al inicio
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Pagina_inicio.fxml"));
-            
+    
             Parent nuevaPagina = loader.load();
-        
+ 
             // Cambiar el contenido de dynamicCenter por la nueva página
-               Asistente asistente = new Asistente();
-            asistente.iniciar();
+         
             dynamicCenter.getChildren().setAll(nuevaPagina);
-          
+           
+        //        Asistente asistente = new Asistente();
+         //   asistente.iniciar();
        
         } catch (IOException e) {
             e.printStackTrace();
         } catch (Exception ex) {
             Logger.getLogger(Interfaz_baseController.class.getName()).log(Level.SEVERE, null, ex);
         }    
+       
+        try {
+            Asistente asistente = new Asistente();
+               asistente.iniciar();
+        } catch (Exception ex) {
+            Logger.getLogger(Interfaz_baseController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+       
     } 
 
     @FXML
