@@ -1,0 +1,214 @@
+{
+  "inicio": {
+    "mensaje": "¿Desea usar el sistema de inventario?",
+    "opciones": [
+      {
+        "texto": "No",
+        "siguiente": "fin"
+      },
+      {
+        "texto": "Sí",
+        "siguiente": "decidir" 
+      }
+    ]
+  },
+  
+  "decidir": {
+    "mensaje": "¿Qué desea hacer?",
+    "opciones": [
+      {
+        "texto": "Agregar producto",
+        "siguiente": "agregarProducto"
+      },
+      {
+        "texto": "Agregar cliente",
+        "siguiente": "agregarCliente"
+      },
+      {
+        "texto": "Ver inventario",
+        "siguiente": "verInventario"
+      },
+         {
+        "texto": "Salir del asistente",
+        "siguiente": "fin"
+      }
+    ]
+  },
+  
+  "agregarProducto": {
+    "mensaje": "Se agregará un producto según la información que se pedirá",
+    "opciones": []
+  },
+  
+  "productoNombre": {
+    "mensaje": "Nombre del producto establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoPrecio": {
+    "mensaje": "Precio establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoCantidad": {
+    "mensaje": "Stock establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoPrecioUnitario": {
+    "mensaje": "Precio unitario establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoIVA": {
+    "mensaje": "IVA establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoPrecioInicial": {
+    "mensaje": "Precio inicial establecido correctamente",
+    "opciones": []
+  },
+  
+  "productoTipoMaterial": {
+    "mensaje": "Selecciona el tipo de material:",
+    "opciones": []
+  },
+  
+  "confirmarNombre": {
+    "mensaje": "¿Es correcto este nombre?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoNombre"
+      },
+      {
+        "texto": "No",
+        "siguiente": "agregarProducto"
+      }
+    ]
+  },
+  
+  "confirmarPrecio": {
+    "mensaje": "¿Es correcto este precio?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoPrecio"
+      },
+      {
+        "texto": "No",
+        "siguiente": "productoNombre"
+      }
+    ]
+  },
+  
+  "confirmarCantidad": {
+    "mensaje": "¿Es correcta esta cantidad?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoCantidad"
+      },
+      {
+        "texto": "No",
+        "siguiente": "productoPrecio"
+      }
+    ]
+  },
+  
+  "confirmarPrecioUnitario": {
+    "mensaje": "¿Es correcto este precio unitario?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoPrecioUnitario"
+      },
+      {
+        "texto": "No",
+        "siguiente": "productoCantidad"
+      }
+    ]
+  },
+  
+  "confirmarIVA": {
+    "mensaje": "¿Es correcto este porcentaje de IVA?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoIVA"
+      },
+      {
+        "texto": "No",
+        "siguiente": "productoCantidad"
+      }
+    ]
+  },
+  
+  "confirmarPrecioInicial": {
+    "mensaje": "¿Es correcto este precio inicial?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "productoPrecioInicial"
+      },
+      {
+        "texto": "No",
+        "siguiente": "productoIVA"
+      }
+    ]
+  },
+  
+  "productoAgregado": {
+    "mensaje": "Producto agregado exitosamente. ¿Deseas continuar?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "decidir"
+      },
+      {
+        "texto": "No",
+        "siguiente": "fin"
+      }
+    ]
+  },
+  
+  "agregarCliente": {
+    "mensaje": "Se agregará un cliente según la información que se pedirá",
+    "opciones": []
+  },
+  
+  "clienteNombre": {
+    "mensaje": "¿Cuál es el nombre del cliente?",
+    "opciones": []
+  },
+  
+  "clienteTelefono": {
+    "mensaje": "¿Cuál es el teléfono del cliente?",
+    "opciones": []
+  },
+  
+  "clienteAgregado": {
+    "mensaje": "Cliente agregado exitosamente. ¿Deseas continuar?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "decidir"
+      },
+      {
+        "texto": "No",
+        "siguiente": "fin"
+      }
+    ]
+  },
+  
+  "verInventario": {
+    "mensaje": "A continuación, te mostraremos el inventario.",
+    "opciones": []
+  },
+  
+  "fin": {
+    "mensaje": "Gracias por usar el sistema. ¡Hasta pronto!",
+    "opciones": []
+  }
+}

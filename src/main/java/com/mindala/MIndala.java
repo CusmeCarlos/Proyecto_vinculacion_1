@@ -1,5 +1,6 @@
 package com.mindala;
 
+import com.Asistente.Asistente;
 import com.Database.Servicio_Conexion;
 import com.mindala.controller_general.AppViewManager;
 import com.gluonhq.charm.glisten.application.AppManager;

@@ -10,7 +10,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>11</maven.compiler.release>
+        <maven.compiler.release>15</maven.compiler.release>
         <javafx.version>23.0.2</javafx.version>
         <charm.version>6.2.3</charm.version>
         <attach.version>4.0.22</attach.version>
@@ -152,6 +152,17 @@
             <version>3.8.6</version>
             <type>jar</type>
         </dependency>
+          <dependency>
+      <groupId>com.alphacephei</groupId>
+      <artifactId>vosk</artifactId>
+      <version>0.3.45</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+    <groupId>org.json</groupId>
+    <artifactId>json</artifactId>
+    <version>20240303</version>
+</dependency>
     </dependencies>
 
     <repositories>

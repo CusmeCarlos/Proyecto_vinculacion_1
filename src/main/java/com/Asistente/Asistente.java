@@ -1,0 +1,500 @@
+package com.Asistente;
+import com.Modelo.Producto;
+import com.Modelo.TipoDeMaterial;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+import org.json.JSONArray;
+import java.util.Scanner;
+
+public class Asistente {
+    private Dialogo dialogo;
+    private Voz voz;
+    private Texto texto;
+    private String estadoActual;
+    private Producto productoActual;
+    private Scanner scanner;
+    private boolean reconocimientoVozDisponible;
+    
+    public Asistente() throws Exception {
+        dialogo = new Dialogo("dialogo.json");
+        voz = new Voz();
+        texto = new Texto();
+        estadoActual = "inicio";
+        scanner = new Scanner(System.in);
+        
+        // Verificar si el reconocimiento de voz está disponible
+        reconocimientoVozDisponible = texto.estaInicializado();
+        
+        if (!reconocimientoVozDisponible) {
+            System.out.println("⚠️ El reconocimiento de voz no está disponible. Se usará entrada de texto manual.");
+        } else {
+            System.out.println("✅ Reconocimiento de voz inicializado correctamente.");
+        }
+    }
+    
+    // Método auxiliar para obtener entrada del usuario con validación
+    private String obtenerEntradaUsuario() {
+        if (reconocimientoVozDisponible) {
+            try {
+                System.out.println("Puedes hablar o escribir tu respuesta...");
+                String entrada = texto.escucharFrase();
+                
+                // Si el reconocimiento de voz devuelve algo válido, usarlo
+                if (entrada != null && !entrada.trim().isEmpty()) {
+                    return entrada.trim();
+                }
+                
+                // Si no funciona el reconocimiento, usar entrada manual
+                System.out.print("(No se detectó voz, escribe tu respuesta): ");
+                entrada = scanner.nextLine();
+                return entrada.trim();
+                
+            } catch (Exception e) {
+                System.err.println("Error en reconocimiento de voz: " + e.getMessage());
+                System.out.print("(Error en reconocimiento de voz, escribe tu respuesta): ");
+                return scanner.nextLine().trim();
+            }
+        } else {
+            // Solo entrada manual
+            System.out.print("Escribe tu respuesta: ");
+            return scanner.nextLine().trim();
+        }
+    }
+    
+    // Método auxiliar para obtener un número entero con validación y conversión de texto
+    private int obtenerNumeroEntero(String mensaje) {
+        while (true) {
+            try {
+                System.out.print(mensaje + " (puedes usar números o palabras como 'doce', 'veinticinco'): ");
+                String entrada = obtenerEntradaUsuario();
+                if (entrada.isEmpty()) {
+                    System.out.println("Por favor, ingresa un número válido.");
+                    continue;
+                }
+                
+                // Intentar convertir usando el conversor de texto a número
+                try {
+                    return ConversorTextoNumero.convertirTextoAEntero(entrada);
+                } catch (NumberFormatException e) {
+                    System.out.println("Error: No se pudo convertir '" + entrada + "' a número. " + 
+                                     "Puedes usar números (ej: 12) o palabras (ej: doce, veinticinco). Intenta de nuevo.");
+                }
+            } catch (Exception e) {
+                System.out.println("Error inesperado: " + e.getMessage() + ". Intenta de nuevo.");
+            }
+        }
+    }
+    
+    // Método auxiliar para obtener un número decimal con validación y conversión de texto
+    private double obtenerNumeroDecimal(String mensaje) {
+        while (true) {
+            try {
+                System.out.print(mensaje + " (puedes usar números o palabras como 'doce punto cinco', 'veinticinco'): ");
+                String entrada = obtenerEntradaUsuario();
+                if (entrada.isEmpty()) {
+                    System.out.println("Por favor, ingresa un número válido.");
+                    continue;
+                }
+                
+                // Manejar casos con "punto" o "coma" para decimales
+                entrada = preprocesarDecimal(entrada);
+                
+                // Intentar convertir usando el conversor de texto a número
+                try {
+                    return ConversorTextoNumero.convertirTextoANumero(entrada);
+                } catch (NumberFormatException e) {
+                    System.out.println("Error: No se pudo convertir '" + entrada + "' a número. " + 
+                                     "Puedes usar números (ej: 12.5) o palabras (ej: doce punto cinco). Intenta de nuevo.");
+                }
+            } catch (Exception e) {
+                System.out.println("Error inesperado: " + e.getMessage() + ". Intenta de nuevo.");
+            }
+        }
+    }
+    
+    // Método para preprocesar entradas decimales habladas
+    private String preprocesarDecimal(String entrada) {
+        // Convertir "punto" y "coma" a "."
+        entrada = entrada.toLowerCase()
+                         .replace(" punto ", ".")
+                         .replace(" coma ", ".")
+                         .replace("punto ", ".")
+                         .replace("coma ", ".")
+                         .replace(" punto", ".")
+                         .replace(" coma", ".");
+        
+        // Manejar casos como "doce punto cinco" -> intentar convertir las partes
+        if (entrada.contains(".")) {
+            String[] partes = entrada.split("\\.");
+            if (partes.length == 2) {
+                try {
+                    // Intentar convertir cada parte
+                    double parteEntera = ConversorTextoNumero.convertirTextoANumero(partes[0]);
+                    double parteDecimal = ConversorTextoNumero.convertirTextoANumero(partes[1]);
+                    
+                    // Construir el número decimal
+                    String decimalStr = String.valueOf(parteDecimal);
+                    if (parteDecimal < 10) {
+                        return parteEntera + ".0" + decimalStr.replace(".0", "");
+                    } else {
+                        return parteEntera + "." + decimalStr.replace(".0", "");
+                    }
+                } catch (NumberFormatException e) {
+                    // Si no se puede convertir, devolver la entrada original
+                    return entrada;
+                }
+            }
+        }
+        
+        return entrada;
+    }
+    
+    // Método auxiliar para obtener opción de menú con conversión de texto
+    private int obtenerOpcionMenu(int maxOpciones) {
+        while (true) {
+            try {
+                System.out.print("Elige una opción (1-" + maxOpciones + ") - puedes decir el número o escribirlo: ");
+                String entrada = obtenerEntradaUsuario();
+                
+                if (entrada.isEmpty()) {
+                    System.out.println("Por favor, selecciona una opción válida.");
+                    continue;
+                }
+                
+                int opcionSeleccionada;
+                try {
+                    opcionSeleccionada = ConversorTextoNumero.convertirTextoAEntero(entrada);
+                } catch (NumberFormatException e) {
+                    System.out.println("Error: No se pudo entender '" + entrada + "'. " +
+                                     "Puedes decir números como 'uno', 'dos' o escribir '1', '2', etc.");
+                    continue;
+                }
+                
+                if (opcionSeleccionada < 1 || opcionSeleccionada > maxOpciones) {
+                    System.out.println("Opción fuera de rango. Selecciona entre 1 y " + maxOpciones);
+                    continue;
+                }
+                
+                return opcionSeleccionada;
+                
+            } catch (Exception e) {
+                System.out.println("Error inesperado: " + e.getMessage() + ". Intenta de nuevo.");
+            }
+        }
+    }
+ public void iniciar() throws Exception {
+    try {
+        // Mostrar instrucciones iniciales
+        System.out.println("\n🎯 ¡Bienvenido al Sistema de Inventario!");
+
+        while (!estadoActual.equals("fin")) {
+            // Mostrar mensaje
+            String mensaje = dialogo.obtenerMensaje(estadoActual);
+            System.out.println("\n" + mensaje);
+            
+            try {
+                voz.speak(mensaje);
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            if (dialogo.tieneOpciones(estadoActual)) {
+                // Si hay opciones, mostrar opciones al usuario
+                JSONArray opciones = dialogo.obtenerOpciones(estadoActual);
+                for (int i = 0; i < opciones.length(); i++) {
+                    String textoOpcion = opciones.getJSONObject(i).getString("texto");
+                    voz.speak((i + 1) + ". " + textoOpcion);
+                    System.out.println((i + 1) + ". " + textoOpcion);
+                }
+                
+                // Obtener opción con validación y conversión de texto
+                int maxOpciones = opciones.length();
+                int opcionSeleccionada = obtenerOpcionMenu(maxOpciones);
+                
+                // Mostrar confirmación de la opción seleccionada
+                String textoOpcion = opciones.getJSONObject(opcionSeleccionada - 1).getString("texto");
+                voz.speak("Has seleccionado: " + opcionSeleccionada + ". " + textoOpcion);
+                System.out.println("✅ Has seleccionado: " + opcionSeleccionada + ". " + textoOpcion);
+                
+                // Cambiar estado según la opción seleccionada
+                estadoActual = dialogo.obtenerSiguienteEstado(estadoActual, opcionSeleccionada - 1);
+                
+            } else {
+                // Si no hay opciones, realizar acciones relacionadas con el estado
+                
+                // Verificar si es parte del proceso de creación de productos
+                if (esEstadoDeProducto(estadoActual)) {
+                    procesarCreacionProducto();
+                } else {
+                    // Manejar otros estados que no son de productos
+                    switch (estadoActual) {
+                        case "agregarCliente":
+                            // Lógica para agregar cliente (puedes implementar similar a productos)
+                            System.out.println("Funcionalidad de agregar cliente pendiente de implementar");
+                            estadoActual = "decidir";
+                            break;
+                            
+                        case "verInventario":
+                            // Lógica para ver inventario
+                            System.out.println("Funcionalidad de ver inventario pendiente de implementar");
+                            estadoActual = "decidir";
+                            break;
+                            
+                        default:
+                            estadoActual = "decidir";
+                            break;
+                    }
+                }
+            }
+        }
+        
+        // Mensaje final
+        String mensajeFinal = dialogo.obtenerMensaje(estadoActual);
+        System.out.println("\n" + mensajeFinal);
+        try {
+            voz.speak(mensajeFinal);
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz final: " + e.getMessage());
+        }
+        
+    } finally {
+        // Limpiar recursos
+        cerrarRecursos();
+    }
+}
+
+// Método auxiliar para verificar si un estado pertenece al proceso de productos
+private boolean esEstadoDeProducto(String estado) {
+    return estado.equals("agregarProducto") || 
+           estado.equals("productoNombre") || 
+           estado.equals("productoPrecio") || 
+           estado.equals("productoCantidad") || 
+           estado.equals("productoPrecioUnitario") || 
+           estado.equals("productoIVA") || 
+           estado.equals("productoPrecioInicial") || 
+           estado.equals("productoTipoMaterial") || 
+           estado.equals("productoAgregado") ||
+           estado.equals("confirmarNombre") ||
+           estado.equals("confirmarPrecio") ||
+           estado.equals("confirmarCantidad") ||
+           estado.equals("confirmarPrecioUnitario") ||
+           estado.equals("confirmarIVA") ||
+           estado.equals("confirmarPrecioInicial");
+}
+private void mostrarTiposDeMaterialReales() {
+    try {
+        // Descomentar y usar cuando tengas la conexión configurada
+        
+        Connection conn = com.Database.Servicio_Conexion.conectar(); // Implementa este método según tu configuración
+        List<TipoDeMaterial> materiales = TipoDeMaterial.getAll(conn);
+        
+        if (materiales.isEmpty()) {
+            System.out.println("No hay tipos de material disponibles.");
+            productoActual.setIdTM(1); // Valor por defecto
+            return;
+        }
+        
+        System.out.println("Tipos de material disponibles:");
+        StringBuilder opcionesVoz = new StringBuilder("Selecciona el tipo de material. Las opciones son: ");
+        
+        for (int i = 0; i < materiales.size(); i++) {
+            TipoDeMaterial material = materiales.get(i);
+            System.out.println((i + 1) + ". " + material.getDescripcionTp());
+            opcionesVoz.append((i + 1)).append(", ").append(material.getDescripcionTp()).append(". ");
+        }
+        
+        try {
+            voz.speak(opcionesVoz.toString());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int opcionMaterial = obtenerOpcionMenu(materiales.size());
+        TipoDeMaterial materialSeleccionado = materiales.get(opcionMaterial - 1);
+        productoActual.setIdTM(materialSeleccionado.getIdTM());
+        
+        System.out.println("✅ Tipo de material establecido: " + materialSeleccionado.getDescripcionTp() + 
+                          " (ID: " + materialSeleccionado.getIdTM() + ")");
+        try {
+            voz.speak("Has seleccionado: " + materialSeleccionado.getDescripcionTp());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        conn.close();
+        
+      
+        // Implementación temporal (reemplazar con el código de arriba cuando tengas la conexión)
+        //mostrarTiposDeMaterial();
+        
+    } catch (Exception e) {
+        System.err.println("Error al obtener tipos de material: " + e.getMessage());
+        productoActual.setIdTM(1); // Valor por defecto
+    }
+}
+    
+    // Método para cerrar todos los recursos
+    private void cerrarRecursos() {
+        try {
+            if (scanner != null) {
+                scanner.close();
+            }
+            if (texto != null) {
+                texto.cerrar();
+            }
+            System.out.println("✅ Recursos cerrados correctamente.");
+        } catch (Exception e) {
+            System.err.println("Error al cerrar recursos: " + e.getMessage());
+        }
+    }
+    
+ // Método separado para manejar la creación de productos
+private void crearProducto() {
+    try {
+        // Preguntar por voz el nombre del producto
+        String mensajeVoz = "Por favor, dime el nombre del producto que deseas agregar";
+        try {
+            voz.speak(mensajeVoz);
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        System.out.print("Escribe el nombre del producto: ");
+        String nombreProducto = obtenerEntradaUsuario();
+        if (nombreProducto.isEmpty()) {
+            System.out.println("El nombre del producto no puede estar vacío.");
+            estadoActual = "agregarProducto";
+            return;
+        }
+        productoActual.setNombreProducto(nombreProducto);
+        System.out.println("Nombre ingresado: " + nombreProducto);
+        
+        // Confirmar por voz
+        try {
+            voz.speak("Has ingresado: " + nombreProducto);
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        estadoActual = "confirmarNombre";
+        return;
+        
+    } catch (Exception e) {
+        System.err.println("Error al crear producto: " + e.getMessage());
+        estadoActual = "decidir";
+    }
+}
+
+// Método para manejar el proceso completo de creación de productos
+private void procesarCreacionProducto() throws SQLException {
+    switch (estadoActual) {
+        case "agregarProducto":
+            // Inicializar producto
+            productoActual = new Producto();
+            productoActual.setEstado(1); // Estado activo por defecto
+            crearProducto();
+            break;
+            
+        case "productoNombre":
+            // Preguntar precio por voz
+            try {
+                voz.speak("Ahora necesito que me digas el precio del producto");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            double precio = obtenerNumeroDecimal("Escribe el precio del producto");
+            productoActual.setPrecio(precio);
+            productoActual.setPrecioInicial(precio);
+            productoActual.setPrecioUnitario(precio);
+            System.out.println("Precio ingresado: $" + precio);
+            
+            try {
+                voz.speak("Has ingresado el precio: " + precio + " dolares");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarPrecio";
+            break;
+            
+        case "productoPrecio":
+            // Preguntar cantidad por voz
+            try {
+                voz.speak("Ahora necesito que me digas la cantidad o stock del producto");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            int cantidad = obtenerNumeroEntero("Escribe la cantidad del producto");
+            productoActual.setStock(cantidad);
+            System.out.println("Cantidad ingresada: " + cantidad + " unidades");
+            
+            try {
+                voz.speak("Has ingresado la cantidad: " + cantidad + " unidades");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarCantidad";
+            break;
+            
+        case "productoCantidad":
+         // Preguntar IVA por voz
+            try {
+                voz.speak("Ahora necesito que me digas el porcentaje de IVA que aplica al producto");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            double iva = obtenerNumeroDecimal("Escribe el porcentaje de IVA (ejemplo: 15 para 15%)");
+            productoActual.setIva(iva);
+            System.out.println("IVA ingresado: " + iva + "%");
+            
+            try {
+                voz.speak("Has ingresado el IVA: " + iva + " por ciento");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarIVA";
+            break;
+     
+            
+        case "productoIVA":
+           mostrarTiposDeMaterialReales();
+            estadoActual = "productoTipoMaterial";
+            break;
+            
+        case "productoPrecioInicial":
+            
+            
+        case "productoTipoMaterial":
+            // Guardar producto en base de datos si es necesario
+             Connection conn = com.Database.Servicio_Conexion.conectar(); // Implementa este método según tu configuración
+             productoActual.save(conn);
+            
+            System.out.println("\n🎉 ¡Producto creado exitosamente!");
+            mostrarResumenProducto();
+            estadoActual = "productoAgregado";
+            break;
+            
+        default:
+            estadoActual = "decidir";
+            break;
+    }
+}
+
+// Método auxiliar para mostrar el resumen del producto creado
+private void mostrarResumenProducto() {
+    System.out.println("   📦 Producto: " + productoActual.getNombreProducto());
+    System.out.println("   💰 Precio: $" + productoActual.getPrecio());
+    System.out.println("   💵 Precio Unitario: $" + productoActual.getPrecioUnitario());
+    System.out.println("   💲 Precio Inicial: $" + productoActual.getPrecioInicial());
+    System.out.println("   📊 Stock: " + productoActual.getStock() + " unidades");
+    System.out.println("   📈 IVA: " + productoActual.getIva() + "%");
+    System.out.println("   🏷️ Tipo Material ID: " + productoActual.getIdTM());
+    System.out.println("   ✅ Estado: " + (productoActual.getEstado() == 1 ? "Activo" : "Inactivo"));
+}
+}
