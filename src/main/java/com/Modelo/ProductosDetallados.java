@@ -204,5 +204,10 @@ public class ProductosDetallados extends Producto {
         }
         return lista;
     }
+
+    @Override
+    public String toString() {
+        return nombreProducto; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+    }
     
 }
