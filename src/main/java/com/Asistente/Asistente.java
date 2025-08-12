@@ -1,8 +1,14 @@
 package com.Asistente;
+import com.Modelo.Entrada;
 import com.Modelo.Producto;
+import com.Modelo.Proveedor;
+import com.Modelo.Salida;
 import com.Modelo.TipoDeMaterial;
+import com.Modelo.UsuariosDetallados;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.json.JSONArray;
 import java.util.Scanner;
@@ -15,7 +21,10 @@ public class Asistente {
     private Producto productoActual;
     private Scanner scanner;
     private boolean reconocimientoVozDisponible;
-    
+    private Entrada entradaActual;
+       private Salida salidaActual;
+       private UsuariosDetallados UsuarioActual = UsuariosDetallados.getUsuarioSesion() ;
+
     public Asistente() throws Exception {
         dialogo = new Dialogo("dialogo.json");
         voz = new Voz();
@@ -32,9 +41,16 @@ public class Asistente {
             System.out.println("✅ Reconocimiento de voz inicializado correctamente.");
         }
     }
-    
+    /*
+    |                    |
+    |----- Entradas -----|
+    |                    |
+    */
+     
     // Método auxiliar para obtener entrada del usuario con validación
-    private String obtenerEntradaUsuario() {
+   
+    
+     private String obtenerEntradaUsuario() {
         if (reconocimientoVozDisponible) {
             try {
                 System.out.println("Puedes hablar o escribir tu respuesta...");
@@ -61,8 +77,7 @@ public class Asistente {
             return scanner.nextLine().trim();
         }
     }
-    
-    // Método auxiliar para obtener un número entero con validación y conversión de texto
+      // Método auxiliar para obtener un número entero con validación y conversión de texto
     private int obtenerNumeroEntero(String mensaje) {
         while (true) {
             try {
@@ -149,7 +164,6 @@ public class Asistente {
         
         return entrada;
     }
-    
     // Método auxiliar para obtener opción de menú con conversión de texto
     private int obtenerOpcionMenu(int maxOpciones) {
         while (true) {
@@ -183,7 +197,14 @@ public class Asistente {
             }
         }
     }
- public void iniciar() throws Exception {
+     
+    /*
+    |                    |
+    |----- Procesos -----|
+    |                    |
+    */
+    
+    public void iniciar() throws Exception {
     try {
         // Mostrar instrucciones iniciales
         System.out.println("\n🎯 ¡Bienvenido al Sistema de Inventario!");
@@ -226,7 +247,12 @@ public class Asistente {
                 // Verificar si es parte del proceso de creación de productos
                 if (esEstadoDeProducto(estadoActual)) {
                     procesarCreacionProducto();
-                } else {
+                } else if (esEstadoDeEntrada(estadoActual)) {
+                    procesarCreacionEntrada();
+                } else if (esEstadoDeSalida(estadoActual)) {
+                        procesarCreacionSalida();
+                }
+                else {
                     // Manejar otros estados que no son de productos
                     switch (estadoActual) {
                         case "agregarCliente":
@@ -263,92 +289,11 @@ public class Asistente {
         cerrarRecursos();
     }
 }
-
-// Método auxiliar para verificar si un estado pertenece al proceso de productos
-private boolean esEstadoDeProducto(String estado) {
-    return estado.equals("agregarProducto") || 
-           estado.equals("productoNombre") || 
-           estado.equals("productoPrecio") || 
-           estado.equals("productoCantidad") || 
-           estado.equals("productoPrecioUnitario") || 
-           estado.equals("productoIVA") || 
-           estado.equals("productoPrecioInicial") || 
-           estado.equals("productoTipoMaterial") || 
-           estado.equals("productoAgregado") ||
-           estado.equals("confirmarNombre") ||
-           estado.equals("confirmarPrecio") ||
-           estado.equals("confirmarCantidad") ||
-           estado.equals("confirmarPrecioUnitario") ||
-           estado.equals("confirmarIVA") ||
-           estado.equals("confirmarPrecioInicial");
-}
-private void mostrarTiposDeMaterialReales() {
-    try {
-        // Descomentar y usar cuando tengas la conexión configurada
-        
-        Connection conn = com.Database.Servicio_Conexion.conectar(); // Implementa este método según tu configuración
-        List<TipoDeMaterial> materiales = TipoDeMaterial.getAll(conn);
-        
-        if (materiales.isEmpty()) {
-            System.out.println("No hay tipos de material disponibles.");
-            productoActual.setIdTM(1); // Valor por defecto
-            return;
-        }
-        
-        System.out.println("Tipos de material disponibles:");
-        StringBuilder opcionesVoz = new StringBuilder("Selecciona el tipo de material. Las opciones son: ");
-        
-        for (int i = 0; i < materiales.size(); i++) {
-            TipoDeMaterial material = materiales.get(i);
-            System.out.println((i + 1) + ". " + material.getDescripcionTp());
-            opcionesVoz.append((i + 1)).append(", ").append(material.getDescripcionTp()).append(". ");
-        }
-        
-        try {
-            voz.speak(opcionesVoz.toString());
-        } catch (Exception e) {
-            System.err.println("Error en síntesis de voz: " + e.getMessage());
-        }
-        
-        int opcionMaterial = obtenerOpcionMenu(materiales.size());
-        TipoDeMaterial materialSeleccionado = materiales.get(opcionMaterial - 1);
-        productoActual.setIdTM(materialSeleccionado.getIdTM());
-        
-        System.out.println("✅ Tipo de material establecido: " + materialSeleccionado.getDescripcionTp() + 
-                          " (ID: " + materialSeleccionado.getIdTM() + ")");
-        try {
-            voz.speak("Has seleccionado: " + materialSeleccionado.getDescripcionTp());
-        } catch (Exception e) {
-            System.err.println("Error en síntesis de voz: " + e.getMessage());
-        }
-        
-        conn.close();
-        
-      
-        // Implementación temporal (reemplazar con el código de arriba cuando tengas la conexión)
-        //mostrarTiposDeMaterial();
-        
-    } catch (Exception e) {
-        System.err.println("Error al obtener tipos de material: " + e.getMessage());
-        productoActual.setIdTM(1); // Valor por defecto
-    }
-}
     
-    // Método para cerrar todos los recursos
-    private void cerrarRecursos() {
-        try {
-            if (scanner != null) {
-                scanner.close();
-            }
-            if (texto != null) {
-                texto.cerrar();
-            }
-            System.out.println("✅ Recursos cerrados correctamente.");
-        } catch (Exception e) {
-            System.err.println("Error al cerrar recursos: " + e.getMessage());
-        }
-    }
     
+    // ----------- PRODUCTOS -----------------
+    
+        
  // Método separado para manejar la creación de productos
 private void crearProducto() {
     try {
@@ -485,7 +430,369 @@ private void procesarCreacionProducto() throws SQLException {
             break;
     }
 }
+//----------- ENTRADAS ------------------
 
+// Método separado para manejar la creación de entradas
+private void crearEntrada() {
+    try {
+        // Preguntar por voz el ID del proveedor
+        mostrarProveedoreslReales();
+        
+        estadoActual = "confirmarProveedor";
+        return;
+        
+    } catch (Exception e) {
+        System.err.println("Error al crear entrada: " + e.getMessage());
+        estadoActual = "decidir";
+    }
+}
+
+private void procesarCreacionEntrada() throws SQLException {
+    switch (estadoActual) {
+        case "agregarEntrada":
+            // Inicializar entrada
+            entradaActual = new Entrada();
+            crearEntrada();
+            break;
+            
+        case "entradaProveedor":
+            // Preguntar usuario por voz
+           
+            int idUsuario = this.UsuarioActual.getIdUsuario();//obtenerNumeroEntero("Escribe el ID del usuario responsable");
+            entradaActual.setIdUsuario(idUsuario);
+            System.out.println("ID de usuario ingresado: " + idUsuario);
+            /*
+            try {
+                voz.speak("Has ingresado el ID de usuario: " + idUsuario);
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            */
+            estadoActual = "confirmarUsuarioEntrada";
+            break;
+            
+        case "entradaUsuario":
+            // Preguntar fecha o usar fecha actual
+            try {
+                voz.speak("¿Deseas usar la fecha actual o ingresar una fecha específica?");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            System.out.println("1. Usar fecha actual (" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ")");
+            System.out.println("2. Ingresar fecha específica");
+            
+            int opcionFecha = obtenerOpcionMenu(2);
+            
+            if (opcionFecha == 1) {
+                entradaActual.setFecha(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            } else {
+                System.out.print("Ingresa la fecha (formato: YYYY-MM-DD): ");
+                String fecha = obtenerEntradaUsuario();
+                entradaActual.setFecha(fecha);
+            }
+            
+            System.out.println("Fecha establecida: " + entradaActual.getFecha());
+            
+            try {
+                voz.speak("Fecha establecida: " + entradaActual.getFecha());
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarFechaEntrada";
+            break;
+            
+        case "entradaFecha":
+            // Guardar entrada en base de datos
+            Connection conn = com.Database.Servicio_Conexion.conectar();
+            entradaActual.save(conn);
+            conn.close();
+            
+            System.out.println("\n🎉 ¡Entrada creada exitosamente!");
+            mostrarResumenEntrada();
+            estadoActual = "entradaAgregada";
+            break;
+            
+        default:
+            estadoActual = "decidir";
+            break;
+    }
+}
+
+//--------- SALIDAS -----------
+
+// Método separado para manejar la creación de salidas
+private void crearSalida() {
+    try {
+        // Preguntar por voz el ID del destino
+        String mensajeVoz = "Por favor, dime el ID del destino para esta salida";
+        try {
+            voz.speak(mensajeVoz);
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int idDestino = obtenerNumeroEntero("Escribe el ID del destino");
+        salidaActual.setIdDestino(idDestino);
+        System.out.println("ID de destino ingresado: " + idDestino);
+        
+        // Confirmar por voz
+        try {
+            voz.speak("Has ingresado el ID del destino: " + idDestino);
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        estadoActual = "confirmarDestino";
+        return;
+        
+    } catch (Exception e) {
+        System.err.println("Error al crear salida: " + e.getMessage());
+        estadoActual = "decidir";
+    }
+}
+
+// Método para procesar la creación de salidas
+private void procesarCreacionSalida() throws SQLException {
+    switch (estadoActual) {
+        case "agregarSalida":
+            // Inicializar salida
+            salidaActual = new Salida();
+            crearSalida();
+            break;
+            
+        case "salidaDestino":
+            // Preguntar usuario por voz
+            try {
+                voz.speak("Ahora necesito que me digas el ID del usuario responsable");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            int idUsuario = obtenerNumeroEntero("Escribe el ID del usuario responsable");
+            salidaActual.setIdUsuario(idUsuario);
+            System.out.println("ID de usuario ingresado: " + idUsuario);
+            
+            try {
+                voz.speak("Has ingresado el ID de usuario: " + idUsuario);
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarUsuarioSalida";
+            break;
+            
+        case "salidaUsuario":
+            // Preguntar fecha o usar fecha actual
+            try {
+                voz.speak("¿Deseas usar la fecha actual o ingresar una fecha específica?");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            System.out.println("1. Usar fecha actual (" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ")");
+            System.out.println("2. Ingresar fecha específica");
+            
+            int opcionFecha = obtenerOpcionMenu(2);
+            
+            if (opcionFecha == 1) {
+                salidaActual.setFecha(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            } else {
+                System.out.print("Ingresa la fecha (formato: YYYY-MM-DD): ");
+                String fecha = obtenerEntradaUsuario();
+                salidaActual.setFecha(fecha);
+            }
+            
+            System.out.println("Fecha establecida: " + salidaActual.getFecha());
+            
+            try {
+                voz.speak("Fecha establecida: " + salidaActual.getFecha());
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            
+            estadoActual = "confirmarFechaSalida";
+            break;
+            
+        case "salidaFecha":
+            // Guardar salida en base de datos
+            Connection conn = com.Database.Servicio_Conexion.conectar();
+            salidaActual.save(conn);
+            conn.close();
+            
+            System.out.println("\n🎉 ¡Salida creada exitosamente!");
+            mostrarResumenSalida();
+            estadoActual = "salidaAgregada";
+            break;
+            
+        default:
+            estadoActual = "decidir";
+            break;
+    }
+}
+
+
+
+
+
+    /*
+    |                    |
+    |----- Estados  -----|
+    |                    |
+    */
+   // Método auxiliar para verificar si un estado pertenece al proceso de productos
+private boolean esEstadoDeProducto(String estado) {
+    return estado.equals("agregarProducto") || 
+           estado.equals("productoNombre") || 
+           estado.equals("productoPrecio") || 
+           estado.equals("productoCantidad") || 
+           estado.equals("productoPrecioUnitario") || 
+           estado.equals("productoIVA") || 
+           estado.equals("productoPrecioInicial") || 
+           estado.equals("productoTipoMaterial") || 
+           estado.equals("productoAgregado") ||
+           estado.equals("confirmarNombre") ||
+           estado.equals("confirmarPrecio") ||
+           estado.equals("confirmarCantidad") ||
+           estado.equals("confirmarPrecioUnitario") ||
+           estado.equals("confirmarIVA") ||
+           estado.equals("confirmarPrecioInicial");
+}
+private boolean esEstadoDeEntrada(String estado) {
+    return estado.equals("agregarEntrada") || 
+           estado.equals("entradaProveedor") || 
+           estado.equals("entradaUsuario") || 
+           estado.equals("entradaFecha") || 
+           estado.equals("entradaAgregada") ||
+           estado.equals("confirmarProveedor") ||
+           estado.equals("confirmarUsuarioEntrada") ||
+           estado.equals("confirmarFechaEntrada");
+}
+private boolean esEstadoDeSalida(String estado) {
+    return estado.equals("agregarSalida") || 
+           estado.equals("salidaDestino") || 
+           estado.equals("salidaUsuario") || 
+           estado.equals("salidaFecha") || 
+           estado.equals("salidaAgregada") ||
+           estado.equals("confirmarDestino") ||
+           estado.equals("confirmarUsuarioSalida") ||
+           estado.equals("confirmarFechaSalida");
+}
+
+    /*
+    |                    |
+    |----- Mostrar  -----|
+    |                    |
+    */
+    
+    
+ 
+
+
+private void mostrarTiposDeMaterialReales() {
+    try {
+        // Descomentar y usar cuando tengas la conexión configurada
+        
+        Connection conn = com.Database.Servicio_Conexion.conectar(); // Implementa este método según tu configuración
+        List<TipoDeMaterial> materiales = TipoDeMaterial.getAll(conn);
+        
+        if (materiales.isEmpty()) {
+            System.out.println("No hay tipos de material disponibles.");
+            productoActual.setIdTM(1); // Valor por defecto
+            return;
+        }
+        
+        System.out.println("Tipos de material disponibles:");
+        StringBuilder opcionesVoz = new StringBuilder("Selecciona el tipo de material. Las opciones son: ");
+        
+        for (int i = 0; i < materiales.size(); i++) {
+            TipoDeMaterial material = materiales.get(i);
+            System.out.println((i + 1) + ". " + material.getDescripcionTp());
+            opcionesVoz.append((i + 1)).append(", ").append(material.getDescripcionTp()).append(". ");
+        }
+        
+        try {
+            voz.speak(opcionesVoz.toString());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int opcionMaterial = obtenerOpcionMenu(materiales.size());
+        TipoDeMaterial materialSeleccionado = materiales.get(opcionMaterial - 1);
+        productoActual.setIdTM(materialSeleccionado.getIdTM());
+        
+        System.out.println("✅ Tipo de material establecido: " + materialSeleccionado.getDescripcionTp() + 
+                          " (ID: " + materialSeleccionado.getIdTM() + ")");
+        try {
+            voz.speak("Has seleccionado: " + materialSeleccionado.getDescripcionTp());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        conn.close();
+        
+      
+        // Implementación temporal (reemplazar con el código de arriba cuando tengas la conexión)
+        //mostrarTiposDeMaterial();
+        
+    } catch (Exception e) {
+        System.err.println("Error al obtener tipos de material: " + e.getMessage());
+        productoActual.setIdTM(1); // Valor por defecto
+    }
+}
+private void mostrarProveedoreslReales() {
+    try {
+        // Descomentar y usar cuando tengas la conexión configurada
+        
+        Connection conn = com.Database.Servicio_Conexion.conectar(); // Implementa este método según tu configuración
+        List<Proveedor> proveedores = Proveedor.getAll(conn,this.UsuarioActual.getIdUsuario());
+        
+        if (proveedores.isEmpty()) {
+            System.out.println("No hay tipos de proveedores disponibles.");
+            entradaActual.setIdProv(1); // Valor por defecto
+            return;
+        }
+        
+        System.out.println("Tipos de material disponibles:");
+        StringBuilder opcionesVoz = new StringBuilder("Selecciona el proveedor. Las opciones son: ");
+        
+        for (int i = 0; i < proveedores.size(); i++) {
+            Proveedor proveedor = proveedores.get(i);
+            System.out.println((i + 1) + ". " + proveedor.getNombre());
+            opcionesVoz.append((i + 1)).append(", ").append(proveedor.getNombre()).append(". ");
+        }
+        
+        try {
+            voz.speak(opcionesVoz.toString());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int opcionProveedor= obtenerOpcionMenu(proveedores.size());
+        Proveedor proveedorSeleccionado = proveedores.get(opcionProveedor - 1);
+        entradaActual.setIdProv(proveedorSeleccionado.getIdProveedor());
+        
+        System.out.println("✅ Tipo de material establecido: " + proveedorSeleccionado.getNombre()+ 
+                          " (ID: " + proveedorSeleccionado.getIdProveedor()+ ")");
+        try {
+            voz.speak("Has seleccionado: " + proveedorSeleccionado.getNombre());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        conn.close();
+        
+      
+        // Implementación temporal (reemplazar con el código de arriba cuando tengas la conexión)
+        //mostrarTiposDeMaterial();
+        
+    } catch (Exception e) {
+        System.err.println("Error al obtener proveedores: " + e.getMessage());
+        productoActual.setIdTM(1); // Valor por defecto
+    }
+}
+    
 // Método auxiliar para mostrar el resumen del producto creado
 private void mostrarResumenProducto() {
     System.out.println("   📦 Producto: " + productoActual.getNombreProducto());
@@ -497,4 +804,43 @@ private void mostrarResumenProducto() {
     System.out.println("   🏷️ Tipo Material ID: " + productoActual.getIdTM());
     System.out.println("   ✅ Estado: " + (productoActual.getEstado() == 1 ? "Activo" : "Inactivo"));
 }
+// Método auxiliar para mostrar el resumen de la entrada creada
+private void mostrarResumenEntrada() {
+    System.out.println("   📦 ID Entrada: " + entradaActual.getIdEntrada());
+    System.out.println("   🏭 ID Proveedor: " + entradaActual.getIdProv());
+    System.out.println("   👤 ID Usuario: " + entradaActual.getIdUsuario());
+    System.out.println("   📅 Fecha: " + entradaActual.getFecha());
+}
+
+// Método auxiliar para mostrar el resumen de la salida creada
+private void mostrarResumenSalida() {
+    System.out.println("   📦 ID Salida: " + salidaActual.getIdSalida());
+    System.out.println("   🎯 ID Destino: " + salidaActual.getIdDestino());
+    System.out.println("   👤 ID Usuario: " + salidaActual.getIdUsuario());
+    System.out.println("   📅 Fecha: " + salidaActual.getFecha());
+}
+
+   /*
+    |                    |
+    |----- Recursos -----|
+    |                    |
+    */
+    
+    // Método para cerrar todos los recursos
+    private void cerrarRecursos() {
+        try {
+            if (scanner != null) {
+                scanner.close();
+            }
+            if (texto != null) {
+                texto.cerrar();
+            }
+            System.out.println("✅ Recursos cerrados correctamente.");
+        } catch (Exception e) {
+            System.err.println("Error al cerrar recursos: " + e.getMessage());
+        }
+    }
+
+
+
 }
