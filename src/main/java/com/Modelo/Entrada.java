@@ -99,7 +99,24 @@ public class Entrada {
             }
         }
     }
-
+public int saveconID(Connection conn) throws SQLException {
+    String sql = "INSERT INTO Entrada(Id_prov,Id_usuario,Fecha) VALUES(?,?,?)";
+    try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        ps.setInt(1, idProv);
+        ps.setInt(2, idUsuario);
+        ps.setString(3, fecha);
+        ps.executeUpdate();
+        
+        try (ResultSet rs = ps.getGeneratedKeys()) {
+            if (rs.next()) {
+                this.idEntrada = rs.getInt(1);
+                return this.idEntrada;
+            } else {
+                throw new SQLException("No se pudo obtener el ID generado para la entrada");
+            }
+        }
+    }
+}
     public void update(Connection conn) throws SQLException {
         String sql = "UPDATE Entrada SET Id_prov=?,Id_usuario=?,Fecha=? WHERE Id_entrada=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {

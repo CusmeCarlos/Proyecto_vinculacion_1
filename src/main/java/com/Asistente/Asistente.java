@@ -1,10 +1,12 @@
 package com.Asistente;
+import com.Modelo.DetalleEntrada;
 import com.Modelo.Entrada;
 import com.Modelo.Producto;
 import com.Modelo.Proveedor;
 import com.Modelo.Salida;
 import com.Modelo.TipoDeMaterial;
 import com.Modelo.UsuariosDetallados;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -24,7 +26,7 @@ public class Asistente {
     private Entrada entradaActual;
        private Salida salidaActual;
        private UsuariosDetallados UsuarioActual = UsuariosDetallados.getUsuarioSesion() ;
-
+       private DetalleEntrada detalleEntradaActual;
     public Asistente() throws Exception {
         dialogo = new Dialogo("dialogo.json");
         voz = new Voz();
@@ -436,7 +438,7 @@ private void procesarCreacionProducto() throws SQLException {
 private void crearEntrada() {
     try {
         // Preguntar por voz el ID del proveedor
-        mostrarProveedoreslReales();
+        mostrarProveedoreslRealesEntradas();
         
         estadoActual = "confirmarProveedor";
         return;
@@ -456,42 +458,16 @@ private void procesarCreacionEntrada() throws SQLException {
             break;
             
         case "entradaProveedor":
-            // Preguntar usuario por voz
-           
-            int idUsuario = this.UsuarioActual.getIdUsuario();//obtenerNumeroEntero("Escribe el ID del usuario responsable");
+            // Usuario responsable automático (usuario actual)
+            int idUsuario = this.UsuarioActual.getIdUsuario();
             entradaActual.setIdUsuario(idUsuario);
             System.out.println("ID de usuario ingresado: " + idUsuario);
-            /*
-            try {
-                voz.speak("Has ingresado el ID de usuario: " + idUsuario);
-            } catch (Exception e) {
-                System.err.println("Error en síntesis de voz: " + e.getMessage());
-            }
-            */
-            estadoActual = "confirmarUsuarioEntrada";
+            estadoActual = "entradaUsuario";
             break;
             
         case "entradaUsuario":
-            // Preguntar fecha o usar fecha actual
-            try {
-                voz.speak("¿Deseas usar la fecha actual o ingresar una fecha específica?");
-            } catch (Exception e) {
-                System.err.println("Error en síntesis de voz: " + e.getMessage());
-            }
-            
-            System.out.println("1. Usar fecha actual (" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ")");
-            System.out.println("2. Ingresar fecha específica");
-            
-            int opcionFecha = obtenerOpcionMenu(2);
-            
-            if (opcionFecha == 1) {
-                entradaActual.setFecha(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-            } else {
-                System.out.print("Ingresa la fecha (formato: YYYY-MM-DD): ");
-                String fecha = obtenerEntradaUsuario();
-                entradaActual.setFecha(fecha);
-            }
-            
+            // Fecha automática (fecha actual)
+            entradaActual.setFecha(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
             System.out.println("Fecha establecida: " + entradaActual.getFecha());
             
             try {
@@ -504,14 +480,61 @@ private void procesarCreacionEntrada() throws SQLException {
             break;
             
         case "entradaFecha":
-            // Guardar entrada en base de datos
+            // Guardar entrada en base de datos y obtener ID generado
             Connection conn = com.Database.Servicio_Conexion.conectar();
-            entradaActual.save(conn);
+            int idEntradaGenerado = entradaActual.saveconID(conn);
             conn.close();
             
-            System.out.println("\n🎉 ¡Entrada creada exitosamente!");
+            System.out.println("\n🎉 ¡Entrada creada exitosamente con ID: " + idEntradaGenerado + "!");
             mostrarResumenEntrada();
-            estadoActual = "entradaAgregada";
+            
+            // Preguntar si desea agregar productos a la entrada
+            estadoActual = "preguntarAgregarDetalles";
+            break;
+            
+        case "preguntarAgregarDetalles":
+            // Este caso se maneja en el switch principal del asistente
+            break;
+            
+        case "agregarDetalleEntrada":
+            // Inicializar detalle de entrada
+            detalleEntradaActual = new DetalleEntrada();
+            detalleEntradaActual.setIdEntrada(entradaActual.getIdEntrada());
+            detalleEntradaActual.setEstado(1); // Estado activo por defecto
+            
+            // Solicitar ID del producto
+            solicitarProductoParaDetalle();
+            break;
+            
+        case "detalleProductoId":
+            // Solicitar cantidad
+            solicitarCantidadDetalle();
+            break;
+            
+        case "detalleCantidad":
+            // Solicitar precio
+            solicitarPrecioDetalle();
+            break;
+            
+        case "detallePrecio":
+            // Solicitar IVA
+            solicitarIVADetalle();
+            break;
+            
+        case "detalleIVA":
+            // Guardar detalle de entrada
+            Connection connDetalle = com.Database.Servicio_Conexion.conectar();
+            detalleEntradaActual.save(connDetalle);
+            connDetalle.close();
+            
+            System.out.println("\n✅ Producto agregado a la entrada exitosamente!");
+            mostrarResumenDetalleEntrada();
+            
+            estadoActual = "detalleAgregado";
+            break;
+            
+        case "detalleAgregado":
+            // Este caso se maneja en el switch principal del asistente
             break;
             
         default:
@@ -519,6 +542,190 @@ private void procesarCreacionEntrada() throws SQLException {
             break;
     }
 }
+
+// ----------- MÉTODOS AUXILIARES PARA DETALLES DE ENTRADA (COMPLETOS) -----------
+private void solicitarProductoParaDetalle() {
+    try {
+        mostrarProductosReales();
+        estadoActual = "confirmarProductoId";
+    } catch (Exception e) {
+        System.err.println("Error al solicitar producto: " + e.getMessage());
+        estadoActual = "agregarDetalleEntrada";
+    }
+}
+
+private void solicitarCantidadDetalle() {
+    try {
+        voz.speak("Ahora necesito que me digas la cantidad del producto para esta entrada");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    int cantidad = obtenerNumeroEntero("Escribe la cantidad del producto");
+    detalleEntradaActual.setCant(cantidad);
+    System.out.println("Cantidad ingresada: " + cantidad + " unidades");
+    
+    try {
+        voz.speak("Has ingresado la cantidad: " + cantidad + " unidades");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    estadoActual = "confirmarCantidadDetalle";
+}
+
+private void solicitarPrecioDetalle() {
+    try {
+        voz.speak("Ahora necesito que me digas el precio unitario del producto en esta entrada");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    double precio = obtenerNumeroDecimal("Escribe el precio unitario del producto");
+    detalleEntradaActual.setPrecio(precio);
+    System.out.println("Precio ingresado: $" + precio);
+    
+    try {
+        voz.speak("Has ingresado el precio: " + precio + " dólares");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    estadoActual = "confirmarPrecioDetalle";
+}
+
+private void solicitarIVADetalle() {
+    try {
+        voz.speak("Ahora necesito que me digas el porcentaje de IVA para este producto");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    double iva = obtenerNumeroDecimal("Escribe el porcentaje de IVA (ejemplo: 15 para 15%)");
+    detalleEntradaActual.setIva(iva);
+    System.out.println("IVA ingresado: " + iva + "%");
+    
+    try {
+        voz.speak("Has ingresado el IVA: " + iva + " por ciento");
+    } catch (Exception e) {
+        System.err.println("Error en síntesis de voz: " + e.getMessage());
+    }
+    
+    estadoActual = "confirmarIVADetalle";
+}
+
+// ----------- MÉTODO PARA MOSTRAR PRODUCTOS DISPONIBLES -----------
+private void mostrarProductosReales() {
+    try {
+        Connection conn = com.Database.Servicio_Conexion.conectar();
+        List<Producto> productos = Producto.getAll(conn);
+        
+        if (productos.isEmpty()) {
+            System.out.println("No hay productos disponibles.");
+            try {
+                voz.speak("No hay productos disponibles en el sistema");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            estadoActual = "entradaAgregada";
+            return;
+        }
+        
+        System.out.println("\n=== PRODUCTOS DISPONIBLES ===");
+        StringBuilder opcionesVoz = new StringBuilder("Selecciona el producto para agregar a la entrada. Las opciones son: ");
+        
+        for (int i = 0; i < productos.size(); i++) {
+            Producto producto = productos.get(i);
+            System.out.println((i + 1) + ". " + producto.getNombreProducto() + 
+                             " - Stock actual: " + producto.getStock() + 
+                             " - Precio: $" + producto.getPrecio());
+            opcionesVoz.append((i + 1)).append(", ").append(producto.getNombreProducto()).append(". ");
+        }
+        
+        try {
+            voz.speak(opcionesVoz.toString());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int opcionProducto = obtenerOpcionMenu(productos.size());
+        Producto productoSeleccionado = productos.get(opcionProducto - 1);
+        detalleEntradaActual.setIdProd(productoSeleccionado.getIdProducto());
+        
+        System.out.println("✅ Producto seleccionado: " + productoSeleccionado.getNombreProducto() + 
+                          " (ID: " + productoSeleccionado.getIdProducto() + ")");
+        try {
+            voz.speak("Has seleccionado: " + productoSeleccionado.getNombreProducto());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        conn.close();
+        
+    } catch (SQLException e) {
+        System.err.println("Error al obtener productos: " + e.getMessage());
+        estadoActual = "entradaAgregada";
+    }
+}
+// ----------- MÉTODO AUXILIAR PARA CALCULAR TOTAL CON IVA -----------
+private double calcularTotalConIVA() {
+    double subtotal = detalleEntradaActual.getCant() * detalleEntradaActual.getPrecio();
+    double impuesto = subtotal * (detalleEntradaActual.getIva() / 100);
+    return subtotal + impuesto;
+}
+// ----------- MÉTODO PARA MOSTRAR PROVEEDORES (YA EXISTENTE, MEJORADO) -----------
+private void mostrarProveedoreslRealesEntradas() {
+    try {
+        Connection conn = com.Database.Servicio_Conexion.conectar();
+        List<Proveedor> proveedores = Proveedor.getAll(conn, this.UsuarioActual.getIdUsuario());
+        
+        if (proveedores.isEmpty()) {
+            System.out.println("No hay proveedores disponibles.");
+            try {
+                voz.speak("No hay proveedores disponibles en el sistema");
+            } catch (Exception e) {
+                System.err.println("Error en síntesis de voz: " + e.getMessage());
+            }
+            entradaActual.setIdProv(1); // Valor por defecto
+            return;
+        }
+        
+        System.out.println("\n=== PROVEEDORES DISPONIBLES ===");
+        StringBuilder opcionesVoz = new StringBuilder("Selecciona el proveedor para esta entrada. Las opciones son: ");
+        
+        for (int i = 0; i < proveedores.size(); i++) {
+            Proveedor proveedor = proveedores.get(i);
+            System.out.println((i + 1) + ". " + proveedor.getNombre() + 
+                             " - Teléfono: " + proveedor.getTelefono());
+            opcionesVoz.append((i + 1)).append(", ").append(proveedor.getNombre()).append(". ");
+        }
+        
+        try {
+            voz.speak(opcionesVoz.toString());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        int opcionProveedor = obtenerOpcionMenu(proveedores.size());
+        Proveedor proveedorSeleccionado = proveedores.get(opcionProveedor - 1);
+        entradaActual.setIdProv(proveedorSeleccionado.getIdProveedor());
+        
+        System.out.println("✅ Proveedor seleccionado: " + proveedorSeleccionado.getNombre() + 
+                          " (ID: " + proveedorSeleccionado.getIdProveedor() + ")");
+        try {
+            voz.speak("Has seleccionado: " + proveedorSeleccionado.getNombre());
+        } catch (Exception e) {
+            System.err.println("Error en síntesis de voz: " + e.getMessage());
+        }
+        
+        conn.close();
+        
+    } catch (SQLException e) {
+        System.err.println("Error al obtener proveedores: " + e.getMessage());
+        entradaActual.setIdProv(1); // Valor por defecto
+    }
+}
+
 
 //--------- SALIDAS -----------
 
@@ -667,7 +874,19 @@ private boolean esEstadoDeEntrada(String estado) {
            estado.equals("entradaAgregada") ||
            estado.equals("confirmarProveedor") ||
            estado.equals("confirmarUsuarioEntrada") ||
-           estado.equals("confirmarFechaEntrada");
+           estado.equals("confirmarFechaEntrada") ||
+           // Nuevos estados para detalles de entrada
+           estado.equals("preguntarAgregarDetalles") ||
+           estado.equals("agregarDetalleEntrada") ||
+           estado.equals("detalleProductoId") ||
+           estado.equals("detalleCantidad") ||
+           estado.equals("detallePrecio") ||
+           estado.equals("detalleIVA") ||
+           estado.equals("confirmarProductoId") ||
+           estado.equals("confirmarCantidadDetalle") ||
+           estado.equals("confirmarPrecioDetalle") ||
+           estado.equals("confirmarIVADetalle") ||
+           estado.equals("detalleAgregado");
 }
 private boolean esEstadoDeSalida(String estado) {
     return estado.equals("agregarSalida") || 
@@ -685,11 +904,16 @@ private boolean esEstadoDeSalida(String estado) {
     |----- Mostrar  -----|
     |                    |
     */
-    
-    
- 
-
-
+private void mostrarResumenDetalleEntrada() {
+    System.out.println("\n=== RESUMEN DEL DETALLE DE ENTRADA ===");
+    System.out.println("ID Entrada: " + detalleEntradaActual.getIdEntrada());
+    System.out.println("ID Producto: " + detalleEntradaActual.getIdProd());
+    System.out.println("Cantidad: " + detalleEntradaActual.getCant());
+    System.out.println("Precio: $" + detalleEntradaActual.getPrecio());
+    System.out.println("IVA: " + detalleEntradaActual.getIva() + "%");
+    System.out.println("Estado: " + (detalleEntradaActual.getEstado() == 1 ? "Activo" : "Inactivo"));
+    System.out.println("=====================================\n");
+}
 private void mostrarTiposDeMaterialReales() {
     try {
         // Descomentar y usar cuando tengas la conexión configurada
@@ -777,7 +1001,7 @@ private void mostrarProveedoreslReales() {
                           " (ID: " + proveedorSeleccionado.getIdProveedor()+ ")");
         try {
             voz.speak("Has seleccionado: " + proveedorSeleccionado.getNombre());
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.err.println("Error en síntesis de voz: " + e.getMessage());
         }
         
@@ -787,7 +1011,7 @@ private void mostrarProveedoreslReales() {
         // Implementación temporal (reemplazar con el código de arriba cuando tengas la conexión)
         //mostrarTiposDeMaterial();
         
-    } catch (Exception e) {
+    } catch (SQLException e) {
         System.err.println("Error al obtener proveedores: " + e.getMessage());
         productoActual.setIdTM(1); // Valor por defecto
     }
