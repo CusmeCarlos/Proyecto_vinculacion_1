@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLEntrddaController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.FXMLEntrddaController">
    <center>
       <TabPane fx:id="tab_pane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-height: 20; -fx-tab-max-width: 120; -fx-tab-min-width: 141;" styleClass="tab_pane" stylesheets="@Entrada.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -175,7 +175,7 @@
                                              <children>
                                                 <TableView fx:id="table_ListaEntradas" maxHeight="250.0" minHeight="292.0" prefHeight="250.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
-                                                      <TableColumn fx:id="colum_num" prefWidth="50.0" text="#" />
+                                                      <TableColumn fx:id="colum_nume" prefWidth="50.0" text="#" />
                                                       <TableColumn fx:id="colum_proveedor" prefWidth="75.0" text="Proveedor" />
                                                       <TableColumn fx:id="colum_producto" prefWidth="75.0" text="Producto" />
                                                       <TableColumn fx:id="colum_cantidad" prefWidth="60.0" text="Cantidad" />

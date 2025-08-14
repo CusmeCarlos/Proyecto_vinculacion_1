@@ -7,6 +7,7 @@ package com.Dashboard.Controlador;
 import com.Modelo.DetalleEntrada;
 import com.Modelo.EntradaDetallada;
 import com.Modelo.Producto;
+import com.Modelo.ProductosDetallados;
 import com.Modelo.Proveedor;
 import java.net.URL;
 import java.sql.Connection;
@@ -104,7 +105,6 @@ public class FXMLEntrddaController implements Initializable {
 
     private int id_producto;
 
-    
     private List<Proveedor> listaProveedoresCompleta;
     private List<EntradaDetallada> listaEntradasCompleta;
     @FXML
@@ -117,20 +117,22 @@ public class FXMLEntrddaController implements Initializable {
     private Tab TabListaProveedor;
     @FXML
     private TabPane TabEntrada;
-    
+
     private Proveedor proveedorEnEdicion = null;
+    private EntradaDetallada EntradaEnEdicion = null;
 
     @FXML
     private TabPane tab_pane;
     @FXML
-    private Tab tab0; 
+    private Tab tab0;
     @FXML
     private TableColumn<?, ?> colum_num;
     @FXML
-    private Tab tab1; 
+    private Tab tab1;
     @FXML
-    private Tab lista_entradas_tab; 
-
+    private Tab lista_entradas_tab;
+    @FXML
+    private TableColumn<?, ?> colum_nume;
 
     /**
      * Initializes the controller class.
@@ -154,19 +156,21 @@ public class FXMLEntrddaController implements Initializable {
                 txt_iva.setText(oldText); // Máximo dos decimales
             }
         });
-        
+
         cbox_filtrarpor.setItems(FXCollections.observableArrayList("Todos", "Activos", "Inactivos"));
         cbox_filtrarpor.getSelectionModel().select("Activos"); // opción por defecto
 
         cboxEntrada_filtrar_por.setItems(FXCollections.observableArrayList("Todos", "Activos", "Inactivos"));
         cboxEntrada_filtrar_por.getSelectionModel().select("Activos");
 
+        colum_nume.setCellValueFactory(new PropertyValueFactory<>("idEntrada"));
         colum_proveedor.setCellValueFactory(new PropertyValueFactory<>("nombreProveedor"));
         colum_producto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colum_cantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
         colum_precio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colum_iva.setCellValueFactory(new PropertyValueFactory<>("iva"));
 
+        colum_num.setCellValueFactory(new PropertyValueFactory<>("idProveedor"));
         colum_nombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colum_correo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colum_telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
@@ -178,7 +182,7 @@ public class FXMLEntrddaController implements Initializable {
         cargarComboBoxProveedores();
         cargarComboBoxProductos();
         cargarComboBoxEstado();
-        
+
         /*table_listadeProveedores.setEditable(false);
 
         colum_nombre.setCellFactory(TextFieldTableCell.forTableColumn());
@@ -204,7 +208,6 @@ public class FXMLEntrddaController implements Initializable {
             Proveedor p = event.getRowValue();
             p.setUbicacion(event.getNewValue());
         });*/
-
     }
 
     @FXML
@@ -235,9 +238,9 @@ public class FXMLEntrddaController implements Initializable {
 
     @FXML
     private void acc_btn_editar(ActionEvent event) {
-        
+
         Proveedor proveedorSeleccionado = table_listadeProveedores.getSelectionModel().getSelectedItem();
-    
+
         if (proveedorSeleccionado != null) {
             // Guardamos el proveedor en edición
             proveedorEnEdicion = proveedorSeleccionado;
@@ -252,7 +255,7 @@ public class FXMLEntrddaController implements Initializable {
             // Cambiamos al tab de agregar proveedor
             TabProveedor.getSelectionModel().select(TabAgregarProveedor);
         }
-        
+
         /*if (btn_editar.getText().equals("Editar")) {
             table_listadeProveedores.setEditable(true);
             btn_editar.setText("Guardar");
@@ -291,7 +294,7 @@ public class FXMLEntrddaController implements Initializable {
 
                 if (proveedorYaExiste(nombre, correo, telefono, ubicacion, proveedorEnEdicion)) {
                     mostrarAlerta("Ya existe un proveedor con esos mismos datos.");
-                    if(proveedorEnEdicion!=null){
+                    if (proveedorEnEdicion != null) {
                         finalizarEdicionProveedor();
                     }
                     return;
@@ -349,7 +352,7 @@ public class FXMLEntrddaController implements Initializable {
                     detalle.setEstado(nuevoEstado);
                     // 3. Guardar los cambios usando el método update()
                     detalle.update(conn);
-                    
+
                     cargarinformaciondetablaEntradas(idUsuario);
                 } else {
                     System.out.println("No se encontró el detalle con ID: " + idDetalle);
@@ -363,6 +366,34 @@ public class FXMLEntrddaController implements Initializable {
 
     @FXML
     private void acc_btn_editarEntrada(ActionEvent event) {
+        try {
+            EntradaDetallada entradaseleccionada = table_ListaEntradas.getSelectionModel().getSelectedItem();
+
+            if (entradaseleccionada != null) {
+                // Guardamos el proveedor en edición
+                EntradaEnEdicion = entradaseleccionada;
+
+                // Rellenamos los campos
+                txt_cantidad.setText(String.valueOf(EntradaEnEdicion.getCantidad()));
+                txt_precio.setText(String.valueOf(EntradaEnEdicion.getPrecio()));
+                txt_iva.setText(String.valueOf(EntradaEnEdicion.getIva()));
+                if (EntradaEnEdicion.getIdProveedor() != 0) {
+                    int idProveedor = entradaseleccionada.getIdProveedor();
+                    Proveedor nombreproovedor = this.buscarproveedoresporID(idProveedor);
+                    cbox_proveedor.setValue(nombreproovedor);
+                }
+                if (EntradaEnEdicion.getIdProducto() != 0) {
+                    int idProducto = entradaseleccionada.getIdProducto();
+                    ProductosDetallados nombreproducto = this.buscarproductoporID(idProducto);
+                    cbox_producto.setValue(nombreproducto);
+                }
+
+                cbox_estadoP.setValue(entradaseleccionada.getEstado() == 1 ? "Activo" : "Inactivo");
+                TabEntrada.getSelectionModel().select(TabAgregarEntrada);
+            }
+        } catch (Exception e) {
+        }
+
     }
 
     @FXML
@@ -439,13 +470,45 @@ public class FXMLEntrddaController implements Initializable {
         }
     }
 
+    private Proveedor buscarproveedoresporID(int idProveedor) {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                Proveedor proveedor = Proveedor.getById(conn, idProveedor); // Devuelve un solo proveedor
+
+                if (proveedor != null && proveedor.getEstado() == 1) {
+                    cbox_proveedor.setItems(FXCollections.observableArrayList(proveedor));
+                    return proveedor;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    private ProductosDetallados buscarproductoporID(int idProducto) {
+        try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                ProductosDetallados producto = ProductosDetallados.getProductoDetalladoPorId(conn, idProducto); // Devuelve un solo proveedor
+
+                if (producto != null) {
+                    cbox_producto.setItems(FXCollections.observableArrayList(producto));
+                    return producto;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     private void cargarComboBoxProveedores() {
         try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
             if (conn != null) {
                 List<Proveedor> lista = Proveedor.getAll(conn, idUsuario)
-                    .stream()
-                    .filter(p -> p.getEstado() == 1)
-                    .collect(java.util.stream.Collectors.toList());
+                        .stream()
+                        .filter(p -> p.getEstado() == 1)
+                        .collect(java.util.stream.Collectors.toList());
                 ObservableList<Proveedor> data = FXCollections.observableArrayList(lista);
                 cbox_proveedor.setItems(data);
             }
@@ -458,9 +521,9 @@ public class FXMLEntrddaController implements Initializable {
         try (Connection conn = com.Database.Servicio_Conexion.conectar()) {
             if (conn != null) {
                 List<Producto> lista = Producto.getAll(conn)
-                    .stream()
-                    .filter(p -> p.getEstado() == 1)
-                    .collect(java.util.stream.Collectors.toList());
+                        .stream()
+                        .filter(p -> p.getEstado() == 1)
+                        .collect(java.util.stream.Collectors.toList());
                 ObservableList<Producto> data = FXCollections.observableArrayList(lista);
                 cbox_producto.setItems(data);
             }
@@ -474,58 +537,62 @@ public class FXMLEntrddaController implements Initializable {
         cbox_estado.setItems(estados);
         cbox_estadoP.setItems(estados);
     }
-    
+
     private void aplicarFiltroProveedores() {
         String filtro = (String) cbox_filtrarpor.getSelectionModel().getSelectedItem();
         List<Proveedor> filtrada;
 
         if (filtro == null) {
             filtrada = listaProveedoresCompleta;
-        } else switch (filtro) {
-            case "Activos":
-                filtrada = listaProveedoresCompleta.stream()
-                        .filter(p -> p.getEstado() == 1)
-                        .collect(java.util.stream.Collectors.toList());
-                break;
-            case "Inactivos":
-                filtrada = listaProveedoresCompleta.stream()
-                        .filter(p -> p.getEstado() == 0)
-                        .collect(java.util.stream.Collectors.toList());
-                break;
-            default:
-                filtrada = listaProveedoresCompleta;
-                break;
+        } else {
+            switch (filtro) {
+                case "Activos":
+                    filtrada = listaProveedoresCompleta.stream()
+                            .filter(p -> p.getEstado() == 1)
+                            .collect(java.util.stream.Collectors.toList());
+                    break;
+                case "Inactivos":
+                    filtrada = listaProveedoresCompleta.stream()
+                            .filter(p -> p.getEstado() == 0)
+                            .collect(java.util.stream.Collectors.toList());
+                    break;
+                default:
+                    filtrada = listaProveedoresCompleta;
+                    break;
+            }
         }
 
         table_listadeProveedores.setItems(FXCollections.observableArrayList(filtrada));
         cargarComboBoxProveedores();
     }
-    
+
     private void aplicarFiltroEntradas() {
         String filtro = (String) cboxEntrada_filtrar_por.getSelectionModel().getSelectedItem();
         List<EntradaDetallada> filtrada;
 
         if (filtro == null) {
             filtrada = listaEntradasCompleta;
-        } else switch (filtro) {
-            case "Activos":
-                filtrada = listaEntradasCompleta.stream()
-                        .filter(e -> e.getEstado() == 1)
-                        .collect(java.util.stream.Collectors.toList());
-                break;
-            case "Inactivos":
-                filtrada = listaEntradasCompleta.stream()
-                        .filter(e -> e.getEstado() == 0)
-                        .collect(java.util.stream.Collectors.toList());
-                break;
-            default:
-                filtrada = listaEntradasCompleta;
-                break;
+        } else {
+            switch (filtro) {
+                case "Activos":
+                    filtrada = listaEntradasCompleta.stream()
+                            .filter(e -> e.getEstado() == 1)
+                            .collect(java.util.stream.Collectors.toList());
+                    break;
+                case "Inactivos":
+                    filtrada = listaEntradasCompleta.stream()
+                            .filter(e -> e.getEstado() == 0)
+                            .collect(java.util.stream.Collectors.toList());
+                    break;
+                default:
+                    filtrada = listaEntradasCompleta;
+                    break;
+            }
         }
 
         table_ListaEntradas.setItems(FXCollections.observableArrayList(filtrada));
     }
-    
+
     private void limpiarFormularioProveedor() {
         txt_nombre.clear();
         txt_correo.clear();
@@ -533,17 +600,17 @@ public class FXMLEntrddaController implements Initializable {
         txt_ubicacion.clear();
         cbox_estadoP.getSelectionModel().clearSelection();
     }
-    
+
     private boolean proveedorYaExiste(String nombre, String correo, String telefono, String ubicacion, Proveedor actual) {
-        return listaProveedoresCompleta.stream().anyMatch(p ->
-            p.getNombre().equalsIgnoreCase(nombre) &&
-            p.getCorreo().equalsIgnoreCase(correo) &&
-            p.getTelefono().equalsIgnoreCase(telefono) &&
-            p.getUbicacion().equalsIgnoreCase(ubicacion) &&
-            (actual == null || p.getIdProveedor() != actual.getIdProveedor()) // ignorar si es el mismo proveedor
+        return listaProveedoresCompleta.stream().anyMatch(p
+                -> p.getNombre().equalsIgnoreCase(nombre)
+                && p.getCorreo().equalsIgnoreCase(correo)
+                && p.getTelefono().equalsIgnoreCase(telefono)
+                && p.getUbicacion().equalsIgnoreCase(ubicacion)
+                && (actual == null || p.getIdProveedor() != actual.getIdProveedor()) // ignorar si es el mismo proveedor
         );
     }
-    
+
     private void mostrarAlerta(String mensaje) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Validación");
@@ -551,7 +618,7 @@ public class FXMLEntrddaController implements Initializable {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
-    
+
     private void finalizarEdicionProveedor() {
         // Limpiar y actualizar
         cargarinformaciondetablaProovedores(idUsuario);
@@ -562,5 +629,5 @@ public class FXMLEntrddaController implements Initializable {
         // Volver al tab de lista
         TabProveedor.getSelectionModel().select(TabListaProveedor);
     }
-    
+
 }
