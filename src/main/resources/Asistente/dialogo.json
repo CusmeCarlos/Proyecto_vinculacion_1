@@ -20,18 +20,20 @@
         "texto": "Agregar producto",
         "siguiente": "agregarProducto"
       },
+       {
+        "texto": "Agregar entrada",
+        "siguiente": "agregarEntrada"
+      },
+        {
+        "texto": "Agregar salida",
+        "siguiente": "agregarSalida"
+      },
       {
         "texto": "Agregar cliente",
         "siguiente": "agregarCliente"
       },
-      {
-        "texto": "Agregar entrada",
-        "siguiente": "agregarEntrada"
-      },
-      {
-        "texto": "Agregar salida",
-        "siguiente": "agregarSalida"
-      },
+     
+    
       {
         "texto": "Ver inventario",
         "siguiente": "verInventario"
@@ -411,7 +413,7 @@
   },
   
   "salidaFecha": {
-    "mensaje": "Fecha establecida correctamente",
+    "mensaje": "Fecha establecida correctamente. Salida creada exitosamente.",
     "opciones": []
   },
   
@@ -456,9 +458,99 @@
       }
     ]
   },
+
+  "preguntarAgregarDetallesSalida": {
+    "mensaje": "¿Deseas agregar productos a esta salida?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "agregarDetalleSalida"
+      },
+      {
+        "texto": "No",
+        "siguiente": "salidaAgregada"
+      }
+    ]
+  },
+
+  "agregarDetalleSalida": {
+    "mensaje": "Se agregará un producto a la salida",
+    "opciones": []
+  },
+
+  "detalleSalidaProductoId": {
+    "mensaje": "ID del producto establecido correctamente",
+    "opciones": []
+  },
+
+  "detalleSalidaCantidad": {
+    "mensaje": "Cantidad establecida correctamente",
+    "opciones": []
+  },
+
+  "detalleSalidaPrecio": {
+    "mensaje": "Precio establecido correctamente",
+    "opciones": []
+  },
+
+  "confirmarProductoIdSalida": {
+    "mensaje": "¿Es correcto este ID de producto?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "detalleSalidaProductoId"
+      },
+      {
+        "texto": "No",
+        "siguiente": "agregarDetalleSalida"
+      }
+    ]
+  },
+
+  "confirmarCantidadDetalleSalida": {
+    "mensaje": "¿Es correcta esta cantidad?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "detalleSalidaCantidad"
+      },
+      {
+        "texto": "No",
+        "siguiente": "detalleSalidaProductoId"
+      }
+    ]
+  },
+
+  "confirmarPrecioDetalleSalida": {
+    "mensaje": "¿Es correcto este precio?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "detalleSalidaPrecio"
+      },
+      {
+        "texto": "No",
+        "siguiente": "detalleSalidaCantidad"
+      }
+    ]
+  },
+
+  "detalleSalidaAgregado": {
+    "mensaje": "Producto agregado a la salida exitosamente. ¿Deseas agregar otro producto?",
+    "opciones": [
+      {
+        "texto": "Sí",
+        "siguiente": "agregarDetalleSalida"
+      },
+      {
+        "texto": "No",
+        "siguiente": "salidaAgregada"
+      }
+    ]
+  },
   
   "salidaAgregada": {
-    "mensaje": "Salida agregada exitosamente. ¿Deseas continuar?",
+    "mensaje": "Salida procesada exitosamente. ¿Deseas continuar?",
     "opciones": [
       {
         "texto": "Sí",
