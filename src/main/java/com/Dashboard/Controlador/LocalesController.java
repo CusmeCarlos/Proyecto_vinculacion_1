@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -33,6 +34,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.ListCell;
+import javafx.util.StringConverter;
 
 /**
  * Controlador mejorado para la gestión de Locales
@@ -54,7 +57,7 @@ public class LocalesController implements Initializable {
     @FXML private TextField tipo_puesto;
     @FXML private Button btn_Agg_tipo;
     @SuppressWarnings("rawtypes")
-    @FXML private ComboBox selec_categoria;
+ private ComboBox selec_categoria;
     @FXML private TextField descripcion;
     @FXML private Button btn_agg_salida;
     @SuppressWarnings("rawtypes")
@@ -63,36 +66,37 @@ public class LocalesController implements Initializable {
     @FXML private TableColumn colum_tipo_puesto;
     @SuppressWarnings("rawtypes")
     @FXML private TableColumn colum_descripcion_local;
+    // === AGREGAR NUEVA COLUMNA ===
+    @SuppressWarnings("rawtypes")
+    @FXML private TableColumn colum_num_visual; // NUEVA COLUMNA para numeración
     
     // Controles adicionales modernos (si están disponibles)
-    @FXML private TableView<LocalDetallado> tabla_locales_detallada;
-    @FXML private TableColumn<LocalDetallado, Integer> colum_id_local;
-    @FXML private TableColumn<LocalDetallado, String> colum_descripcion_local_det;
-    @FXML private TableColumn<LocalDetallado, String> colum_tipo_puesto_det;
+private TableView<LocalDetallado> tabla_locales_detallada;
+    private TableColumn<LocalDetallado, Integer> colum_id_local;
+    private TableColumn<LocalDetallado, String> colum_descripcion_local_det;
+    private TableColumn<LocalDetallado, String> colum_tipo_puesto_det;
     
-    @FXML private TextField txt_filtro_local;
-    @FXML private ComboBox<String> combo_filtro_tipo;
-    @FXML private ComboBox<String> combo_ordenamiento;
-    @FXML private Button btn_actualizar_lista;
-    @FXML private Button btn_eliminar_local;
+    private TextField txt_filtro_local;
+    private ComboBox<String> combo_filtro_tipo;
+    private ComboBox<String> combo_ordenamiento;
+    private Button btn_eliminar_local;
     
-    @FXML private TextField txt_descripcion_local;
-    @FXML private ComboBox<TipoDePuesto> combo_tipo_puesto;
-    @FXML private Button btn_agregar_local;
+    private TextField txt_descripcion_local;
+    @FXML
+    private ComboBox<TipoDePuesto> combo_tipo_puesto;
     
-    @FXML private TableView<TipoDePuesto> tabla_tipos_puesto;
-    @FXML private TableColumn<TipoDePuesto, Integer> colum_id_tipo;
-    @FXML private TableColumn<TipoDePuesto, String> colum_descripcion_tipo;
+    private TableView<TipoDePuesto> tabla_tipos_puesto;
+    private TableColumn<TipoDePuesto, Integer> colum_id_tipo;
+    private TableColumn<TipoDePuesto, String> colum_descripcion_tipo;
     
-    @FXML private TextField txt_nuevo_tipo;
-    @FXML private Button btn_agregar_tipo;
-    @FXML private Button btn_eliminar_tipo;
+    private TextField txt_nuevo_tipo;
+    private Button btn_eliminar_tipo;
     
-    @FXML private Label lbl_total_locales;
-    @FXML private Label lbl_total_tipos;
-    @FXML private Label lbl_tipo_mas_usado;
-    @FXML private Label lbl_info_usuario;
-    @FXML private Label lbl_info_actualizacion;
+    private Label lbl_total_locales;
+    private Label lbl_total_tipos;
+    private Label lbl_tipo_mas_usado;
+    private Label lbl_info_usuario;
+    private Label lbl_info_actualizacion;
 
     // === DATOS Y LISTAS ===
     private ObservableList<LocalDetallado> listaLocales;
@@ -102,9 +106,19 @@ public class LocalesController implements Initializable {
     
     private int idUsuarioActual;
     private static final Logger LOGGER = Logger.getLogger(LocalesController.class.getName());
+    
+    // === AGREGAR VARIABLE DE CONTROL ===
+    private int totalRegistrosLocales = 0; // Variable para controlar total de registros
+    
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        // AGREGAR CONFIGURACIÓN DE LA NUEVA COLUMNA
+        if (colum_num_visual != null) {
+            colum_num_visual.setCellValueFactory(new PropertyValueFactory<>("numeroVisual"));
+        }
+        
         try {
             inicializarComponentes();
             cargarDatosIniciales();
@@ -116,6 +130,20 @@ public class LocalesController implements Initializable {
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error al inicializar LocalesController", e);
             mostrarError("Error de Inicialización", "No se pudo inicializar el controlador");
+        }
+    }
+    
+    // === AGREGAR MÉTODO PARA CARGAR TOTAL DE REGISTROS ===
+    private void cargarTotalRegistrosLocales() {
+        try (Connection conn = Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                // Necesitarás crear este método en tu clase UsuariosDetallados
+                totalRegistrosLocales = UsuariosDetallados.getTotalLocalesPorUsuario(conn, idUsuarioActual);
+                System.out.println("Total de registros locales: " + totalRegistrosLocales); // Para debug
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            totalRegistrosLocales = 0;
         }
     }
 
@@ -190,27 +218,74 @@ public class LocalesController implements Initializable {
     }
 
     @SuppressWarnings("unchecked")
-    private void cargarLocales() {
-        try (Connection conn = Servicio_Conexion.conectar()) {
-            if (conn != null) {
-                List<LocalDetallado> locales = UsuariosDetallados.getLocalesPorUsuario(conn, idUsuarioActual);
-                listaLocales.clear();
-                listaLocales.addAll(locales);
-                
-                if (tabla_locales_detallada != null) {
-                    tabla_locales_detallada.setItems(listaLocales);
-                }
-                if (tabla_locales != null) {
-                    tabla_locales.setItems(listaLocales);
-                }
-                
-                LOGGER.info("Cargados " + locales.size() + " locales");
+private void cargarLocales() {
+    try (Connection conn = Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            // 1. Cargar total de registros primero
+            cargarTotalRegistrosLocales();
+            
+            // 2. Obtener los locales
+            List<LocalDetallado> locales = UsuariosDetallados.getLocalesPorUsuario(conn, idUsuarioActual);
+            
+            // 3. NUMERACIÓN INICIAL CORRECTA (más reciente primero con número más alto)
+            for (int i = 0; i < locales.size(); i++) {
+                LocalDetallado local = locales.get(i);
+                // El primer registro (más reciente) lleva el número más alto
+                local.setNumeroVisual(totalRegistrosLocales - i);
             }
-        } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error al cargar locales", e);
-            mostrarError("Error de Base de Datos", "No se pudieron cargar los locales");
+            
+            listaLocales.clear();
+            listaLocales.addAll(locales);
+            
+            // Debug para verificar carga
+            System.out.println("📊 Total registros locales: " + totalRegistrosLocales);
+            System.out.println("📋 Registros cargados: " + locales.size());
+            if (!locales.isEmpty()) {
+                System.out.println("🔢 Numeración inicial: " + locales.get(0).getNumeroVisual() + 
+                                 " hasta " + locales.get(locales.size()-1).getNumeroVisual());
+            }
+            
+            LOGGER.info("Cargados " + locales.size() + " locales");
         }
+    } catch (SQLException e) {
+        LOGGER.log(Level.SEVERE, "Error al cargar locales", e);
+        mostrarError("Error de Base de Datos", "No se pudieron cargar los locales");
     }
+}
+
+// MÉTODO NUEVO: Renumerar visualmente los elementos filtrados
+private void renumerarElementosFiltrados() {
+    if (localesFiltrados == null || localesOrdenados == null) return;
+    
+    // Obtener la lista actual de elementos visibles (filtrados y ordenados)
+    List<LocalDetallado> elementosVisibles = new ArrayList<>();
+    for (LocalDetallado local : localesOrdenados) {
+        elementosVisibles.add(local);
+    }
+    
+    // CORRECCIÓN: Renumerar con el número MÁS ALTO primero (más reciente primero)
+    int totalVisibles = elementosVisibles.size();
+    for (int i = 0; i < elementosVisibles.size(); i++) {
+        LocalDetallado local = elementosVisibles.get(i);
+        // El primer elemento (índice 0) lleva el número más alto
+        // El último elemento lleva el número 1
+        local.setNumeroVisual(totalVisibles - i);
+    }
+    
+    // Forzar actualización de la tabla
+    if (tabla_locales != null) {
+        tabla_locales.refresh();
+    }
+    if (tabla_locales_detallada != null) {
+        tabla_locales_detallada.refresh();
+    }
+    
+    // Debug para verificar renumeración
+    System.out.println("🔄 Renumeración completada: " + elementosVisibles.size() + " elementos");
+    if (!elementosVisibles.isEmpty()) {
+        System.out.println("📊 Nueva numeración: " + totalVisibles + " hasta 1 (más reciente primero)");
+    }
+}
 
     @SuppressWarnings("unchecked")
     private void cargarTiposPuesto() {
@@ -239,7 +314,9 @@ public class LocalesController implements Initializable {
     }
 
     @SuppressWarnings("unchecked")
-    private void cargarFiltrosTipo() {
+private void cargarFiltrosTipo() {
+    // Para combo_filtro_tipo (si existe)
+    if (combo_filtro_tipo != null) {
         ObservableList<String> filtros = FXCollections.observableArrayList();
         filtros.add("Todos");
         
@@ -247,119 +324,157 @@ public class LocalesController implements Initializable {
             filtros.add(tipo.getDescripcion());
         }
         
-        if (combo_filtro_tipo != null) {
-            combo_filtro_tipo.setItems(filtros);
-            combo_filtro_tipo.setValue("Todos");
+        combo_filtro_tipo.setItems(filtros);
+        combo_filtro_tipo.setValue("Todos");
+    }
+    
+    // Para filtrar_local (ComboBox original del FXML)
+    if (filtrar_local != null) {
+        ObservableList<Object> filtros = FXCollections.observableArrayList();
+        filtros.add("Todos"); // Agregar opción "Todos" como String
+        
+        // Agregar los objetos TipoDePuesto directamente
+        for (TipoDePuesto tipo : listaTiposPuesto) {
+            filtros.add(tipo);
         }
         
-        if (filtrar_local != null) {
-            filtrar_local.setItems(filtros);
-            filtrar_local.setValue("Todos");
-        }
+        filtrar_local.setItems(filtros);
+        filtrar_local.setValue("Todos");
     }
+}
 
+    
     @SuppressWarnings("unchecked")
-    private void configurarFiltrosYOrdenamiento() {
-        if (listaLocales == null) return;
-        
-        // Crear lista filtrada
-        localesFiltrados = new FilteredList<>(listaLocales, p -> true);
-        
-        // Crear lista ordenada
-        localesOrdenados = new SortedList<>(localesFiltrados);
-        
-        // Vincular a las tablas disponibles
-        if (tabla_locales_detallada != null) {
-            tabla_locales_detallada.setItems(localesOrdenados);
-        }
-        if (tabla_locales != null) {
-            tabla_locales.setItems(localesOrdenados);
-        }
-        
-        // Configurar listeners para filtros
-        if (txt_filtro_local != null) {
-            txt_filtro_local.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
-        }
-        
-        if (combo_filtro_tipo != null) {
-            combo_filtro_tipo.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
-        }
-        
-        if (filtrar_local != null) {
-            filtrar_local.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
-        }
-        
-        if (combo_ordenamiento != null) {
-            combo_ordenamiento.valueProperty().addListener((obs, oldVal, newVal) -> aplicarOrdenamiento());
-        }
+private void configurarFiltrosYOrdenamiento() {
+    if (listaLocales == null) return;
+    
+    // Crear lista filtrada
+    localesFiltrados = new FilteredList<>(listaLocales, p -> true);
+    
+    // Crear lista ordenada
+    localesOrdenados = new SortedList<>(localesFiltrados);
+    
+    // CORRECCIÓN CRÍTICA: Asignar la lista ordenada a las tablas
+    if (tabla_locales_detallada != null) {
+        tabla_locales_detallada.setItems(localesOrdenados);
     }
+    if (tabla_locales != null) {
+        tabla_locales.setItems(localesOrdenados);
+    }
+    
+    // Configurar el ComboBox de filtro
+    configurarComboBoxFiltro();
+    
+    // Configurar listeners para filtros
+    if (txt_filtro_local != null) {
+        txt_filtro_local.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+    }
+    
+    if (combo_filtro_tipo != null) {
+        combo_filtro_tipo.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+    }
+    
+    if (filtrar_local != null) {
+        filtrar_local.valueProperty().addListener((obs, oldVal, newVal) -> {
+            System.out.println("🔍 Filtro seleccionado: " + newVal); // Para debug
+            aplicarFiltros();
+        });
+    }
+    
+    if (combo_ordenamiento != null) {
+        combo_ordenamiento.valueProperty().addListener((obs, oldVal, newVal) -> aplicarOrdenamiento());
+    }
+}
 
     private void aplicarFiltros() {
-        if (localesFiltrados == null) return;
+    if (localesFiltrados == null) return;
+    
+    localesFiltrados.setPredicate(local -> {
+        // Filtro por texto
+        String filtroTexto = null;
+        if (txt_filtro_local != null) {
+            filtroTexto = txt_filtro_local.getText();
+        }
         
-        localesFiltrados.setPredicate(local -> {
-            // Filtro por texto
-            String filtroTexto = null;
-            if (txt_filtro_local != null) {
-                filtroTexto = txt_filtro_local.getText();
+        if (filtroTexto != null && !filtroTexto.trim().isEmpty()) {
+            String texto = filtroTexto.toLowerCase().trim();
+            if (!local.getDescripcionLocal().toLowerCase().contains(texto) &&
+                !String.valueOf(local.getIdLocal()).contains(texto)) {
+                return false;
             }
-            
-            if (filtroTexto != null && !filtroTexto.trim().isEmpty()) {
-                String texto = filtroTexto.toLowerCase().trim();
-                if (!local.getDescripcionLocal().toLowerCase().contains(texto) &&
-                    !String.valueOf(local.getIdLocal()).contains(texto)) {
-                    return false;
-                }
-            }
-            
-            // Filtro por tipo
-            String filtroTipo = null;
-            if (combo_filtro_tipo != null) {
-                filtroTipo = combo_filtro_tipo.getValue();
-            } else if (filtrar_local != null) {
-                Object valor = filtrar_local.getValue();
-                filtroTipo = valor != null ? valor.toString() : null;
-            }
-            
-            if (filtroTipo != null && !"Todos".equals(filtroTipo)) {
-                if (!local.getPuesto().equals(filtroTipo)) {
-                    return false;
-                }
-            }
-            
-            return true;
-        });
+        }
         
-        actualizarEstadisticas();
-    }
+        // FILTRO POR TIPO DE PUESTO
+        String filtroTipo = null;
+        if (combo_filtro_tipo != null) {
+            filtroTipo = combo_filtro_tipo.getValue();
+        } else if (filtrar_local != null) {
+            Object valor = filtrar_local.getValue();
+            
+            // Debug para ver qué valor se está seleccionando
+            System.out.println("🔍 Valor del filtro: " + valor + " (Tipo: " + (valor != null ? valor.getClass().getSimpleName() : "null") + ")");
+            
+            if (valor instanceof TipoDePuesto) {
+                filtroTipo = ((TipoDePuesto) valor).getDescripcion();
+                System.out.println("📝 Descripción obtenida: " + filtroTipo);
+            } else if (valor instanceof String) {
+                filtroTipo = (String) valor;
+            } else if (valor != null) {
+                filtroTipo = valor.toString();
+            }
+        }
+        
+        if (filtroTipo != null && !"Todos".equals(filtroTipo)) {
+            // Debug para comparación
+            System.out.println("🔍 Comparando: '" + local.getPuesto() + "' con filtro '" + filtroTipo + "'");
+            
+            if (!local.getPuesto().equals(filtroTipo)) {
+                return false;
+            }
+        }
+        
+        return true;
+    });
+    
+    // Debug para mostrar resultados
+    System.out.println("📊 Locales filtrados: " + localesFiltrados.size() + " de " + listaLocales.size());
+    
+    // ✨ NUEVA LÍNEA: Renumerar elementos después de filtrar
+    renumerarElementosFiltrados();
+    
+    actualizarEstadisticas();
+}
 
     private void aplicarOrdenamiento() {
-        if (combo_ordenamiento == null || localesOrdenados == null) return;
-        
-        String ordenamiento = combo_ordenamiento.getValue();
-        if (ordenamiento == null) return;
-        
-        switch (ordenamiento) {
-            case "ID Ascendente":
-                localesOrdenados.setComparator((a, b) -> Integer.compare(a.getIdLocal(), b.getIdLocal()));
-                break;
-            case "ID Descendente":
-                localesOrdenados.setComparator((a, b) -> Integer.compare(b.getIdLocal(), a.getIdLocal()));
-                break;
-            case "Descripción A-Z":
-                localesOrdenados.setComparator((a, b) -> a.getDescripcionLocal().compareToIgnoreCase(b.getDescripcionLocal()));
-                break;
-            case "Descripción Z-A":
-                localesOrdenados.setComparator((a, b) -> b.getDescripcionLocal().compareToIgnoreCase(a.getDescripcionLocal()));
-                break;
-            case "Tipo de Puesto A-Z":
-                localesOrdenados.setComparator((a, b) -> a.getPuesto().compareToIgnoreCase(b.getPuesto()));
-                break;
-            case "Tipo de Puesto Z-A":
-                localesOrdenados.setComparator((a, b) -> b.getPuesto().compareToIgnoreCase(a.getPuesto()));
-                break;
-        }
+    if (combo_ordenamiento == null || localesOrdenados == null) return;
+    
+    String ordenamiento = combo_ordenamiento.getValue();
+    if (ordenamiento == null) return;
+    
+    switch (ordenamiento) {
+        case "ID Ascendente":
+            localesOrdenados.setComparator((a, b) -> Integer.compare(a.getIdLocal(), b.getIdLocal()));
+            break;
+        case "ID Descendente":
+            localesOrdenados.setComparator((a, b) -> Integer.compare(b.getIdLocal(), a.getIdLocal()));
+            break;
+        case "Descripción A-Z":
+            localesOrdenados.setComparator((a, b) -> a.getDescripcionLocal().compareToIgnoreCase(b.getDescripcionLocal()));
+            break;
+        case "Descripción Z-A":
+            localesOrdenados.setComparator((a, b) -> b.getDescripcionLocal().compareToIgnoreCase(a.getDescripcionLocal()));
+            break;
+        case "Tipo de Puesto A-Z":
+            localesOrdenados.setComparator((a, b) -> a.getPuesto().compareToIgnoreCase(b.getPuesto()));
+            break;
+        case "Tipo de Puesto Z-A":
+            localesOrdenados.setComparator((a, b) -> b.getPuesto().compareToIgnoreCase(a.getPuesto()));
+            break;
     }
+    
+    // ✨ NUEVA LÍNEA: Renumerar elementos después de ordenar
+    renumerarElementosFiltrados();
+}
 
     private void configurarEventos() {
         if (tabla_tipos_puesto != null && btn_eliminar_tipo != null) {
@@ -412,103 +527,292 @@ public class LocalesController implements Initializable {
             .map(Map.Entry::getKey)
             .orElse("N/A");
     }
+    
+    // === MÉTODOS DE VALIDACIÓN ===
+
+/**
+ * Valida si ya existe un tipo de puesto con la descripción dada
+ * @param descripcion La descripción a validar
+ * @return true si ya existe, false si no existe
+ */
+    private boolean existeTipoPuesto(String descripcion) {
+    if (descripcion == null || descripcion.trim().isEmpty()) {
+        return false;
+    }
+    
+    String descripcionLimpia = descripcion.trim().toLowerCase();
+    
+    return listaTiposPuesto.stream()
+            .anyMatch(tipo -> tipo.getDescripcion().toLowerCase().equals(descripcionLimpia));
+}
+
+/**
+ * Valida si ya existe un local con la descripción dada para el tipo de puesto especificado
+ * @param descripcionLocal La descripción del local a validar
+ * @param tipoPuesto El tipo de puesto a validar
+ * @return true si ya existe, false si no existe
+ */
+    private boolean existeLocalParaTipo(String descripcionLocal, String tipoPuesto) {
+    if (descripcionLocal == null || descripcionLocal.trim().isEmpty() || 
+        tipoPuesto == null || tipoPuesto.trim().isEmpty()) {
+        return false;
+    }
+    
+    String descripcionLimpia = descripcionLocal.trim().toLowerCase();
+    
+    return listaLocales.stream()
+            .anyMatch(local -> 
+                local.getDescripcionLocal().toLowerCase().equals(descripcionLimpia) &&
+                local.getPuesto().equals(tipoPuesto)
+            );
+}
+
+/**
+ * Obtiene el nombre del tipo de puesto desde un objeto o string
+ * @param tipoSeleccionado El objeto seleccionado en el ComboBox
+ * @return El nombre del tipo de puesto o null si no es válido
+ */
+    private String obtenerNombreTipoPuesto(Object tipoSeleccionado) {
+    if (tipoSeleccionado == null) {
+        return null;
+    }
+    
+    if (tipoSeleccionado instanceof TipoDePuesto) {
+        return ((TipoDePuesto) tipoSeleccionado).getDescripcion();
+    } else if (tipoSeleccionado instanceof String) {
+        return (String) tipoSeleccionado;
+    }
+    
+    return tipoSeleccionado.toString();
+}
 
     // === EVENTOS DE BOTONES ===
 
     @FXML
-    private void agregarTipoPuesto(ActionEvent event) {
-        TextField campoTexto = txt_nuevo_tipo != null ? txt_nuevo_tipo : tipo_puesto;
-        
-        if (campoTexto == null) return;
-        
-        String descripcion = campoTexto.getText().trim();
-        
-        if (descripcion.isEmpty()) {
-            mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el tipo de puesto");
-            return;
+private void agregarTipoPuesto(ActionEvent event) {
+    TextField campoTexto = txt_nuevo_tipo != null ? txt_nuevo_tipo : tipo_puesto;
+    
+    if (campoTexto == null) return;
+    
+    String descripcion = campoTexto.getText().trim();
+    
+    // Validación básica
+    if (descripcion.isEmpty()) {
+        mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el tipo de puesto");
+        campoTexto.requestFocus();
+        return;
+    }
+    
+    // Validación de longitud mínima
+    if (descripcion.length() < 3) {
+        mostrarAdvertencia("Descripción muy corta", "La descripción debe tener al menos 3 caracteres");
+        campoTexto.requestFocus();
+        campoTexto.selectAll();
+        return;
+    }
+    
+    // Validación de longitud máxima (ajusta según tu BD)
+    if (descripcion.length() > 50) {
+        mostrarAdvertencia("Descripción muy larga", "La descripción no puede tener más de 50 caracteres");
+        campoTexto.requestFocus();
+        campoTexto.selectAll();
+        return;
+    }
+    
+    // VALIDACIÓN DE DUPLICADO
+    if (existeTipoPuesto(descripcion)) {
+        mostrarAdvertencia("Tipo de Puesto Duplicado", 
+            "Ya existe un tipo de puesto con la descripción: \"" + descripcion + "\"");
+        campoTexto.requestFocus();
+        campoTexto.selectAll();
+        return;
+    }
+    
+    try (Connection conn = Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            TipoDePuesto nuevoTipo = new TipoDePuesto();
+            nuevoTipo.setDescripcion(descripcion);
+            nuevoTipo.save(conn);
+            
+            cargarTiposPuesto();
+            cargarFiltrosTipo();
+            
+            campoTexto.clear();
+            
+            mostrarInformacion("Éxito", "Tipo de puesto \"" + descripcion + "\" agregado correctamente");
+            LOGGER.info("Nuevo tipo de puesto creado: " + descripcion);
         }
-        
-        try (Connection conn = Servicio_Conexion.conectar()) {
-            if (conn != null) {
-                TipoDePuesto nuevoTipo = new TipoDePuesto();
-                nuevoTipo.setDescripcion(descripcion);
-                nuevoTipo.save(conn);
-                
-                cargarTiposPuesto();
-                cargarFiltrosTipo();
-                
-                campoTexto.clear();
-                
-                mostrarInformacion("Éxito", "Tipo de puesto agregado correctamente");
-                LOGGER.info("Nuevo tipo de puesto creado: " + descripcion);
-            }
-        } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error al agregar tipo de puesto", e);
-            mostrarError("Error de Base de Datos", "No se pudo agregar el tipo de puesto");
+    } catch (SQLException e) {
+        LOGGER.log(Level.SEVERE, "Error al agregar tipo de puesto", e);
+        if (e.getMessage().contains("Duplicate") || e.getMessage().contains("UNIQUE")) {
+            mostrarError("Error de Duplicado", "Este tipo de puesto ya existe en la base de datos");
+        } else {
+            mostrarError("Error de Base de Datos", "No se pudo agregar el tipo de puesto: " + e.getMessage());
         }
     }
+}
+
+
+    // MÉTODO COMPLETO: configurarComboBoxFiltro() - AGREGAR ESTE MÉTODO
+    @SuppressWarnings("unchecked")
+    private void configurarComboBoxFiltro() {
+    if (filtrar_local != null) {
+        // Configurar cómo se muestra cada elemento en el ComboBox desplegado
+        filtrar_local.setCellFactory(listView -> new ListCell<Object>() {
+            @Override
+            protected void updateItem(Object item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("");
+                } else if (item instanceof TipoDePuesto) {
+                    setText(((TipoDePuesto) item).getDescripcion());
+                } else {
+                    setText(item.toString());
+                }
+            }
+        });
+        
+        // Configurar cómo se muestra el elemento seleccionado
+        filtrar_local.setButtonCell(new ListCell<Object>() {
+            @Override
+            protected void updateItem(Object item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText("");
+                } else if (item instanceof TipoDePuesto) {
+                    setText(((TipoDePuesto) item).getDescripcion());
+                } else {
+                    setText(item.toString());
+                }
+            }
+        });
+        
+        // Configurar StringConverter para manejar correctamente la conversión
+        filtrar_local.setConverter(new StringConverter<Object>() {
+            @Override
+            public String toString(Object object) {
+                if (object == null) {
+                    return "";
+                } else if (object instanceof TipoDePuesto) {
+                    return ((TipoDePuesto) object).getDescripcion();
+                } else {
+                    return object.toString();
+                }
+            }
+
+            @Override
+            public Object fromString(String string) {
+                // Este método no se usa en ComboBox no editable
+                return null;
+            }
+        });
+    }
+}
 
     @FXML
-    private void agregarLocal(ActionEvent event) {
-        TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
-        @SuppressWarnings("rawtypes")
-        ComboBox campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
-        
-        if (campoDescripcion == null || campoTipo == null) return;
-        
-        String descripcionLocal = campoDescripcion.getText().trim();
-        Object tipoSeleccionado = campoTipo.getValue();
-        
-        if (descripcionLocal.isEmpty()) {
-            mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el local");
-            return;
-        }
-        
-        if (tipoSeleccionado == null) {
-            mostrarAdvertencia("Campo Requerido", "Debe seleccionar un tipo de puesto");
-            return;
-        }
-        
-        try (Connection conn = Servicio_Conexion.conectar()) {
-            if (conn != null) {
-                Local nuevoLocal = new Local();
-                nuevoLocal.setIdUsuario(idUsuarioActual);
-                nuevoLocal.setDescripcionLocal(descripcionLocal);
+private void agregarLocal(ActionEvent event) {
+    TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
+    @SuppressWarnings("rawtypes")
+    ComboBox campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
+    
+    if (campoDescripcion == null || campoTipo == null) return;
+    
+    String descripcionLocal = campoDescripcion.getText().trim();
+    Object tipoSeleccionado = campoTipo.getValue();
+    
+    // Validación básica - descripción vacía
+    if (descripcionLocal.isEmpty()) {
+        mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el local");
+        campoDescripcion.requestFocus();
+        return;
+    }
+    
+    // Validación básica - tipo no seleccionado
+    if (tipoSeleccionado == null) {
+        mostrarAdvertencia("Campo Requerido", "Debe seleccionar un tipo de puesto");
+        campoTipo.requestFocus();
+        return;
+    }
+    
+    // Validación de longitud mínima
+    if (descripcionLocal.length() < 3) {
+        mostrarAdvertencia("Descripción muy corta", "La descripción del local debe tener al menos 3 caracteres");
+        campoDescripcion.requestFocus();
+        campoDescripcion.selectAll();
+        return;
+    }
+    
+    // Validación de longitud máxima (ajusta según tu BD)
+    if (descripcionLocal.length() > 100) {
+        mostrarAdvertencia("Descripción muy larga", "La descripción del local no puede tener más de 100 caracteres");
+        campoDescripcion.requestFocus();
+        campoDescripcion.selectAll();
+        return;
+    }
+    
+    // Obtener el nombre del tipo de puesto
+    String nombreTipoPuesto = obtenerNombreTipoPuesto(tipoSeleccionado);
+    
+    if (nombreTipoPuesto == null) {
+        mostrarAdvertencia("Error", "Tipo de puesto no válido");
+        campoTipo.requestFocus();
+        return;
+    }
+    
+    // VALIDACIÓN DE DUPLICADO
+    if (existeLocalParaTipo(descripcionLocal, nombreTipoPuesto)) {
+        mostrarAdvertencia("Local Duplicado", 
+            "Ya existe un local \"" + descripcionLocal + "\" para el tipo de puesto \"" + nombreTipoPuesto + "\"");
+        campoDescripcion.requestFocus();
+        campoDescripcion.selectAll();
+        return;
+    }
+    
+    try (Connection conn = Servicio_Conexion.conectar()) {
+        if (conn != null) {
+            Local nuevoLocal = new Local();
+            nuevoLocal.setIdUsuario(idUsuarioActual);
+            nuevoLocal.setDescripcionLocal(descripcionLocal);
+            
+            int idTipo;
+            if (tipoSeleccionado instanceof TipoDePuesto) {
+                idTipo = ((TipoDePuesto) tipoSeleccionado).getIdPuesto();
+            } else {
+                String descTipo = tipoSeleccionado.toString();
+                TipoDePuesto tipo = listaTiposPuesto.stream()
+                    .filter(t -> t.getDescripcion().equals(descTipo))
+                    .findFirst()
+                    .orElse(null);
                 
-                int idTipo;
-                if (tipoSeleccionado instanceof TipoDePuesto) {
-                    idTipo = ((TipoDePuesto) tipoSeleccionado).getIdPuesto();
-                } else {
-                    String descTipo = tipoSeleccionado.toString();
-                    TipoDePuesto tipo = listaTiposPuesto.stream()
-                        .filter(t -> t.getDescripcion().equals(descTipo))
-                        .findFirst()
-                        .orElse(null);
-                    
-                    if (tipo == null) {
-                        mostrarAdvertencia("Error", "Tipo de puesto no válido");
-                        return;
-                    }
-                    idTipo = tipo.getIdPuesto();
+                if (tipo == null) {
+                    mostrarAdvertencia("Error", "Tipo de puesto no válido");
+                    return;
                 }
-                
-                nuevoLocal.setIdPuesto(idTipo);
-                nuevoLocal.save(conn);
-                
-                cargarLocales();
-                actualizarEstadisticas();
-                
-                campoDescripcion.clear();
-                campoTipo.setValue(null);
-                
-                mostrarInformacion("Éxito", "Local agregado correctamente");
-                LOGGER.info("Nuevo local creado: " + descripcionLocal);
+                idTipo = tipo.getIdPuesto();
             }
-        } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error al agregar local", e);
-            mostrarError("Error de Base de Datos", "No se pudo agregar el local");
+            
+            nuevoLocal.setIdPuesto(idTipo);
+            nuevoLocal.save(conn);
+            
+            cargarLocales();
+            actualizarEstadisticas();
+            
+            campoDescripcion.clear();
+            campoTipo.setValue(null);
+            
+            mostrarInformacion("Éxito", 
+                "Local \"" + descripcionLocal + "\" agregado correctamente para el tipo \"" + nombreTipoPuesto + "\"");
+            LOGGER.info("Nuevo local creado: " + descripcionLocal + " - Tipo: " + nombreTipoPuesto);
+        }
+    } catch (SQLException e) {
+        LOGGER.log(Level.SEVERE, "Error al agregar local", e);
+        if (e.getMessage().contains("Duplicate") || e.getMessage().contains("UNIQUE")) {
+            mostrarError("Error de Duplicado", "Este local ya existe para el tipo de puesto seleccionado");
+        } else {
+            mostrarError("Error de Base de Datos", "No se pudo agregar el local: " + e.getMessage());
         }
     }
+}
 
     @FXML
     private void eliminarLocal(ActionEvent event) {
@@ -547,7 +851,6 @@ public class LocalesController implements Initializable {
         }
     }
 
-    @FXML
     private void actualizarLista(ActionEvent event) {
         cargarLocales();
         cargarTiposPuesto();
@@ -564,12 +867,10 @@ public class LocalesController implements Initializable {
 
     // === EVENTOS ORIGINALES (compatibilidad) ===
 
-    @FXML
     private void eliminarcategoria(ActionEvent event) {
         eliminarLocal(event);
     }
 
-    @FXML
     private void editarcategoria(ActionEvent event) {
         mostrarInformacion("Función en Desarrollo", "La función de editar estará disponible pronto");
     }
@@ -626,4 +927,9 @@ public class LocalesController implements Initializable {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
+
+    @FXML
+    private void editarLocal(ActionEvent event) {
+    }
+
 }

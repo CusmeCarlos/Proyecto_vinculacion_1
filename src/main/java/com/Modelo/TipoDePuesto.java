@@ -96,4 +96,9 @@ public class TipoDePuesto{
             ps.executeUpdate();
         }
     }
+    
+    @Override
+    public String toString() {
+        return this.descripcion;
+    }
 }

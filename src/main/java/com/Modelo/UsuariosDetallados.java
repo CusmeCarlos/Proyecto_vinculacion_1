@@ -132,4 +132,20 @@ public class UsuariosDetallados extends Usuario{
         }
         return lista;
     }
+    
+
+    public static int getTotalLocalesPorUsuario(Connection conn, int idUsuario) throws SQLException {
+    String sql = "SELECT COUNT(*) FROM Locales WHERE Id_usuario = ?";
+    
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, idUsuario);
+        
+        try (ResultSet rs = stmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+            return 0;
+        }
+    }
+}
 }
