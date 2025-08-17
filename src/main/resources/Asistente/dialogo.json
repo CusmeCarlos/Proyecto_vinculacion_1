@@ -27,17 +27,7 @@
         {
         "texto": "Agregar salida",
         "siguiente": "agregarSalida"
-      },
-      {
-        "texto": "Agregar cliente",
-        "siguiente": "agregarCliente"
-      },
-     
-    
-      {
-        "texto": "Ver inventario",
-        "siguiente": "verInventario"
-      },
+      },    
       {
         "texto": "Salir del asistente",
         "siguiente": "fin"
