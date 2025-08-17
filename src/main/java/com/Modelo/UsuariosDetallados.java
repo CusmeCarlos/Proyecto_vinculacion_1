@@ -111,27 +111,29 @@ public class UsuariosDetallados extends Usuario{
 
     // Locales por ID de usuario
     public static List<LocalDetallado> getLocalesPorUsuario(Connection conn, int idUsuario) throws SQLException {
-        String sql =
-            "SELECT L.Id_local, L.Descripcion_local, TP.Id_puesto, TP.Descripcion AS Puesto " +
-            "FROM Locales L " +
-            "JOIN Tipo_de_Puesto TP ON L.Id_puesto = TP.Id_puesto " +
-            "WHERE L.Id_usuario = ?";
+    // ✨ CAMBIO: Agregar ORDER BY Id_local DESC para que el más reciente aparezca primero
+    String sql =
+        "SELECT L.Id_local, L.Descripcion_local, TP.Id_puesto, TP.Descripcion AS Puesto " +
+        "FROM Locales L " +
+        "JOIN Tipo_de_Puesto TP ON L.Id_puesto = TP.Id_puesto " +
+        "WHERE L.Id_usuario = ? " +
+        "ORDER BY L.Id_local DESC"; // ✨ NUEVA LÍNEA: Ordenar por ID descendente
 
-        List<LocalDetallado> lista = new ArrayList<>();
-        try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, idUsuario);
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                LocalDetallado l = new LocalDetallado();
-                l.setIdLocal(rs.getInt("Id_local"));
-                l.setDescripcionLocal(rs.getString("Descripcion_local"));
-                l.setIdPuesto(rs.getInt("Id_puesto"));
-                l.setPuesto(rs.getString("Puesto"));
-                lista.add(l);
-            }
+    List<LocalDetallado> lista = new ArrayList<>();
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, idUsuario);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            LocalDetallado l = new LocalDetallado();
+            l.setIdLocal(rs.getInt("Id_local"));
+            l.setDescripcionLocal(rs.getString("Descripcion_local"));
+            l.setIdPuesto(rs.getInt("Id_puesto"));
+            l.setPuesto(rs.getString("Puesto"));
+            lista.add(l);
         }
-        return lista;
     }
+    return lista;
+}
     
 
     public static int getTotalLocalesPorUsuario(Connection conn, int idUsuario) throws SQLException {
