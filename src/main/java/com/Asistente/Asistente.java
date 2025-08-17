@@ -10,6 +10,8 @@ import com.Modelo.TipoDeMaterial;
 import com.Modelo.TipoDestino;
 import com.Modelo.UsuariosDetallados;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -22,6 +24,7 @@ import java.util.List;
 import org.json.JSONArray;
 import java.util.Scanner;
 import java.util.Set;
+import org.json.JSONObject;
 
 public class Asistente {
 
@@ -231,14 +234,47 @@ public class Asistente {
             }
         }
     }
-
+public boolean esAsistenteActivo() {
+    try {
+        // Cargar el archivo JSON desde resources (mismo patrón que en Dialogo)
+        InputStream inputStream = getClass().getClassLoader().getResourceAsStream("Asistente/activacion.json");
+        
+        // Verificar si el archivo fue encontrado
+        if (inputStream == null) {
+            System.err.println("No se encontró el archivo Asistente/activacion.json");
+            return false;
+        }
+        
+        // Leer el contenido del archivo JSON usando Scanner
+        Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8.name());
+        String content = scanner.useDelimiter("\\A").next();
+        scanner.close();
+        
+        // Parsear el contenido JSON usando org.json.JSONObject
+        JSONObject jsonObject = new JSONObject(content);
+        
+        // Obtener el valor del campo "asistente"
+        String estadoAsistente = jsonObject.getString("asistente");
+        
+        // Verificar si está activo
+        return "activo".equalsIgnoreCase(estadoAsistente);
+        
+    } catch (Exception e) {
+      //  Logger.getLogger(Interfaz_baseController.class.getName()).log(Level.SEVERE, 
+       //     "Error al leer configuración del asistente", e);
+        return false; // Por defecto inactivo si hay error
+    }
+}
     /*
     |                    |
     |----- Procesos -----|
     |                    |
      */
     public void iniciar() throws Exception {
+       
         try {
+             if(esAsistenteActivo()){
+       
             // Mostrar instrucciones iniciales
             System.out.println("\n🎯 ¡Bienvenido al Sistema de Inventario!");
 
@@ -315,7 +351,8 @@ public class Asistente {
             } catch (Exception e) {
                 System.err.println("Error en síntesis de voz final: " + e.getMessage());
             }
-
+     
+        }
         } finally {
             // Limpiar recursos
             cerrarRecursos();
