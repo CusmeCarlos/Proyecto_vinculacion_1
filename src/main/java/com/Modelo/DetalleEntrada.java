@@ -125,7 +125,17 @@ public class DetalleEntrada {
         }
     }
 
-    public void save(Connection conn) throws SQLException {
+public void save(Connection conn) throws SQLException {
+    // Validar que el producto existe antes de continuar
+    if (Producto.getById(conn, idProd) == null) {
+        throw new SQLException("El producto con ID " + idProd + " no existe");
+    }
+    
+    // Iniciar transacción
+    conn.setAutoCommit(false);
+    
+    try {
+        // 1. Insertar el detalle de entrada
         String sql = "INSERT INTO Detalle_Entrada(Id_entrada,Id_prod,Cant,Precio,Iva,Estado) VALUES(?,?,?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, idEntrada);
@@ -135,11 +145,50 @@ public class DetalleEntrada {
             ps.setDouble(5, iva);
             ps.setInt(6, estado);
             ps.executeUpdate();
+            
             try (ResultSet k = ps.getGeneratedKeys()) {
-                if (k.next()) this.idDetalle = k.getInt(1);
+                if (k.next()) {
+                    this.idDetalle = k.getInt(1);
+                }
             }
         }
+        
+        // 2. Solo actualizar si el estado es activo (1)
+        if (estado == 1) {
+            // Actualizar el stock del producto
+            String updateStockSql = "UPDATE Productos SET Stock = Stock + ? WHERE Id_producto = ?";
+            try (PreparedStatement psStock = conn.prepareStatement(updateStockSql)) {
+                psStock.setInt(1, cant);
+                psStock.setInt(2, idProd);
+                int rowsAffected = psStock.executeUpdate();
+                
+                if (rowsAffected == 0) {
+                    throw new SQLException("No se pudo actualizar el stock del producto");
+                }
+            }
+            
+            // 3. Actualizar precios del producto (opcional)
+            String updatePrecioSql = "UPDATE Productos SET Precio_unitario = ?, Precio = ? WHERE Id_producto = ?";
+            try (PreparedStatement psPrecio = conn.prepareStatement(updatePrecioSql)) {
+                psPrecio.setDouble(1, precio);
+                psPrecio.setDouble(2, precio * (1 + iva)); // Precio con IVA incluido
+                psPrecio.setInt(3, idProd);
+                psPrecio.executeUpdate();
+            }
+        }
+        
+        // Confirmar la transacción
+        conn.commit();
+        
+    } catch (SQLException e) {
+        // Deshacer la transacción en caso de error
+        conn.rollback();
+        throw e;
+    } finally {
+        // Restaurar el auto-commit
+        conn.setAutoCommit(true);
     }
+}
 
     public void update(Connection conn) throws SQLException {
         String sql = "UPDATE Detalle_Entrada SET Id_entrada=?,Id_prod=?,Cant=?,Precio=?,Iva=?,Estado=? WHERE Id_detalle=?";
