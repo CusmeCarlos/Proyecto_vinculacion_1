@@ -1048,9 +1048,9 @@ private void agregarTipoPuesto(ActionEvent event) {
     }
 
     
-    @FXML // 
+    @FXML
     private void cancelarEdicion(ActionEvent event) {
-        // Limpiar campos
+    // 1. Limpiar campos del formulario
         TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
         ComboBox<TipoDePuesto> campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
 
@@ -1061,23 +1061,28 @@ private void agregarTipoPuesto(ActionEvent event) {
             campoTipo.setValue(null);
         }
 
-        // Restablecer modo
-        modoEdicion = false;
-        localEnEdicion = null;
-        if (btn_agg_salida != null) {
-            btn_agg_salida.setText("Agregar Local");
-        }
-        // if (btn_cancelar_edicion != null) {
-        //     btn_cancelar_edicion.setVisible(false);
-        // }
+    // 2. Restablecer modo normal (no edición)
+    modoEdicion = false;
+    localEnEdicion = null;
 
-        mostrarInformacion("Edición Cancelada", "Se ha cancelado la edición del local.");
-
-        // Volver a la pestaña de lista de locales
-        if (tab_pane != null && tab0 != null) {
-            tab_pane.getSelectionModel().select(tab0);
-        }
+    // 3. Ocultar el botón "Cancelar" (¡asegúrate de que esté referenciado correctamente!)
+    if (btn_cancelar != null) {
+        btn_cancelar.setVisible(false);  // <-- ¡Esta línea es clave!
     }
+
+    // 4. Cambiar el texto del botón principal a "Agregar Local"
+    if (btn_agg_salida != null) {
+        btn_agg_salida.setText("Agregar Local");
+    }
+
+    // 5. Redirigir a la pestaña de lista de locales
+    if (tab_pane != null && tab0 != null) {
+        tab_pane.getSelectionModel().select(tab0);
+    }
+
+    mostrarInformacion("Edición cancelada", "No se guardaron los cambios.");
+}
+
 
 
 }
