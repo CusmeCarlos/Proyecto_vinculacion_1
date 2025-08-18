@@ -57,7 +57,7 @@ public class LocalesController implements Initializable {
     @FXML private TextField tipo_puesto;
     @FXML private Button btn_Agg_tipo;
     @SuppressWarnings("rawtypes")
- private ComboBox selec_categoria;
+    private ComboBox selec_categoria;
     @FXML private TextField descripcion;
     @FXML private Button btn_agg_salida;
     @SuppressWarnings("rawtypes")
@@ -71,7 +71,7 @@ public class LocalesController implements Initializable {
     @FXML private TableColumn colum_num_visual; // NUEVA COLUMNA para numeración
     
     // Controles adicionales modernos (si están disponibles)
-private TableView<LocalDetallado> tabla_locales_detallada;
+    private TableView<LocalDetallado> tabla_locales_detallada;
     private TableColumn<LocalDetallado, Integer> colum_id_local;
     private TableColumn<LocalDetallado, String> colum_descripcion_local_det;
     private TableColumn<LocalDetallado, String> colum_tipo_puesto_det;
@@ -109,6 +109,12 @@ private TableView<LocalDetallado> tabla_locales_detallada;
     
     // === AGREGAR VARIABLE DE CONTROL ===
     private int totalRegistrosLocales = 0; // Variable para controlar total de registros
+    @FXML
+    private Button btn_cancelar;
+    
+    // === VARIABLES PARA EDICIÓN ===
+    private LocalDetallado localEnEdicion = null;
+    private boolean modoEdicion = false;
     
 
     @Override
@@ -184,6 +190,16 @@ private TableView<LocalDetallado> tabla_locales_detallada;
                 "Tipo de Puesto A-Z", "Tipo de Puesto Z-A"
             ));
             combo_ordenamiento.setValue("ID Ascendente");
+        }
+        // Configurar el botón de agregar/actualizar
+        if (btn_agg_salida != null) { // Asumiendo que btn_agg_salida es el botón de "Agregar Local"
+            btn_agg_salida.setText("Agregar Local");
+        }
+        // Si tienes un botón de cancelar edición, inicialízalo oculto
+        //@FXML private Button btn_cancelar; // Asegúrate de tenerlo en tu FXML
+        if (btn_cancelar != null) {
+        btn_cancelar.setVisible(false);
+        btn_cancelar.setOnAction(this::cancelarEdicion);
         }
         
         LOGGER.info("Componentes inicializados");
@@ -482,19 +498,26 @@ private void configurarFiltrosYOrdenamiento() {
                 btn_eliminar_tipo.setDisable(selected == null);
             });
         }
-        
-        if (tabla_locales_detallada != null && btn_eliminar_local != null) {
-            tabla_locales_detallada.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> {
-                btn_eliminar_local.setDisable(selected == null);
-            });
-        }
-        
-        if (tabla_locales != null && btn_eliminar != null) {
-            tabla_locales.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> {
-                btn_eliminar.setDisable(selected == null);
+
+        // Si tienes tabla_locales_detallada, usa esa. Si no, usa tabla_locales.
+        TableView<LocalDetallado> tablaPrincipalLocales = (tabla_locales_detallada != null) ? tabla_locales_detallada : tabla_locales;
+
+        if (tablaPrincipalLocales != null) {
+            tablaPrincipalLocales.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> {
+                // Habilitar/deshabilitar botones de eliminar y editar de la tabla
+                if (btn_eliminar_local != null) {
+                    btn_eliminar_local.setDisable(selected == null);
+                }
+                if (btn_eliminar != null) { // El btn_eliminar original del FXML
+                    btn_eliminar.setDisable(selected == null);
+                }
+                if (btn_editar != null) { // El btn_editar original del FXML
+                    btn_editar.setDisable(selected == null);
+                }
             });
         }
     }
+
 
     private void actualizarEstadisticas() {
         try {
@@ -552,20 +575,21 @@ private void configurarFiltrosYOrdenamiento() {
  * @param tipoPuesto El tipo de puesto a validar
  * @return true si ya existe, false si no existe
  */
-    private boolean existeLocalParaTipo(String descripcionLocal, String tipoPuesto) {
-    if (descripcionLocal == null || descripcionLocal.trim().isEmpty() || 
-        tipoPuesto == null || tipoPuesto.trim().isEmpty()) {
-        return false;
+    private boolean existeLocalParaTipo(String descripcionLocal, String tipoPuesto, LocalDetallado localExcluir) {
+        if (descripcionLocal == null || descripcionLocal.trim().isEmpty() ||
+            tipoPuesto == null || tipoPuesto.trim().isEmpty()) {
+            return false;
+        }
+
+        String descripcionLimpia = descripcionLocal.trim().toLowerCase();
+
+        return listaLocales.stream()
+                .anyMatch(local ->
+                    local.getDescripcionLocal().toLowerCase().equals(descripcionLimpia) &&
+                    local.getPuesto().equals(tipoPuesto) &&
+                    (localExcluir == null || local.getIdLocal() != localExcluir.getIdLocal()) // Excluir el local en edición
+                );
     }
-    
-    String descripcionLimpia = descripcionLocal.trim().toLowerCase();
-    
-    return listaLocales.stream()
-            .anyMatch(local -> 
-                local.getDescripcionLocal().toLowerCase().equals(descripcionLimpia) &&
-                local.getPuesto().equals(tipoPuesto)
-            );
-}
 
 /**
  * Obtiene el nombre del tipo de puesto desde un objeto o string
@@ -710,109 +734,144 @@ private void agregarTipoPuesto(ActionEvent event) {
 }
 
     @FXML
-private void agregarLocal(ActionEvent event) {
-    TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
-    @SuppressWarnings("rawtypes")
-    ComboBox campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
-    
-    if (campoDescripcion == null || campoTipo == null) return;
-    
-    String descripcionLocal = campoDescripcion.getText().trim();
-    Object tipoSeleccionado = campoTipo.getValue();
-    
-    // Validación básica - descripción vacía
-    if (descripcionLocal.isEmpty()) {
-        mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el local");
-        campoDescripcion.requestFocus();
-        return;
-    }
-    
-    // Validación básica - tipo no seleccionado
-    if (tipoSeleccionado == null) {
-        mostrarAdvertencia("Campo Requerido", "Debe seleccionar un tipo de puesto");
-        campoTipo.requestFocus();
-        return;
-    }
-    
-    // Validación de longitud mínima
-    if (descripcionLocal.length() < 3) {
-        mostrarAdvertencia("Descripción muy corta", "La descripción del local debe tener al menos 3 caracteres");
-        campoDescripcion.requestFocus();
-        campoDescripcion.selectAll();
-        return;
-    }
-    
-    // Validación de longitud máxima (ajusta según tu BD)
-    if (descripcionLocal.length() > 100) {
-        mostrarAdvertencia("Descripción muy larga", "La descripción del local no puede tener más de 100 caracteres");
-        campoDescripcion.requestFocus();
-        campoDescripcion.selectAll();
-        return;
-    }
-    
-    // Obtener el nombre del tipo de puesto
-    String nombreTipoPuesto = obtenerNombreTipoPuesto(tipoSeleccionado);
-    
-    if (nombreTipoPuesto == null) {
-        mostrarAdvertencia("Error", "Tipo de puesto no válido");
-        campoTipo.requestFocus();
-        return;
-    }
-    
-    // VALIDACIÓN DE DUPLICADO
-    if (existeLocalParaTipo(descripcionLocal, nombreTipoPuesto)) {
-        mostrarAdvertencia("Local Duplicado", 
-            "Ya existe un local \"" + descripcionLocal + "\" para el tipo de puesto \"" + nombreTipoPuesto + "\"");
-        campoDescripcion.requestFocus();
-        campoDescripcion.selectAll();
-        return;
-    }
-    
-    try (Connection conn = Servicio_Conexion.conectar()) {
-        if (conn != null) {
-            Local nuevoLocal = new Local();
-            nuevoLocal.setIdUsuario(idUsuarioActual);
-            nuevoLocal.setDescripcionLocal(descripcionLocal);
-            
-            int idTipo;
-            if (tipoSeleccionado instanceof TipoDePuesto) {
-                idTipo = ((TipoDePuesto) tipoSeleccionado).getIdPuesto();
-            } else {
-                String descTipo = tipoSeleccionado.toString();
-                TipoDePuesto tipo = listaTiposPuesto.stream()
-                    .filter(t -> t.getDescripcion().equals(descTipo))
-                    .findFirst()
-                    .orElse(null);
-                
-                if (tipo == null) {
-                    mostrarAdvertencia("Error", "Tipo de puesto no válido");
-                    return;
+    private void agregarLocal(ActionEvent event) {
+        TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
+        @SuppressWarnings("rawtypes")
+        ComboBox campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
+
+        if (campoDescripcion == null || campoTipo == null) return;
+
+        String descripcionLocal = campoDescripcion.getText().trim();
+        Object tipoSeleccionado = campoTipo.getValue();
+
+        // Validación básica - descripción vacía
+        if (descripcionLocal.isEmpty()) {
+            mostrarAdvertencia("Campo Requerido", "Debe ingresar una descripción para el local");
+            campoDescripcion.requestFocus();
+            return;
+        }
+
+        // Validación básica - tipo no seleccionado
+        if (tipoSeleccionado == null) {
+            mostrarAdvertencia("Campo Requerido", "Debe seleccionar un tipo de puesto");
+            campoTipo.requestFocus();
+            return;
+        }
+
+        // Validación de longitud mínima
+        if (descripcionLocal.length() < 3) {
+            mostrarAdvertencia("Descripción muy corta", "La descripción del local debe tener al menos 3 caracteres");
+            campoDescripcion.requestFocus();
+            campoDescripcion.selectAll();
+            return;
+        }
+
+        // Validación de longitud máxima (ajusta según tu BD)
+        if (descripcionLocal.length() > 100) {
+            mostrarAdvertencia("Descripción muy larga", "La descripción del local no puede tener más de 100 caracteres");
+            campoDescripcion.requestFocus();
+            campoDescripcion.selectAll();
+            return;
+        }
+
+        // Obtener el nombre del tipo de puesto
+        String nombreTipoPuesto = obtenerNombreTipoPuesto(tipoSeleccionado);
+
+        if (nombreTipoPuesto == null) {
+            mostrarAdvertencia("Error", "Tipo de puesto no válido");
+            campoTipo.requestFocus();
+            return;
+        }
+
+        // VALIDACIÓN DE DUPLICADO (ajustada para modo edición)
+        if (existeLocalParaTipo(descripcionLocal, nombreTipoPuesto, localEnEdicion)) { // Pasa localEnEdicion
+            mostrarAdvertencia("Local Duplicado",
+                "Ya existe un local \"" + descripcionLocal + "\" para el tipo de puesto \"" + nombreTipoPuesto + "\"");
+            campoDescripcion.requestFocus();
+            campoDescripcion.selectAll();
+            return;
+        }
+
+        try (Connection conn = Servicio_Conexion.conectar()) {
+            if (conn != null) {
+                Local localAOperar;
+                String mensajeExito;
+                String logMensaje;
+
+                int idTipo;
+                if (tipoSeleccionado instanceof TipoDePuesto) {
+                    idTipo = ((TipoDePuesto) tipoSeleccionado).getIdPuesto();
+                } else {
+                    String descTipo = tipoSeleccionado.toString();
+                    TipoDePuesto tipo = listaTiposPuesto.stream()
+                        .filter(t -> t.getDescripcion().equals(descTipo))
+                        .findFirst()
+                        .orElse(null);
+
+                    if (tipo == null) {
+                        mostrarAdvertencia("Error", "Tipo de puesto no válido");
+                        return;
+                    }
+                    idTipo = tipo.getIdPuesto();
                 }
-                idTipo = tipo.getIdPuesto();
+
+                if (modoEdicion && localEnEdicion != null) {
+                    // Modo Edición: Actualizar local existente
+                    localAOperar = Local.getById(conn, localEnEdicion.getIdLocal()); // Obtener la instancia actual de la BD
+                    if (localAOperar == null) {
+                        mostrarError("Error de Edición", "El local a editar no se encontró en la base de datos.");
+                        return;
+                    }
+                    localAOperar.setDescripcionLocal(descripcionLocal);
+                    localAOperar.setIdPuesto(idTipo);
+                    localAOperar.update(conn);
+                    mensajeExito = "Local actualizado correctamente";
+                    logMensaje = "Local actualizado: " + descripcionLocal + " (ID: " + localEnEdicion.getIdLocal() + ")";
+                } else {
+                    // Modo Agregar: Crear nuevo local
+                    localAOperar = new Local();
+                    localAOperar.setIdUsuario(idUsuarioActual);
+                    localAOperar.setDescripcionLocal(descripcionLocal);
+                    localAOperar.setIdPuesto(idTipo);
+                    localAOperar.save(conn);
+                    mensajeExito = "Local agregado correctamente";
+                    logMensaje = "Nuevo local creado: " + descripcionLocal;
+                }
+
+                cargarLocales(); // Recargar la lista de locales
+                actualizarEstadisticas();
+
+                // Limpiar campos y restablecer modo
+                campoDescripcion.clear();
+                campoTipo.setValue(null);
+                modoEdicion = false;
+                localEnEdicion = null;
+                if (btn_agg_salida != null) {
+                    btn_agg_salida.setText("Agregar Local");
+                }
+                 if (btn_cancelar != null) {
+                     btn_cancelar.setVisible(false);
+                 }
+
+                mostrarInformacion("Éxito", mensajeExito);
+                LOGGER.info(logMensaje);
+
+                // Volver a la pestaña de lista de locales
+                if (tab_pane != null && tab0 != null) { // Asumiendo que tab0 es la pestaña de lista
+                    tab_pane.getSelectionModel().select(tab0);
+                }
+
             }
-            
-            nuevoLocal.setIdPuesto(idTipo);
-            nuevoLocal.save(conn);
-            
-            cargarLocales();
-            actualizarEstadisticas();
-            
-            campoDescripcion.clear();
-            campoTipo.setValue(null);
-            
-            mostrarInformacion("Éxito", 
-                "Local \"" + descripcionLocal + "\" agregado correctamente para el tipo \"" + nombreTipoPuesto + "\"");
-            LOGGER.info("Nuevo local creado: " + descripcionLocal + " - Tipo: " + nombreTipoPuesto);
-        }
-    } catch (SQLException e) {
-        LOGGER.log(Level.SEVERE, "Error al agregar local", e);
-        if (e.getMessage().contains("Duplicate") || e.getMessage().contains("UNIQUE")) {
-            mostrarError("Error de Duplicado", "Este local ya existe para el tipo de puesto seleccionado");
-        } else {
-            mostrarError("Error de Base de Datos", "No se pudo agregar el local: " + e.getMessage());
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al operar local", e);
+            if (e.getMessage().contains("Duplicate") || e.getMessage().contains("UNIQUE")) {
+                mostrarError("Error de Duplicado", "Este local ya existe para el tipo de puesto seleccionado");
+            } else {
+                mostrarError("Error de Base de Datos", "No se pudo operar el local: " + e.getMessage());
+            }
         }
     }
-}
+
 
     @FXML
     private void eliminarLocal(ActionEvent event) {
@@ -930,6 +989,95 @@ private void agregarLocal(ActionEvent event) {
 
     @FXML
     private void editarLocal(ActionEvent event) {
+        LocalDetallado localSeleccionado = null;
+
+        // Obtener el local seleccionado de la tabla correcta
+        if (tabla_locales_detallada != null) {
+            localSeleccionado = tabla_locales_detallada.getSelectionModel().getSelectedItem();
+        } else if (tabla_locales != null) {
+            Object selected = tabla_locales.getSelectionModel().getSelectedItem();
+            if (selected instanceof LocalDetallado) {
+                localSeleccionado = (LocalDetallado) selected;
+            }
+        }
+
+        if (localSeleccionado == null) {
+            mostrarAdvertencia("Selección Requerida", "Debe seleccionar un local para editar.");
+            return;
+        }
+
+        // Almacenar el local en edición
+        localEnEdicion = localSeleccionado;
+        modoEdicion = true;
+
+        // Rellenar los campos del formulario "Agregar Local"
+        TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
+        ComboBox<TipoDePuesto> campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
+
+        if (campoDescripcion != null) {
+            campoDescripcion.setText(localEnEdicion.getDescripcionLocal());
+        }
+
+        if (campoTipo != null) {
+            // Buscar el objeto TipoDePuesto correspondiente en la lista de tipos
+            TipoDePuesto tipoParaSeleccionar = listaTiposPuesto.stream()
+                .filter(t -> t.getDescripcion().equals(localEnEdicion.getPuesto()))
+                .findFirst()
+                .orElse(null);
+            campoTipo.setValue(tipoParaSeleccionar);
+        }
+
+        // Cambiar el texto del botón "Agregar Local" a "Actualizar Local"
+        if (btn_agg_salida != null) { // Asumiendo que btn_agg_salida es el botón de "Agregar Local"
+            btn_agg_salida.setText("Actualizar Local");
+        }
+
+        // Mostrar el botón de cancelar edición (si lo tienes)
+        if (btn_cancelar != null) {
+            btn_cancelar.setVisible(true);
+        }
+
+        // Cambiar a la pestaña de "Agregar Local" (si es necesario)
+        if (tab_pane != null && tab1 != null) { // Asumiendo que tab1 es la pestaña de agregar/editar
+            tab_pane.getSelectionModel().select(tab1);
+        }
+
+        mostrarInformacion("Modo Edición", "Editando local: " + localEnEdicion.getDescripcionLocal());
+        LOGGER.info("Iniciando edición de local: " + localEnEdicion.getIdLocal());
+        
     }
+
+    
+    @FXML // 
+    private void cancelarEdicion(ActionEvent event) {
+        // Limpiar campos
+        TextField campoDescripcion = txt_descripcion_local != null ? txt_descripcion_local : descripcion;
+        ComboBox<TipoDePuesto> campoTipo = combo_tipo_puesto != null ? combo_tipo_puesto : selec_categoria;
+
+        if (campoDescripcion != null) {
+            campoDescripcion.clear();
+        }
+        if (campoTipo != null) {
+            campoTipo.setValue(null);
+        }
+
+        // Restablecer modo
+        modoEdicion = false;
+        localEnEdicion = null;
+        if (btn_agg_salida != null) {
+            btn_agg_salida.setText("Agregar Local");
+        }
+        // if (btn_cancelar_edicion != null) {
+        //     btn_cancelar_edicion.setVisible(false);
+        // }
+
+        mostrarInformacion("Edición Cancelada", "Se ha cancelado la edición del local.");
+
+        // Volver a la pestaña de lista de locales
+        if (tab_pane != null && tab0 != null) {
+            tab_pane.getSelectionModel().select(tab0);
+        }
+    }
+
 
 }
