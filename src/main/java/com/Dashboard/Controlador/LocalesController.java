@@ -1028,17 +1028,17 @@ private void agregarTipoPuesto(ActionEvent event) {
         }
 
         // Cambiar el texto del botón "Agregar Local" a "Actualizar Local"
-        if (btn_agg_salida != null) { // Asumiendo que btn_agg_salida es el botón de "Agregar Local"
+        if (btn_agg_salida != null) { 
             btn_agg_salida.setText("Actualizar Local");
         }
 
-        // Mostrar el botón de cancelar edición (si lo tienes)
+        // Mostrar el botón de cancelar edición 
         if (btn_cancelar != null) {
             btn_cancelar.setVisible(true);
         }
 
         // Cambiar a la pestaña de "Agregar Local" (si es necesario)
-        if (tab_pane != null && tab1 != null) { // Asumiendo que tab1 es la pestaña de agregar/editar
+        if (tab_pane != null && tab1 != null) { 
             tab_pane.getSelectionModel().select(tab1);
         }
 
@@ -1065,9 +1065,9 @@ private void agregarTipoPuesto(ActionEvent event) {
     modoEdicion = false;
     localEnEdicion = null;
 
-    // 3. Ocultar el botón "Cancelar" (¡asegúrate de que esté referenciado correctamente!)
+    // 3. Ocultar el botón "Cancelar" 
     if (btn_cancelar != null) {
-        btn_cancelar.setVisible(false);  // <-- ¡Esta línea es clave!
+        btn_cancelar.setVisible(false);  
     }
 
     // 4. Cambiar el texto del botón principal a "Agregar Local"

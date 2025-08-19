@@ -120,7 +120,7 @@
                                           <TextField fx:id="descripcion" prefHeight="30.0" promptText="Ingrese a descripcion" style="-fx-border-color: black; -fx-border-width: 1; -fx-border-radius: 10;" />
                                           <HBox alignment="CENTER_RIGHT" prefHeight="33.0" prefWidth="310.0" spacing="25.0">
                                              <children>
-                                                <Button fx:id="btn_cancelar" mnemonicParsing="false" onAction="#cancelarEdicion" prefHeight="30.0" prefWidth="140.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Cancelar" textFill="#110e0e" visible="false">
+                                                <Button fx:id="btn_cancelar" mnemonicParsing="false" onAction="#cancelarEdicion" prefHeight="30.0" prefWidth="140.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Cancelar" textFill="#110e0e" visible="false">
                                                    <font>
                                                       <Font name="System Bold" size="12.0" />
                                                    </font>
