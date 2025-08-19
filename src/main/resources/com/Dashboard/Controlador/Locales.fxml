@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.LocalesController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.LocalesController">
    <center>
       <TabPane fx:id="tab_pane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-height: 20; -fx-tab-max-width: 120; -fx-tab-min-width: 141;" styleClass="tab_pane" stylesheets="@locales.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -39,19 +39,19 @@
                                  <children>
                                     <TableView fx:id="tabla_locales" maxHeight="300.0" minHeight="316.0" prefHeight="276.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                        <columns>
-                                          <TableColumn prefWidth="50.0" text="#" />
+                                          <TableColumn fx:id="colum_num_visual" prefWidth="50.0" text="#" />
                                           <TableColumn fx:id="colum_tipo_puesto" prefWidth="100.0" text="Tipo Puesto" />
                                           <TableColumn fx:id="colum_descripcion_local" prefWidth="136.99999237060547" text="Descripción" />
                                        </columns>
                                     </TableView>
                                     <HBox alignment="CENTER" spacing="15.0">
                                        <children>
-                                          <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
+                                          <Button fx:id="btn_eliminar" mnemonicParsing="false" onAction="#eliminarLocal" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
                                              <font>
                                                 <Font name="System Bold" size="12.0" />
                                              </font>
                                           </Button>
-                                          <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
+                                          <Button fx:id="btn_editar" mnemonicParsing="false" onAction="#editarLocal" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Editar" HBox.hgrow="ALWAYS">
                                              <font>
                                                 <Font name="System Bold" size="12.0" />
                                              </font>
@@ -86,7 +86,7 @@
                                     <TextField fx:id="tipo_puesto" prefHeight="32.0" promptText="Ingresa el tipo de puesto" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: black; -fx-border-width: 1;" />
                                     <HBox alignment="CENTER_RIGHT">
                                        <children>
-                                          <Button fx:id="btn_Agg_tipo" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Tipo">
+                                          <Button fx:id="btn_Agg_tipo" mnemonicParsing="false" onAction="#agregarTipoPuesto" prefHeight="30.0" prefWidth="140.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Tipo">
                                              <font>
                                                 <Font name="System Bold" size="12.0" />
                                              </font>
@@ -111,16 +111,21 @@
                                                 <Font name="System Bold" size="11.0" />
                                              </font>
                                           </Label>
-                                          <ComboBox fx:id="selec_categoria" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: black; -fx-border-radius: 10;" />
+                                          <ComboBox fx:id="combo_tipo_puesto" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Selecciona un tipo de puesto" style="-fx-background-color: white; -fx-border-color: black; -fx-border-radius: 10;" />
                                           <Label text="Descripción">
                                              <font>
                                                 <Font name="System Bold" size="11.0" />
                                              </font>
                                           </Label>
                                           <TextField fx:id="descripcion" prefHeight="30.0" promptText="Ingrese a descripcion" style="-fx-border-color: black; -fx-border-width: 1; -fx-border-radius: 10;" />
-                                          <HBox alignment="CENTER_RIGHT" prefHeight="33.0" prefWidth="310.0">
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="33.0" prefWidth="310.0" spacing="25.0">
                                              <children>
-                                                <Button fx:id="btn_agg_salida" mnemonicParsing="false" prefHeight="30.0" prefWidth="165.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Local" textFill="#110e0e">
+                                                <Button fx:id="btn_cancelar" mnemonicParsing="false" onAction="#cancelarEdicion" prefHeight="30.0" prefWidth="140.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Cancelar" textFill="#110e0e" visible="false">
+                                                   <font>
+                                                      <Font name="System Bold" size="12.0" />
+                                                   </font>
+                                                </Button>
+                                                <Button fx:id="btn_agg_salida" mnemonicParsing="false" onAction="#agregarLocal" prefHeight="30.0" prefWidth="140.0" style="-fx-background-radius: 10; -fx-background-color: #f3d031; -fx-text-fill: black;" text="Agregar Local" textFill="#110e0e">
                                                    <font>
                                                       <Font name="System Bold" size="12.0" />
                                                    </font>
