@@ -12,6 +12,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 /**
  *
@@ -198,12 +200,39 @@ public class Producto {
             ps.executeUpdate();
         }
     }
+    
+    public static List<Producto> getProductosPorEstado(Connection conn, int estado) throws SQLException {
+    String sql = "SELECT * FROM Productos WHERE Estado = ?";
+    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, estado);
+        ResultSet rs = ps.executeQuery();
+        List<Producto> productos = new ArrayList<>();
+        
+        while (rs.next()) {
+            Producto producto = new Producto(
+                rs.getInt("Id_producto"),
+                rs.getInt("Stock"),
+                rs.getInt("Estado"),
+                rs.getString("Nombre_producto"),
+                rs.getDouble("Precio_unitario"),
+                rs.getDouble("Precio"),
+                rs.getDouble("Iva"),
+                rs.getDouble("Precio_inicial"),
+                rs.getInt("Id_TM")
+            );
+            productos.add(producto);
+        }
+        return productos;
+    }
+}
+
 
     @Override
     public String toString() {
         return this.nombreProducto;
     }
-}
+    
+} //fin de la clase
 
 
 

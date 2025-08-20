@@ -17,13 +17,17 @@ import java.util.List;
  * @author e_d_d
  */
 public class Categoria {
-      private int idCategoria;
+
+    private int idCategoria;
     private String descripcion;
+    private int estado;
 
     public Categoria() {}
-    public Categoria(int id, String desc) {
-        this.idCategoria = id;
-        this.descripcion = desc;
+
+    public Categoria(int idCategoria, String descripcion, int estado) {
+        this.idCategoria = idCategoria;
+        this.descripcion = descripcion;
+        this.estado = estado;
     }
 
     public int getIdCategoria() {
@@ -41,56 +45,68 @@ public class Categoria {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
-    
-     public static List<Categoria> getAll(Connection conn) throws SQLException {
-        String sql = "SELECT Id_categoria, Descripcion FROM Categoria";
-        try (Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            List<Categoria> list = new ArrayList<>();
-            while (rs.next()) {
-                list.add(new Categoria(rs.getInt(1), rs.getString(2)));
-            }
-            return list;
-        }
+
+    public int getEstado() {
+        return estado;
     }
 
-    // get by id
+    public void setEstado(int estado) {
+        this.estado = estado;
+    }
+    
+    // Obtener todas las categorías, filtrando por estado si es necesario
+    public static List<Categoria> getAll(Connection conn) throws SQLException {
+    String sql = "SELECT Id_categoria, Descripcion, Estado FROM Categoria";
+    try (PreparedStatement ps = conn.prepareStatement(sql); 
+         ResultSet rs = ps.executeQuery()) {
+        List<Categoria> list = new ArrayList<>();
+        while (rs.next()) {
+            list.add(new Categoria(rs.getInt("Id_categoria"), rs.getString("Descripcion"), rs.getInt("Estado")));
+        }
+        return list;
+    }
+}
+
+
+    // Obtener una categoría por ID
     public static Categoria getById(Connection conn, int id) throws SQLException {
-        String sql = "SELECT Descripcion FROM Categoria WHERE Id_categoria=?";
+        String sql = "SELECT Descripcion, Estado FROM Categoria WHERE Id_categoria=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return new Categoria(id, rs.getString(1));
-                }
-                return null;
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return new Categoria(id, rs.getString("Descripcion"), rs.getInt("Estado"));
             }
+            return null;
         }
     }
 
-    // insert
+    // Insertar una nueva categoría
     public void save(Connection conn) throws SQLException {
-        String sql = "INSERT INTO Categoria(Descripcion) VALUES(?)";
+        String sql = "INSERT INTO Categoria(Descripcion, Estado) VALUES(?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, descripcion);
+            ps.setInt(2, estado); // Incluir estado
             ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) this.idCategoria = keys.getInt(1);
+            ResultSet keys = ps.getGeneratedKeys();
+            if (keys.next()) {
+                this.idCategoria = keys.getInt(1);
             }
         }
     }
 
-    // update
+    // Actualizar una categoría
     public void update(Connection conn) throws SQLException {
-        String sql = "UPDATE Categoria SET Descripcion=? WHERE Id_categoria=?";
+        String sql = "UPDATE Categoria SET Descripcion=?, Estado=? WHERE Id_categoria=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, descripcion);
-            ps.setInt(2, idCategoria);
+            ps.setInt(2, estado); // Incluir estado
+            ps.setInt(3, idCategoria);
             ps.executeUpdate();
         }
     }
 
-    // delete
+    // Eliminar una categoría
     public void delete(Connection conn) throws SQLException {
         String sql = "DELETE FROM Categoria WHERE Id_categoria=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -98,4 +114,14 @@ public class Categoria {
             ps.executeUpdate();
         }
     }
-}
+    
+    @Override
+    public String toString() {
+        return descripcion;  // Muestra la descripción de la categoría en el ComboBox
+    }
+    
+    
+    
+} //fin de la clase
+
+

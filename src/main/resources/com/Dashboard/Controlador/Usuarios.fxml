@@ -21,7 +21,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" styleClass="mainFxmlClass" stylesheets="@usuarios.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.UsuariosController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" styleClass="mainFxmlClass" stylesheets="@usuarios.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.UsuariosController">
    <center>
       <TabPane fx:id="tab_pane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-height: 20; -fx-tab-max-width: 120; -fx-tab-min-width: 141;" styleClass="tab_pane" stylesheets="@usuarios.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -123,7 +123,7 @@
             </Tab>
             <Tab fx:id="tab1" styleClass="tab1" text="Usuarios">
                <content>
-                  <TabPane prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-max-width: 190; -fx-tab-min-width: 140;" stylesheets="@usuarios.css" tabClosingPolicy="UNAVAILABLE">
+                  <TabPane fx:id="tab_pane2" prefHeight="416.0" prefWidth="335.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-max-width: 190; -fx-tab-min-width: 140;" stylesheets="@usuarios.css" tabClosingPolicy="UNAVAILABLE">
                      <tabs>
                         <Tab fx:id="List_Usuarios" text="Lista de Usuarios">
                            <content>

@@ -11,6 +11,7 @@ import com.Modelo.ProductoVendido;
 import com.Modelo.Proveedor_frecuente;
 import com.Modelo.Venta;
 import com.gluonhq.charm.glisten.mvc.View;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -21,6 +22,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+
 
 /**
  * FXML Controller class
@@ -168,4 +176,287 @@ public class Pagina_InicioController implements Initializable {
         ObservableList<ProductoBajoStock> productosBajosStock = Servicio_Conexion.loadProductosBajosStock(); // Cargar los productos con bajo stock desde la base de datos
         table_productos_bajos_stock.setItems(productosBajosStock);
     }
+
+    @FXML
+    private void acc_agg_usuarios(ActionEvent event) {
+        try {
+        // Cargar la página de Usuarios
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Usuarios.fxml"));
+        Parent usuariosPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(usuariosPage, "Usuarios");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) usuariosPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Usuarios" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab1".equals(tab.getId())) {  // fx:id del Tab "Usuarios"
+                    // Seleccionar el Tab "Usuarios"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+
+            // Buscar el TabPane secundario dentro del Tab "Usuarios"
+            Tab tabUsuarios = tabPanePrincipal.getSelectionModel().getSelectedItem(); // Seleccionar el tab actual
+
+            if (tabUsuarios != null) {
+                TabPane tabPaneSecundario = (TabPane) tabUsuarios.getContent().lookup("#tab_pane2");  // fx:id del TabPane secundario
+
+                if (tabPaneSecundario != null) {
+                    // Buscar el Tab "Agregar Usuario" dentro del TabPane secundario
+                    for (Tab tab : tabPaneSecundario.getTabs()) {
+                        if ("Agg_Usuario".equals(tab.getId())) {  // fx:id del Tab "Agregar Usuario"
+                            // Seleccionar el Tab "Agregar Usuario"
+                            tabPaneSecundario.getSelectionModel().select(tab);
+                            break;
+                        }
+                    }
+                } else {
+                    System.out.println("No se encontró el TabPane secundario 'tab_pane2'.");
+                }
+            } else {
+                System.out.println("No se encontró el Tab 'Usuarios'.");
+            }
+
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+
+    @FXML
+    private void acc_agg_locales(ActionEvent event) {
+        try {
+        // Cargar la página de Locales
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Locales.fxml"));
+        Parent localesPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(localesPage, "Locales");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) localesPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Agregar Local" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab1".equals(tab.getId())) {  // fx:id del Tab "Agregar Local"
+                    // Seleccionar el Tab "Agregar Local"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+        
+    }
+
+    @FXML
+    private void acc_agg_entradas(ActionEvent event) {
+        try {
+        // Cargar la página de Entradas
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLEntrdda.fxml"));
+        Parent entradasPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(entradasPage, "Entradas");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) entradasPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Entradas" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab1".equals(tab.getId())) {  // fx:id del Tab "Entradas"
+                    // Seleccionar el Tab "Entradas"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+
+            // Buscar el TabPane secundario dentro del Tab "Entradas"
+            Tab tabEntradas = tabPanePrincipal.getSelectionModel().getSelectedItem(); // Seleccionar el tab actual
+
+            if (tabEntradas != null) {
+                TabPane tabPaneSecundario = (TabPane) tabEntradas.getContent().lookup("#TabEntrada");  // fx:id del TabPane secundario
+
+                if (tabPaneSecundario != null) {
+                    // Buscar el Tab "Agregar Entradas" dentro del TabPane secundario
+                    for (Tab tab : tabPaneSecundario.getTabs()) {
+                        if ("TabAgregarEntrada".equals(tab.getId())) {  // fx:id del Tab "Agregar Entradas"
+                            // Seleccionar el Tab "Agregar Entradas"
+                            tabPaneSecundario.getSelectionModel().select(tab);
+                            break;
+                        }
+                    }
+                } else {
+                    System.out.println("No se encontró el TabPane secundario 'TabEntrada'.");
+                }
+            } else {
+                System.out.println("No se encontró el Tab 'Entradas'.");
+            }
+
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+
+    @FXML
+    private void acc_agg_salidas(ActionEvent event) {
+        try {
+        // Cargar la página de Salidas
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLSalida.fxml"));
+        Parent salidasPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(salidasPage, "Salidas");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) salidasPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Agregar Salidas" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab1".equals(tab.getId())) {  // fx:id del Tab "Agregar Salidas"
+                    // Seleccionar el Tab "Agregar Salidas"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+
+    @FXML
+    private void acc_agg_proveedores(ActionEvent event) {
+        try {
+        // Cargar la página de Entradas (FXMLEntradda.fxml)
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/FXMLEntrdda.fxml"));
+        Parent entradasPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(entradasPage, "Entradas");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) entradasPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Proveedores" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab0".equals(tab.getId())) {  // fx:id del Tab "Proveedores"
+                    // Seleccionar el Tab "Proveedores"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+
+            // Buscar el TabPane secundario dentro del Tab "Proveedores"
+            Tab tabProveedores = tabPanePrincipal.getSelectionModel().getSelectedItem(); // Seleccionar el tab actual
+
+            if (tabProveedores != null) {
+                TabPane tabPaneSecundario = (TabPane) tabProveedores.getContent().lookup("#TabProveedor");  // fx:id del TabPane secundario
+
+                if (tabPaneSecundario != null) {
+                    // Buscar el Tab "Agregar Proveedor" dentro del TabPane secundario
+                    for (Tab tab : tabPaneSecundario.getTabs()) {
+                        if ("TabAgregarProveedor".equals(tab.getId())) {  // fx:id del Tab "Agregar Proveedor"
+                            // Seleccionar el Tab "Agregar Proveedor"
+                            tabPaneSecundario.getSelectionModel().select(tab);
+                            break;
+                        }
+                    }
+                } else {
+                    System.out.println("No se encontró el TabPane secundario 'TabProveedor'.");
+                }
+            } else {
+                System.out.println("No se encontró el Tab 'Proveedores'.");
+            }
+
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+
+    @FXML
+    private void acc_agg_productos(ActionEvent event) {
+        try {
+        // Cargar la página de Productos
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Productos.fxml"));
+        Parent productosPage = loader.load();
+
+        // Llamar al método de Interfaz_baseController
+        Interfaz_baseController.getInstance().cargarPaginaEnDynamicCenter(productosPage, "Productos");
+
+        // Buscar el TabPane principal (tab_pane)
+        TabPane tabPanePrincipal = (TabPane) productosPage.lookup("#tab_pane"); // fx:id del TabPane principal
+
+        if (tabPanePrincipal != null) {
+            // Buscar el Tab "Productos" dentro del TabPane principal
+            for (Tab tab : tabPanePrincipal.getTabs()) {
+                if ("tab1".equals(tab.getId())) {  // fx:id del Tab "Productos"
+                    // Seleccionar el Tab "Productos"
+                    tabPanePrincipal.getSelectionModel().select(tab);
+                    break;  // Salir del bucle una vez encontrado
+                }
+            }
+
+            // Buscar el TabPane secundario dentro del Tab "Productos"
+            Tab tabProductos = tabPanePrincipal.getSelectionModel().getSelectedItem(); // Seleccionar el tab actual
+
+            if (tabProductos != null) {
+                TabPane tabPaneSecundario = (TabPane) tabProductos.getContent().lookup("#tab_pane2");  // fx:id del TabPane secundario
+
+                if (tabPaneSecundario != null) {
+                    // Buscar el Tab "Agregar Producto" dentro del TabPane secundario
+                    for (Tab tab : tabPaneSecundario.getTabs()) {
+                        if ("Agregar_Producto".equals(tab.getId())) {  // fx:id del Tab "Agregar Producto"
+                            // Seleccionar el Tab "Agregar Producto"
+                            tabPaneSecundario.getSelectionModel().select(tab);
+                            break;
+                        }
+                    }
+                } else {
+                    System.out.println("No se encontró el TabPane secundario 'tab_pane2'.");
+                }
+            } else {
+                System.out.println("No se encontró el Tab 'Productos'.");
+            }
+
+        } else {
+            System.out.println("No se encontró el TabPane principal 'tab_pane'.");
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+    
+
+
+    
 } //Fin de la clase

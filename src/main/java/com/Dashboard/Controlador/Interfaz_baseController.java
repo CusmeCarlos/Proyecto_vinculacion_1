@@ -36,7 +36,18 @@ import javafx.stage.Stage;
  * @author DarkosLaptop
  */
 public class Interfaz_baseController implements Initializable {
+    
+    // --- SINGLETON ---
+    private static Interfaz_baseController instance;
 
+    public Interfaz_baseController() {
+        instance = this; // Guardamos la referencia cuando se crea la instancia
+    }
+
+    public static Interfaz_baseController getInstance() {
+        return instance;
+    }
+        
     @FXML
     private Label label_nombrepagina;
     @FXML
@@ -55,9 +66,10 @@ public class Interfaz_baseController implements Initializable {
     private BottomNavigationButton btn_locales;
     @FXML
     private VBox dynamicCenter;
+    
 
     /**
-     * Initializes the controller class.
+     * Initializes the controller class. 
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -101,6 +113,10 @@ public class Interfaz_baseController implements Initializable {
             VBox dynamicCenter = (VBox) btn_inicio.getScene().lookup("#dynamicCenter");
             // Cambiar el contenido del CENTER dinámicamente
             dynamicCenter.getChildren().setAll(nuevaPagina);
+            
+            // Cambiar el texto el titulo
+            label_nombrepagina.setText("Inicio");
+
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -118,6 +134,9 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Usuarios");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -137,6 +156,8 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Ajustes");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -156,6 +177,9 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Salidas");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -175,6 +199,8 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Entradas");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -193,6 +219,8 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Productos");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -212,6 +240,8 @@ public class Interfaz_baseController implements Initializable {
             if (dynamicCenter != null) {
                 // Cambiar el contenido del CENTER dinámicamente
                 dynamicCenter.getChildren().setAll(nuevaPagina);
+                // Cambiar el texto el titulo
+                label_nombrepagina.setText("Locales");
             } else {
                 System.out.println("dynamicCenter es nulo");
             }
@@ -219,4 +249,10 @@ public class Interfaz_baseController implements Initializable {
             e.printStackTrace();
         }
     }
+    
+    public void cargarPaginaEnDynamicCenter(Parent nuevaPagina, String titulo) {
+        dynamicCenter.getChildren().setAll(nuevaPagina);
+        label_nombrepagina.setText(titulo);
+    }    
+    
 }
