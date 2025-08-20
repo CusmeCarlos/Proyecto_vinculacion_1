@@ -4,10 +4,12 @@
  */
 package com.Database;
 
+import com.Modelo.Categoria;
 import com.Modelo.ProductoAnadido;
 import com.Modelo.ProductoBajoStock;
 import com.Modelo.ProductoVendido;
 import com.Modelo.Proveedor_frecuente;
+import com.Modelo.TipoDeMaterial;
 import com.Modelo.Venta;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -250,6 +252,54 @@ public class Servicio_Conexion {
 
     return productosBajosStock;
     }
+    
+    
+public static ObservableList<Categoria> loadCategorias(int estado) {
+    ObservableList<Categoria> categorias = FXCollections.observableArrayList();
+    String query = "SELECT Id_categoria, Descripcion, Estado FROM Categoria WHERE Estado = ?";
+
+    try (Connection conn = conectar();
+         PreparedStatement stmt = conn.prepareStatement(query)) {
+        stmt.setInt(1, estado);  // Filtro por estado (1 = activos, 0 = inactivos)
+
+        try (ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                int id = rs.getInt("Id_categoria");
+                String descripcion = rs.getString("Descripcion");
+                int estadoCategoria = rs.getInt("Estado");
+                categorias.add(new Categoria(id, descripcion, estadoCategoria));
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return categorias;
+}
+
+public static ObservableList<TipoDeMaterial> loadTipoMaterial(int estado) {
+    ObservableList<TipoDeMaterial> materiales = FXCollections.observableArrayList();
+    String query = "SELECT Id_TM, Id_categoria, Descripcion_Tp, Estado FROM Tipo_de_Material WHERE Estado = ?";
+
+    try (Connection conn = conectar();
+         PreparedStatement stmt = conn.prepareStatement(query)) {
+        stmt.setInt(1, estado);  // Filtro por estado (1 = activos, 0 = inactivos)
+
+        try (ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                int idMaterial = rs.getInt("Id_TM");
+                int idCategoria = rs.getInt("Id_categoria");
+                String descripcionMaterial = rs.getString("Descripcion_Tp");
+                int estadoMaterial = rs.getInt("Estado");
+                materiales.add(new TipoDeMaterial(idMaterial, idCategoria, descripcionMaterial, estadoMaterial));
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return materiales;
+}
 
 
 

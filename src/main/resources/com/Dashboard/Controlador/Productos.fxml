@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
    <center>
       <TabPane fx:id="tab_pane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-height: 20; -fx-tab-max-width: 120; -fx-tab-min-width: 141;" styleClass="tab_pane" stylesheets="@productos.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -39,6 +39,7 @@
                                                       <Font name="System Bold" size="14.0" />
                                                    </font>
                                                 </Label>
+                                                <ComboBox fx:id="filtrar_categorias" maxWidth="1.7976931348623157E308" onAction="#acc_filtrar_categorias" prefHeight="40.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" />
                                                 <TableView fx:id="tabla_lis_categoria" maxHeight="160.0" minHeight="180.0" prefHeight="160.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
                                                       <TableColumn fx:id="colum_num_categoria" prefWidth="50.0" text="#" />
@@ -70,11 +71,11 @@
                                                       <Font name="System Bold" size="14.0" />
                                                    </font>
                                                 </Label>
+                                                <ComboBox fx:id="filtrar_material" maxWidth="1.7976931348623157E308" onAction="#acc_filtrar_material" prefHeight="40.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" />
                                                 <TableView fx:id="tabla_tipo_material" maxHeight="160.0" minHeight="180.0" prefHeight="160.0" style="-fx-background-radius: 8px; -fx-border-radius: 8px;">
                                                    <columns>
                                                       <TableColumn fx:id="colum_num_material" prefWidth="40.0" text="#" />
                                                       <TableColumn fx:id="colum_material" prefWidth="120.0" text="Material" />
-                                                      <TableColumn fx:id="colum_desc" prefWidth="145.0" text="Descripción" />
                                                    </columns>
                                                 </TableView>
                                                 <HBox alignment="CENTER" spacing="15.0">
@@ -129,7 +130,7 @@
                                                 
                                                 <HBox alignment="CENTER_RIGHT">
                                                    <children>
-                                                      <Button fx:id="btn_Agg_Cate" mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Categoría">
+                                                      <Button fx:id="btn_Agg_Cate" mnemonicParsing="false" onAction="#acc_agrega_categoria" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Categoría">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
@@ -153,7 +154,7 @@
                                                       <Font name="System Bold" size="11.0" />
                                                    </font>
                                                 </Label>
-                                                <ComboBox fx:id="selec_tipo_puesto" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Seleccione una categoría" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" />
+                                                <ComboBox fx:id="selec_tipo_puesto" maxWidth="1.7976931348623157E308" onAction="#acc_selecciona_categoria" prefHeight="32.0" promptText="Seleccione una categoría" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" />
                                                 
                                                 <Label text="Descripción">
                                                    <font>
@@ -164,7 +165,7 @@
                                                 
                                                 <HBox alignment="CENTER_RIGHT">
                                                    <children>
-                                                      <Button fx:id="btn_agg_mater" mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Material">
+                                                      <Button fx:id="btn_agg_mater" mnemonicParsing="false" onAction="#acc_agrega_material" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Material">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
@@ -191,7 +192,7 @@
             </Tab>
             <Tab fx:id="tab1" styleClass="tab1" text="Productos">
                <content>
-                  <TabPane prefHeight="404.0" prefWidth="306.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-min-width: 140; -fx-tab-max-width: 190;" stylesheets="@productos.css" tabClosingPolicy="UNAVAILABLE">
+                  <TabPane fx:id="tab_pane2" prefHeight="404.0" prefWidth="306.0" style="-fx-tab-min-height: 0; -fx-background-color: white; -fx-tab-min-width: 140; -fx-tab-max-width: 190;" stylesheets="@productos.css" tabClosingPolicy="UNAVAILABLE">
                      <tabs>
                         <Tab fx:id="lista_tab" text="Lista de Productos">
                            <content>
@@ -202,7 +203,7 @@
                                           <!-- Filtro Section -->
                                           <VBox spacing="8.0">
                                              <children>
-                                                <ComboBox fx:id="filtrar_Producto" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" />
+                                                <ComboBox fx:id="filtrar_Producto" maxWidth="1.7976931348623157E308" onAction="#filtrarProductos" prefHeight="40.0" promptText="Filtrar por" style="-fx-background-color: white; -fx-border-color: #7a7a74; -fx-border-radius: 7;" />
                                              </children>
                                           </VBox>
                                           
@@ -222,7 +223,7 @@
                                                 </TableView>
                                                 <HBox alignment="CENTER" spacing="15.0">
                                                    <children>
-                                                      <Button fx:id="btn_eliminar_producto" mnemonicParsing="false" onAction="#eliminarcategoria" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
+                                                      <Button fx:id="btn_eliminar_producto" mnemonicParsing="false" onAction="#eliminarproducto" prefHeight="35.0" prefWidth="120.0" style="-fx-background-radius: 10; -fx-background-color: #ff9292; -fx-text-fill: black;" text="Eliminar" HBox.hgrow="ALWAYS">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>
@@ -321,7 +322,7 @@
                                                 
                                                 <HBox alignment="CENTER_RIGHT">
                                                    <children>
-                                                      <Button fx:id="btn_agg_producto" mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Producto">
+                                                      <Button fx:id="btn_agg_producto" mnemonicParsing="false" onAction="#acc_agrega_producto" prefHeight="35.0" prefWidth="150.0" style="-fx-background-radius: 10; -fx-text-fill: black; -fx-background-color: #f3d031;" text="Agregar Producto">
                                                          <font>
                                                             <Font name="System Bold" size="12.0" />
                                                          </font>

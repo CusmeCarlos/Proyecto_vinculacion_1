@@ -102,7 +102,7 @@ public class Login1Controller implements Initializable {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Interfaz_base.fxml"));
                     Scene interfazBaseScene = new Scene(loader.load());
                     Stage stage = (Stage) btn_Ingresar.getScene().getWindow(); // Obtener la ventana actual
-                    stage.setTitle("Interfaz Base");
+                    stage.setTitle("Gestor de inventario");
                     stage.setScene(interfazBaseScene); // Cargar la nueva vista
                     stage.show(); // Mostrar la nueva vista
                 } catch (IOException e) {

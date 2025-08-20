@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View fx:id="Inicio" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Pagina_InicioController">
+<View fx:id="Inicio" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.Pagina_InicioController">
    <center>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" style="-fx-background-color: #EFEFEF; -fx-tab-min-width: 85; -fx-tab-max-width: 116px; -fx-tab-min-height: 20;" styleClass="tab_pane" stylesheets="@pagina_inicio.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -61,7 +61,7 @@
                                  </rowConstraints>
                                  <children>
                                     <!-- Row 1 -->
-                                    <Button fx:id="btn_usuarios" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #24A0FF; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar usuarios" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Button fx:id="btn_usuarios" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_usuarios" prefHeight="120.0" style="-fx-background-color: #24A0FF; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar usuarios" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                        <graphic>
                                           <ImageView cache="true" fitHeight="42.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -73,7 +73,7 @@
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="btn_locales" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #FFA1A1; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar locales" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Button fx:id="btn_locales" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_locales" prefHeight="120.0" style="-fx-background-color: #FFA1A1; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar locales" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                        <graphic>
                                           <ImageView fitHeight="46.0" fitWidth="62.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -87,7 +87,7 @@
                                     </Button>
                                     
                                     <!-- Row 2 -->
-                                    <Button fx:id="btn_entradas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #42CB82; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar entradas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Button fx:id="btn_entradas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_entradas" prefHeight="120.0" style="-fx-background-color: #42CB82; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar entradas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                        <graphic>
                                           <ImageView fitHeight="49.0" fitWidth="59.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -99,7 +99,7 @@
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="btn_salidas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #E1E140; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar salidas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Button fx:id="btn_salidas" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_salidas" prefHeight="120.0" style="-fx-background-color: #E1E140; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar salidas" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                        <graphic>
                                           <ImageView fitHeight="49.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -113,7 +113,7 @@
                                     </Button>
                                     
                                     <!-- Row 3 -->
-                                    <Button fx:id="btn_proveedores1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #EBCA6F; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar proveedores" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <Button fx:id="btn_proveedores1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_proveedores" prefHeight="120.0" style="-fx-background-color: #EBCA6F; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar proveedores" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="2">
                                        <graphic>
                                           <ImageView fitHeight="44.0" fitWidth="47.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -125,7 +125,7 @@
                                           <Font name="System Bold" size="12.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="btn_productos1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="120.0" style="-fx-background-color: #C488F2; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar productos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <Button fx:id="btn_productos1" alignment="CENTER" contentDisplay="TOP" graphicTextGap="8.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acc_agg_productos" prefHeight="120.0" style="-fx-background-color: #C488F2; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);" text="Agregar productos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                        <graphic>
                                           <ImageView fitHeight="46.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
                                              <image>

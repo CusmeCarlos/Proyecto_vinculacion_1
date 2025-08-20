@@ -88,6 +88,12 @@ public class FXMLSalidaController implements Initializable {
     
     private int totalRegistros = 0; //
     private String filtroActual = "Recientes"; // Variable para rastrear el filtro actual
+    @FXML
+    private TabPane tab_pane;
+    @FXML
+    private Tab tab0;
+    @FXML
+    private Tab tab1;
 
 
     /**
