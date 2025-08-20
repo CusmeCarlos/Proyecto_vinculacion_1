@@ -420,47 +420,9 @@ public class FXMLSalidaController implements Initializable {
     @FXML
     private void acc_btn_editar(ActionEvent event) {
         
-        // 1. Obtener el elemento seleccionado
-        SalidaDetallada salidaSeleccionada = table_Lista_de_salidas.getSelectionModel().getSelectedItem();
+        
+        
     
-        if (salidaSeleccionada == null) {
-            mostrarAlerta("Advertencia", "Por favor, seleccione una salida para editar.", Alert.AlertType.WARNING);
-            return;
-        }
-        
-        try {
-            // 2. Cargar el FXML de la ventana de edición
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Editar_Salida.fxml"));
-            Parent root = loader.load();
-        
-            // 3. Obtener el controlador de la ventana de edición
-            Editar_SalidaController editarController = loader.getController();
-        
-            // 4. Pasar los datos del registro seleccionado al controlador de edición
-            editarController.inicializarDatos(salidaSeleccionada, this);
-        
-            // 5. Crear y configurar la ventana modal
-            Stage modalStage = new Stage();
-            modalStage.setTitle("Editar Salida");
-            modalStage.setScene(new Scene(root));
-        
-            // Configurar como modal
-            modalStage.initModality(Modality.WINDOW_MODAL);
-            modalStage.initOwner(btn_editar.getScene().getWindow());
-        
-            // Hacer que no se pueda redimensionar
-            modalStage.setResizable(false);
-        
-            // 6. Mostrar la ventana modal y esperar hasta que se cierre
-            modalStage.showAndWait();
-        
-        } catch (IOException e) {
-            e.printStackTrace();
-            mostrarAlerta("Error", "No se pudo abrir la ventana de edición: " + e.getMessage(), Alert.AlertType.ERROR);
-        } catch (Exception e) {
-            e.printStackTrace();
-            mostrarAlerta("Error", "Error inesperado: " + e.getMessage(), Alert.AlertType.ERROR);
-        }
     }
 
     // 1. NUEVO MÉTODO: Reset completo del estado después de agregar
@@ -878,7 +840,5 @@ public class FXMLSalidaController implements Initializable {
     alert.setContentText(mensaje);
     alert.showAndWait();
     }
-    
-        
- 
+             
 }
