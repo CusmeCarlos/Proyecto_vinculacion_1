@@ -62,6 +62,7 @@ public class Editar_SalidaController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        /**
         cargarComboBoxProductos();
         cargarComboBoxEstado();
         cargarComboBoxDestino();
@@ -78,11 +79,12 @@ public class Editar_SalidaController implements Initializable {
                 txt_precio.setText(oldText); 
             }
         });
+        * */
     }
     
     /**
      * Método para inicializar los datos del registro a editar
-     */
+     
     public void inicializarDatos(SalidaDetallada salida, FXMLSalidaController controlador) {
         this.salidaAEditar = salida;
         this.controladorPrincipal = controlador;
@@ -337,5 +339,6 @@ public class Editar_SalidaController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
-    }
+    } 
+     */
 }
