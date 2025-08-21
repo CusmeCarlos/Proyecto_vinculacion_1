@@ -36,6 +36,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javafx.event.Event;
 import javafx.scene.control.Alert;
 
 
@@ -177,7 +178,7 @@ public class ProductosController implements Initializable {
             filtrar_Producto.setOnAction(this::filtrarProductos);
             
              // Cargar los tipos de material activos
-            cargarTiposDeMaterial();
+            //cargarTiposDeMaterial();
 
             // Inicializar el ComboBox de estado
             inicializarEstadoComboBox();
@@ -705,6 +706,16 @@ private void cargarTiposDeMaterial() {
 private void inicializarEstadoComboBox() {
     selec_estado.setItems(FXCollections.observableArrayList("Activo", "Inactivo"));
 }
+
+    @FXML
+    private void acc_lista_material(ActionEvent event) {
+        
+    }
+
+    @FXML
+    private void acc_agrega_producto_tab(Event event) {
+        cargarTiposDeMaterial();
+    }
 
 
 
