@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
+<View id="View" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="350.0" style="-fx-background-color: #42CB82;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.Dashboard.Controlador.ProductosController">
    <center>
       <TabPane fx:id="tab_pane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #EFEFEF; -fx-tab-min-height: 20; -fx-tab-max-width: 120; -fx-tab-min-width: 141;" styleClass="tab_pane" stylesheets="@productos.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
@@ -249,7 +249,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab fx:id="Agregar_Producto" text="Agregar Productos">
+                        <Tab fx:id="Agregar_Producto" onSelectionChanged="#acc_agrega_producto_tab" text="Agregar Productos">
                            <content>
                               <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
                                  <content>
@@ -297,7 +297,7 @@
                                                       <Font name="System Bold" size="11.0" />
                                                    </font>
                                                 </Label>
-                                                <ComboBox fx:id="seleccion_material" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Seleccione el tipo de material" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" />
+                                                <ComboBox fx:id="seleccion_material" maxWidth="1.7976931348623157E308" onAction="#acc_lista_material" prefHeight="32.0" promptText="Seleccione el tipo de material" style="-fx-background-color: white; -fx-border-color: #716e69; -fx-border-radius: 7;" />
                                                 
                                                 <Label text="IVA">
                                                    <font>
