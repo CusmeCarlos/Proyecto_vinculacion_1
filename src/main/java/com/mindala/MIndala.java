@@ -52,7 +52,7 @@ public class MIndala extends Application {
     public void start(Stage primaryStage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/Dashboard/Controlador/Login1.fxml"));
         Scene loginScene = new Scene(loader.load());
-        primaryStage.setTitle("Login");
+        primaryStage.setTitle("Gestor de inventario");
         primaryStage.setScene(loginScene);
         primaryStage.show();
 

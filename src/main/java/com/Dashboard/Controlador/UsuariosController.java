@@ -89,6 +89,8 @@ public class UsuariosController implements Initializable {
     private ComboBox<?> cbox_estado_usuario;
     @FXML
     private Button btn_AgregarUsuario;
+    @FXML
+    private TabPane tab_pane2;
 
     /**
      * Initializes the controller class.
